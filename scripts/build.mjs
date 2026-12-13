@@ -11,11 +11,11 @@ const font = 'node_modules/@fontsource-variable/manrope/'
 await copyFile(font + 'files/manrope-latin-wght-normal.woff2', 'dist/manrope.woff2')
 await copyFile(font + 'LICENSE', 'dist/manrope-LICENSE.txt')
 await build({
-  entryPoints: ['src/app.js'],
+  entryPoints: { app: 'src/app.js', listas: 'src/lists-page.js' },
   bundle: true,
   minify: true,
   target: 'chrome63',
-  outfile: 'dist/app.js',
+  outdir: 'dist',
 })
 await rm('dist-tizen', { recursive: true, force: true })
 await cp('dist', 'dist-tizen', { recursive: true })

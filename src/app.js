@@ -1,3 +1,4 @@
+import { readLists, catalogForWeb } from './playlists.js'
 import bundled from '../public/channels.json'
 import { loadCatalog } from './catalog.js'
 import { setupNavigation } from './navigation.js'
@@ -93,7 +94,8 @@ function render() {
       icon('star') +
       '</span>'
     row.querySelector('strong').textContent = c.name
-    row.querySelector('small').textContent = c.category === 'Regional' ? c.city : c.category
+    row.querySelector('small').textContent =
+      c.personal || (c.category === 'Regional' ? c.city : c.category)
     row.onclick = (event) => {
       if (event.target.closest('[data-action=favorite]')) toggleFavorite(c)
       else tune(c)
@@ -102,7 +104,9 @@ function render() {
   }
   if (!items.length)
     list.innerHTML =
-      '<p>Todavía no tienes favoritos.<br>Selecciona la estrella de un canal para guardarlo aquí.</p>'
+      filter === 'saved'
+        ? '<p>Sin favoritos en esta lista.<br>Selecciona la estrella de un canal para guardarlo aquí.</p>'
+        : '<p>Esta lista no tiene canales en esa categoría. Elige Todos.</p>'
   update()
 }
 function tune(c) {
@@ -154,12 +158,44 @@ function back() {
     navigation.focusActive()
     return true
   }
+  if (new URLSearchParams(location.search).has('lista')) {
+    location.href = './'
+    return true
+  }
   if (window.tizen && window.tizen.application) window.tizen.application.getCurrentApplication().exit()
   return false
 }
 
 function start(data) {
   channels = data
+  if (
+    !window.tizen &&
+    !window.webapis?.avplay &&
+    !window.NexoraAndroid &&
+    /^https?:$/.test(location.protocol)
+  ) {
+    const button = $('#myLists')
+    button.hidden = false
+    button.onclick = () => {
+      location.href = './listas.html'
+    }
+    try {
+      const lists = readLists()
+      const id = new URLSearchParams(location.search).get('lista')
+      const current = lists.find((l) => l.id === id)
+      channels = catalogForWeb(data, lists, id)
+      if (current) {
+        $('#catalogName').textContent = current.name
+        $('#catalogName').title = current.name
+        $('#catalogName').classList.add('customTitle')
+      }
+    } catch {
+      /* El catálogo oficial sigue disponible si falla el almacenamiento. */
+    }
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) location.reload()
+    })
+  }
   selected = channels[0]
   render()
   control($('[data-filter=saved]'), 'star', 'Favoritos')
@@ -188,6 +224,7 @@ function start(data) {
   expand.onclick = () => navigation.setFullscreen(!navigation.isFullscreen())
   onState('stopped', '')
   navigation = setupNavigation({
+    listsButton: $('#myLists'),
     onChannel: change,
     onMute: toggleMute,
     onBack: back,

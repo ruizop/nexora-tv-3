@@ -61,3 +61,7 @@ En Linux pasaron 22 pruebas automatizadas, 13 unitarias y 9 de integración en C
 Para repetir la prueba opcional en vivo, inicia `npm start` después de compilar y ejecuta `node scripts/check-live.mjs` en otra terminal. Acepta identificadores de canales separados por espacios y comprueba si el navegador comunica reproducción, dimensiones de imagen y datos de audio decodificados. No sustituye a mirar y escuchar el programa en el televisor.
 
 Las pruebas de navegación y reproducción con dobles de los sistemas operativos no validan los decodificadores de los televisores. Los casos físicos de la tabla continúan pendientes.
+
+## Actualización web de listas personales
+
+Se ejecutaron 27 pruebas automatizadas en total. Los cinco casos adicionales verifican formato M3U y JSON, deduplicación, límites, separación del catálogo central, importación de archivo y repositorio, reproducción simulada, favoritos, exportación JSON y conservación de la lista ante un error de actualización. El repositorio remoto de la prueba se simuló en Chromium. El servidor real debe permitir la lectura directa desde el navegador. También se verificó el ejemplo regional y el ancho de las páginas a 320, 390 y 1280 píxeles.

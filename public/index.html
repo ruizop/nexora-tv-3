@@ -11,6 +11,18 @@
   <body>
     <header>
       <div class="brand"><img src="./mark.svg" alt="" />Nexora<span>TV</span></div>
+      <button id="myLists" hidden>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h16M3 11h9M3 17h7M18 12v9m-4.5-4.5h9" /></svg
+        >Mis listas
+      </button>
       <div class="region">
         <svg viewBox="0 0 30 20" aria-hidden="true">
           <path fill="#fff" d="M0 0h30v20H0z" />
@@ -24,7 +36,7 @@
     </header>
     <main>
       <aside aria-label="Selector de canales">
-        <h1>Canales <span id="count"></span></h1>
+        <h1><span id="catalogName">Canales</span> <span id="count"></span></h1>
         <nav id="filters" aria-label="Filtrar canales">
           <button data-filter="all" aria-pressed="true">Todos</button>
           <button data-filter="Nacional">Nacionales</button>

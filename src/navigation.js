@@ -94,7 +94,7 @@ function browserFullscreen(enabled) {
   }
 }
 
-export function setupNavigation({ onBack, onChannel, onFavorite, onFullscreen, onMute }) {
+export function setupNavigation({ listsButton, onBack, onChannel, onFavorite, onFullscreen, onMute }) {
   const unregister = registerRemote(window.tizen && window.tizen.tvinputdevice)
   const classes = document.body.classList
   const filters = () => buttons('#filters button')
@@ -141,7 +141,9 @@ export function setupNavigation({ onBack, onChannel, onFavorite, onFullscreen, o
     const list = fullscreen ? [] : channels()
     const tabs = fullscreen ? [] : filters()
     const player = controls()
-    if (list.includes(active)) {
+    if (listsButton && active === listsButton) {
+      if (key === 'ArrowDown') focus(preferred(tabs))
+    } else if (list.includes(active)) {
       if (key === 'ArrowRight') {
         lastChannel = active
         focus(transport(player))
@@ -151,7 +153,8 @@ export function setupNavigation({ onBack, onChannel, onFavorite, onFullscreen, o
         focus(list[list.indexOf(active) + step])
       }
     } else if (tabs.includes(active)) {
-      if (key === 'ArrowDown') focus(preferred(list) || transport(player))
+      if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
+      else if (key === 'ArrowDown') focus(preferred(list) || transport(player))
       else if (key === 'ArrowRight' && active === tabs[tabs.length - 1]) focus(transport(player))
       else if (!vertical) focus(tabs[tabs.indexOf(active) + step])
     } else if (player.includes(active)) {

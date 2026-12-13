@@ -15,6 +15,14 @@ Abre [http://localhost:3000](http://localhost:3000) en un navegador actualizado.
 
 Si descargaste el ZIP de entrega con `dist/` ya compilado, basta con `npm start` y Node.js. No hace falta instalar las dependencias para servir los archivos de ese directorio. Para detener el servidor pulsa Ctrl+C.
 
+## Mis listas en la web
+
+Desde la cabecera pulsa **Mis listas**. Para probar sin archivos usa **Probar con dos canales regionales**. También puedes abrir [la página de listas local](http://localhost:3000/listas.html) y [el manual de uso](http://localhost:3000/manual.html) mientras se ejecuta el servidor.
+
+La web admite listas M3U y JSON por archivo o URL HTTPS pública y señales individuales HLS por HTTPS. Para GitHub usa el enlace al archivo público o su versión Raw. Para repositorios privados descarga el archivo desde tu cuenta e impórtalo. No se piden credenciales. Revisa las señales antes de confirmar que son oficiales o autorizadas. Las entradas personales no cambian el catálogo del proyecto.
+
+Exporta las listas para conservar una copia antes de borrar los datos del navegador o cambiar de servidor. Se almacenan localmente por origen y perfil, sin sincronización con los paquetes de TV. Al importar por URL se contacta directamente al servidor de la lista. Al sintonizar un canal se contacta a su proveedor de video.
+
 ## Usar el control remoto
 
 | Acción | Control remoto | Teclado web |

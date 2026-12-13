@@ -343,3 +343,93 @@ test('El filtro regional se recorre con el mando y se puede volver desde favorit
   assert.ok((await rows.count()) > 2)
   assert.equal(await page.locator('.channel:focus').count(), 1)
 })
+
+test('Carga de M3U personal, confirmación, reproducción, favoritos, recarga y eliminación', async (t) => {
+  const page = await openApp(t, {
+    init: () => {
+      window.Hls = class FakeHls {
+        static isSupported() {
+          return true
+        }
+        static Events = { ERROR: 'error' }
+        on() {}
+        loadSource(src) {
+          window.chosen = src
+        }
+        attachMedia() {}
+        destroy() {}
+      }
+    },
+  })
+  const count = await page.locator('.channel').count()
+  await page.locator('#myLists').click()
+  await page.locator('[data-mode=file]').click()
+  await page.fill('#title', 'Mi familia')
+  const signal = 'https://ejemplo.invalid/uno.m3u8'
+  await page.setInputFiles('#file', {
+    name: 'mis-canales.m3u',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(
+      '#EXTM3U\n#EXTINF:-1,Prueba <i>texto</i>\n' + signal + '\nhttp://invalido.invalid/a.m3u8',
+    ),
+  })
+  await page.click('button[type=submit]')
+  await page.locator('#preview').waitFor()
+  assert.equal(await page.locator('#review li').count(), 1)
+  assert.equal(await page.locator('#review i').count(), 0)
+  assert.ok(await page.isDisabled('#saveList'))
+  await page.check('#authorized')
+  await page.click('#saveList')
+  await page.locator('#savedLists a').click()
+  await page.locator('.channel').first().waitFor()
+  assert.equal(await page.locator('.channel').count(), 1)
+  assert.equal(await page.locator('#catalogName').textContent(), 'Mi familia')
+  await page.click('.channel')
+  await page.waitForFunction((src) => window.chosen === src, signal)
+  await page.click('#save')
+  await page.reload()
+  await page.locator('.channel.saved').waitFor()
+  await page.goto(origin)
+  await page.locator('.channel').first().waitFor()
+  assert.equal(await page.locator('.channel').count(), count + 1)
+  await page.click('#myLists')
+  const [backup] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByText('Exportar', { exact: true }).click(),
+  ])
+  assert.equal(JSON.parse(await readFile(await backup.path(), 'utf8')).channels[0].stream, signal)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.click('.remove')
+  await page.goto(origin)
+  await page.locator('.channel').first().waitFor()
+  assert.equal(await page.locator('.channel').count(), count)
+})
+test('URL de repositorio, actualización revisada y conservación ante error', async (t) => {
+  const page = await openApp(t)
+  await page.goto(origin + '/listas.html')
+  let value = 'Uno'
+  await page.route('https://raw.githubusercontent.com/demo/tv/main/canales.json', (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      status: value ? 200 : 403,
+      json: [{ name: value, stream: 'https://tv.invalid/m.m3u8' }],
+    }),
+  )
+  await page.fill('#address', 'https://github.com/demo/tv/blob/main/canales.json')
+  await page.fill('#title', 'Noticias')
+  await page.click('button[type=submit]')
+  for (const text of ['Uno', 'Dos']) {
+    if (text === 'Dos') {
+      value = text
+      await page.getByText('Actualizar', { exact: true }).click()
+    }
+    await page.locator('#review').getByText(text).waitFor()
+    await page.check('#authorized')
+    await page.click('#saveList')
+  }
+  value = ''
+  await page.getByText('Actualizar', { exact: true }).click()
+  await page.getByText(/HTTP 403/).waitFor()
+  await page.locator('#savedLists a').click()
+  await page.locator('.channel strong').getByText('Dos').waitFor()
+})

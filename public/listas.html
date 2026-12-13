@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <title>Mis listas · Nexora TV</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="listas.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" alt="" />Nexora <span>TV</span></a
+      ><a href="manual.html">Manual de uso</a>
+    </header>
+    <main>
+      <a href="./">← Volver a televisión</a>
+      <h1>Mis listas</h1>
+      <p>
+        Agrega canales a este navegador. Las listas quedan en el perfil local y no se sincronizan con el
+        televisor.
+      </p>
+      <div class="columns">
+        <section>
+          <h2>Agregar a mi catálogo</h2>
+          <div class="tabs" role="group" aria-label="Tipo de importación">
+            <button type="button" data-mode="url" aria-pressed="true">URL</button>
+            <button type="button" data-mode="file" aria-pressed="false">Archivo</button>
+            <button type="button" data-mode="signal" aria-pressed="false">Canal</button>
+          </div>
+          <form id="import">
+            <label for="title" id="labelName">Nombre de la lista</label>
+            <input
+              type="text"
+              id="title"
+              maxlength="40"
+              required
+              placeholder="Ej. Canales del sur"
+              autocomplete="off"
+            />
+            <div id="fromURL">
+              <label for="address">Enlace público de la lista</label>
+              <input
+                type="url"
+                id="address"
+                required
+                autocomplete="off"
+                placeholder="https://…/canales.m3u"
+              />
+              <p class="hint">
+                M3U o JSON por HTTPS. En GitHub puedes copiar el enlace del archivo o su versión Raw.
+              </p>
+            </div>
+            <div id="fromFile" hidden>
+              <label for="file">Lista M3U, M3U8 o JSON</label>
+              <input id="file" type="file" accept=".m3u,.m3u8,.json,.txt" disabled required />
+              <p class="hint">Hasta 1 MB en UTF-8. El archivo se lee en tu dispositivo.</p>
+            </div>
+            <div id="fromSignal" hidden>
+              <label for="stream">Dirección de la señal HLS</label>
+              <input
+                type="url"
+                id="stream"
+                required
+                disabled
+                autocomplete="off"
+                placeholder="https://…/en-vivo.m3u8"
+              />
+              <p class="hint">
+                Usa el enlace directo de una emisora autorizada. Las páginas de video no funcionan como
+                señal HLS.
+              </p>
+            </div>
+            <button class="primary wide" type="submit">Revisar canales</button>
+          </form>
+          <button id="sample" class="text" type="button">Probar con dos canales regionales</button>
+          <div id="preview" hidden>
+            <h3 id="summary"></h3>
+            <p id="omitted" class="hint"></p>
+            <ul id="review"></ul>
+            <label class="consent"
+              ><input type="checkbox" id="authorized" />Confirmo que todas las señales son oficiales o
+              tengo autorización para usarlas.</label
+            >
+            <button type="button" id="saveList" class="primary wide" disabled>Guardar lista</button>
+          </div>
+          <p role="alert" id="alert"></p>
+        </section>
+        <section>
+          <h2>Listas guardadas</h2>
+          <p class="hint" id="capacity"></p>
+          <div id="savedLists"></div>
+          <p id="notice" role="status"></p>
+          <a href="./" class="all">Ver todos los canales →</a>
+        </section>
+      </div>
+      <p class="foot">
+        Las listas y sus enlaces se guardan en este navegador. No incluyas contraseñas ni claves
+        privadas. El servidor de una lista remota recibe tu solicitud al revisarla o actualizarla.
+      </p>
+    </main>
+    <script src="listas.js"></script>
+  </body>
+</html>
