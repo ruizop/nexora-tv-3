@@ -1,6 +1,14 @@
-# Nexora TV 1.0
+# Nexora TV 1.1
 
 Aplicación de televisión chilena por internet para hogares con dificultades de recepción terrestre. No pide registro, suscripción ni tarjeta. Se necesita conexión a internet y el proveedor puede cobrar por los datos. No recibe señales por antena ni permite ver emisiones sin conexión.
+
+## Selección de canales de prueba
+
+Hay 30 señales nacionales, 54 regionales y 43 internacionales. Algunas corresponden a radios con video. [Procedencia y limitaciones](docs/canales.md) · [Métricas de inicio](docs/validacion.csv) · [Pruebas de estabilidad](docs/estabilidad.md). Se incluyen dos listas M3U, [Chile](docs/Chile.m3u) y [Mundo](docs/Mundo.m3u). Ya están integradas en el catálogo.
+
+Con las flechas, pulsa izquierda desde cualquier canal para elegir **Todos**, **Chile**, **Regiones**, **Mundo** o la estrella de favoritos. Sube desde esa fila para abrir **Categorías**. Confirma con OK. Cambiar de grupo elimina el filtro temático.
+
+En la web por HTTPS o localhost y en los lanzadores de computador, **Mis listas → Área privada +18** permite importar archivos M3U o JSON propios con un PIN de seis dígitos. No hay señales para adultos precargadas. El contenido privado queda cifrado con AES-GCM de 256 bits y una clave derivada del PIN mediante PBKDF2-SHA256 con 600.000 iteraciones. El PIN solo protege frente al acceso casual. Quien tenga el perfil puede intentar descubrirlo fuera de la aplicación. Se bloquea al salir u ocultar la pestaña. Conserva tus originales en un lugar seguro. No hay recuperación de PIN, control parental de todo el equipo ni sincronización. El importador general sigue siendo público en el equipo.
 
 ## Aplicación para Windows y macOS
 

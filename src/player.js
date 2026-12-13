@@ -101,12 +101,17 @@ function loadHls() {
     library = new Promise((resolve, reject) => {
       const script = document.createElement('script')
       script.src = './hls.min.js'
-      script.onload = () => resolve(window.Hls)
-      script.onerror = () => {
+      // Una solicitud colgada no debe retener todas las sesiones futuras.
+      const timer = setTimeout(finish, 12000)
+      function finish() {
+        clearTimeout(timer)
         library = null
+        script.onload = script.onerror = null
         script.remove()
-        reject(new Error('Hls.js'))
+        if (window.Hls) resolve(window.Hls)
+        else reject(new Error('Hls.js'))
       }
+      script.onload = script.onerror = finish
       document.head.appendChild(script)
     })
   }
@@ -128,13 +133,17 @@ function webEngine(video, session) {
   function begin(url, Hls) {
     if (!session.current()) return
     if (Hls && Hls.isSupported()) {
+      const { deviceMemory, hardwareConcurrency } = window.navigator
+      // Los motores antiguos suelen omitir ambas propiedades. En ese caso
+      // arrancamos con el perfil de menor consumo y dejamos que ABR se adapte.
+      const compact = (deviceMemory || hardwareConcurrency || 2) <= 2
       hls = new Hls({
         capLevelToPlayerSize: true,
         lowLatencyMode: false,
-        maxBufferLength: 15,
-        maxMaxBufferLength: 30,
-        maxBufferSize: 10 * 1024 * 1024,
-        backBufferLength: 8,
+        maxBufferLength: compact ? 10 : 15,
+        maxMaxBufferLength: compact ? 16 : 24,
+        maxBufferSize: (compact ? 5 : 8) * 1024 * 1024,
+        backBufferLength: compact ? 0 : 6,
       })
       hls.on(Hls.Events.ERROR, (_, error) => {
         const status = error.response && error.response.code
@@ -145,6 +154,7 @@ function webEngine(video, session) {
         }
       })
       hls.loadSource(url)
+      if (!session.current()) return
       hls.attachMedia(video)
     } else if (nativeHls) {
       video.src = url
@@ -152,6 +162,7 @@ function webEngine(video, session) {
       session.fail('Este navegador no admite la reproducción de esta señal.')
       return
     }
+    if (!session.current()) return
     const pending = video.play()
     if (pending)
       pending.catch((error) => {
@@ -181,10 +192,14 @@ function webEngine(video, session) {
     },
     close() {
       Object.keys(listeners).forEach((key) => video.removeEventListener(key, listeners[key]))
-      if (hls) hls.destroy()
-      video.pause()
-      video.removeAttribute('src')
-      video.load()
+      try {
+        if (hls) hls.destroy()
+      } finally {
+        hls = null
+        video.pause()
+        video.removeAttribute('src')
+        video.load()
+      }
     },
   }
 }
@@ -265,7 +280,9 @@ export function createPlayer({ video, container, onState }) {
         state = 'loading'
         if (engine && engine.keepAwake) engine.keepAwake(false)
         clearTimeout(stableTimer)
-        monitor()
+        // En web y Tizen, alternar entre carga y reproducción sin avanzar
+        // no debe reiniciar el plazo de recuperación indefinidamente.
+        if (android || position === undefined) monitor()
         onState('loading', 'Conectando…')
       },
       playing() {
@@ -275,7 +292,10 @@ export function createPlayer({ video, container, onState }) {
         // Media3 informa cada transición a buffering. Los demás motores
         // reportan la posición y también permiten detectar un reloj congelado.
         if (android) clearTimeout(watchdog)
-        else monitor()
+        else if (position === undefined) {
+          position = 0
+          monitor()
+        }
         stableTimer = setTimeout(() => {
           retries = 0
         }, 30000)
@@ -325,17 +345,20 @@ export function createPlayer({ video, container, onState }) {
     canMute,
     play(channel) {
       if (disposed) return
-      release()
-      url = null
-      retries = 0
+      let source
       try {
-        const source = new URL(channel.stream)
+        source = new URL(channel.stream)
         if (source.protocol !== 'https:' || source.username || source.password) throw new Error()
-        url = source.href
       } catch {
+        release()
+        url = null
         onState('error', 'No hay una señal segura disponible.')
         return
       }
+      if (active && source.href === url) return
+      release()
+      url = source.href
+      retries = 0
       connect()
     },
     stop,

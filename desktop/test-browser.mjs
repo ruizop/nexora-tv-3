@@ -20,7 +20,7 @@ try {
   await page.screenshot({ path: 'desktop/out/Inicio-Nexora-TV.png' })
   await page.keyboard.press('Enter')
   await page.locator('.channel.selected').waitFor()
-  assert.equal(await page.locator('.channel').count(), 6)
+  assert.ok(await page.locator('.channel').count() > 90)
   await page.click('.desktop-home')
   await page.locator('[href="listas.html"]').click()
   await page.click('#sample')

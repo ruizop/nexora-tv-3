@@ -138,7 +138,7 @@ async function review(sample = false) {
     const prior = lists.find((l) => l.name.toLowerCase() === name.toLowerCase() || l.id === updating)
     let url = '',
       text = ''
-    if (sample) text = JSON.stringify(catalog.channels.filter((c) => c.category === 'Regional'))
+    if (sample) text = JSON.stringify(catalog.channels.filter((c) => ['tvu', 'c9'].includes(c.id)))
     else if (mode === 'file') {
       const file = $('file').files[0]
       if (!file || file.size > maxBytes) throw Error('Selecciona un archivo de hasta 1 MB.')

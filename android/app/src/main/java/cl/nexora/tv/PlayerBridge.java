@@ -1,6 +1,9 @@
 package cl.nexora.tv;
 
+import android.app.ActivityManager;
 import android.graphics.Color;
+import android.util.JsonReader;
+import android.util.JsonToken;
 import android.view.Gravity;
 import android.view.TextureView;
 import android.view.View;
@@ -12,20 +15,17 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
+import androidx.media3.common.TrackSelectionParameters;
 import androidx.media3.common.VideoSize;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
-import java.util.Scanner;
 import java.util.Set;
 
 /** Una sola sesión. Todas las operaciones sobre ExoPlayer se ejecutan en el hilo de la UI. */
@@ -33,6 +33,7 @@ public final class PlayerBridge {
     private final WebView web;
     private final FrameLayout area;
     private final TextureView surface;
+    private final boolean lowRam;
     private final Set<String> streams = new HashSet<>();
     private final Set<String> sources = new HashSet<>();
     private ExoPlayer player;
@@ -44,6 +45,8 @@ public final class PlayerBridge {
 
     PlayerBridge(FrameLayout root, WebView web) {
         this.web = web;
+        ActivityManager manager = root.getContext().getSystemService(ActivityManager.class);
+        lowRam = manager != null && manager.isLowRamDevice();
         area = new FrameLayout(root.getContext());
         area.setBackgroundColor(Color.BLACK);
         area.setVisibility(View.GONE);
@@ -54,22 +57,42 @@ public final class PlayerBridge {
     }
 
     private void readCatalog() {
-        try (InputStream file = web.getContext().getAssets().open("channels.json");
-             Scanner input = new Scanner(file, "UTF-8").useDelimiter("\\A")) {
-            JSONArray channels = new JSONObject(input.hasNext() ? input.next() : "")
-                .getJSONArray("channels");
-            for (int i = 0; i < channels.length(); i++) {
-                JSONObject channel = channels.getJSONObject(i);
-                String url = channel.optString("stream");
-                String site = channel.optString("source");
-                if (url.startsWith("https://")) streams.add(url);
-                if (site.startsWith("https://")) sources.add(site);
+        // Conservar solo las direcciones. Los metadatos ya están en la interfaz web.
+        try (JsonReader input = new JsonReader(new InputStreamReader(
+                web.getContext().getAssets().open("channels.json"), StandardCharsets.UTF_8))) {
+            input.beginObject();
+            while (input.hasNext()) {
+                if (!"channels".equals(input.nextName())) {
+                    input.skipValue();
+                    continue;
+                }
+                input.beginArray();
+                while (input.hasNext()) readChannel(input);
+                input.endArray();
             }
-        } catch (IOException | JSONException invalid) {
+            input.endObject();
+            if (input.peek() != JsonToken.END_DOCUMENT) throw new IOException("Catálogo inválido");
+        } catch (IOException | IllegalStateException invalid) {
             // Si falla el catálogo incluido, nunca aceptar direcciones arbitrarias.
             streams.clear();
             sources.clear();
         }
+    }
+
+    private void readChannel(JsonReader input) throws IOException {
+        input.beginObject();
+        while (input.hasNext()) {
+            String key = input.nextName();
+            if (!key.equals("stream") && !key.equals("source")) {
+                input.skipValue();
+                continue;
+            }
+            String url = input.nextString();
+            if (url.startsWith("https://")) {
+                (key.equals("stream") ? streams : sources).add(url);
+            }
+        }
+        input.endObject();
     }
 
     boolean isSource(String site) {
@@ -115,6 +138,10 @@ public final class PlayerBridge {
             .setMediaSourceFactory(new DefaultMediaSourceFactory(http))
             .build();
         player = current;
+        TrackSelectionParameters.Builder tracks = current.getTrackSelectionParameters()
+            .buildUpon().setPreferredAudioLanguage("es");
+        if (lowRam) tracks.setMaxVideoSize(1280, 720);
+        current.setTrackSelectionParameters(tracks.build());
         area.setVisibility(View.VISIBLE);
         web.setKeepScreenOn(true);
         current.setVideoTextureView(surface);

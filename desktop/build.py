@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parent
 os.chdir(root)
 site = Path('site')
 out = Path('out')
-assets = ['app.js','channels.json','hls-LICENSE.txt','hls.min.js','icon.png','index.html',
+assets = ['privado.js','privado.html','privado.css','app.js','channels.json','hls-LICENSE.txt','hls.min.js','icon.png','index.html',
           'listas.css','listas.html','listas.js','manual.html','manrope-LICENSE.txt',
           'manrope.woff2','mark.svg','santiago.jpg','style.css']
 
@@ -20,7 +20,7 @@ def prepare():
         shutil.copyfile(Path('../dist')/filename,site/filename)
     for filename in ('inicio.html','inicio.css','desktop.js','desktop.css'):
         shutil.copyfile(filename, site/filename)
-    for filename in ['index.html','listas.html','manual.html']:
+    for filename in ['index.html','listas.html','manual.html','privado.html']:
         page = site/filename
         html = page.read_text(encoding='utf8')
         html = html.replace('</head>','<link rel="stylesheet" href="desktop.css"></head>')
@@ -50,7 +50,7 @@ def mac_bundle():
     info=dict(CFBundleExecutable='NexoraTV',CFBundleDisplayName='Nexora TV',
               CFBundleName='Nexora TV',CFBundlePackageType='APPL',
               CFBundleIconFile='Nexora.icns',CFBundleIdentifier='cl.nexora.tv.desktop',
-              CFBundleShortVersionString='1.0.0',CFBundleVersion='1',
+              CFBundleShortVersionString='1.1.0',CFBundleVersion='2',
               LSMinimumSystemVersion='13.0',LSUIElement=True,
               CFBundleDevelopmentRegion='es',CFBundleInfoDictionaryVersion='6.0')
     Image.open(site/'icon.png').convert('RGBA').save(out/'Nexora.icns')
@@ -67,7 +67,7 @@ if __name__=='__main__':
     prepare()
     subprocess.run(['go-winres','simply','--arch','amd64','--manifest','gui',
         '--icon','site/icon.png','--product-name','Nexora TV','--file-description','Nexora TV',
-        '--product-version','1.0.0.0','--file-version','1.0.0.0'],check=True)
+        '--product-version','1.1.0.0','--file-version','1.1.0.0'],check=True)
     build('windows','amd64','Nexora-TV-Windows.exe')
     mac_bundle()
     print('Windows y macOS generados en desktop/out')

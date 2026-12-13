@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0b101b" />
-    <title>Nexora TV · Televisión abierta de Chile</title>
+    <title>Nexora TV · Canales de Chile y el mundo</title>
     <link rel="icon" href="./icon.png" />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -36,11 +36,21 @@
     </header>
     <main>
       <aside aria-label="Selector de canales">
-        <h1><span id="catalogName">Canales</span> <span id="count"></span></h1>
+        <h1>
+          <span id="catalogName">Canales</span> <span id="count"></span>
+          <button id="genres" aria-haspopup="dialog">Categorías ▾</button>
+        </h1>
+        <dialog id="topics" aria-label="Categorías de canales">
+          <div class="topic-heading">
+            Categorías<button id="closeTopics" aria-label="Cerrar">×</button>
+          </div>
+          <div id="options"></div>
+        </dialog>
         <nav id="filters" aria-label="Filtrar canales">
           <button data-filter="all" aria-pressed="true">Todos</button>
-          <button data-filter="Nacional">Nacionales</button>
-          <button data-filter="Regional">Regionales</button>
+          <button data-filter="Nacional" aria-label="Nacionales de Chile">Chile</button>
+          <button data-filter="Regional" aria-label="Regionales de Chile">Regiones</button>
+          <button data-filter="Internacional" aria-label="Internacionales">Mundo</button>
           <button data-filter="saved" aria-label="Favoritos" title="Favoritos"></button>
         </nav>
         <div id="channels"></div>

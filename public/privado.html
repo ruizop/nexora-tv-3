@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https:; media-src https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Área privada · Nexora TV</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="listas.css" />
+    <link rel="stylesheet" href="privado.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" alt="" />Nexora <span>TV</span></a>
+      <a href="listas.html">Mis listas</a>
+    </header>
+    <main>
+      <div id="gate" class="columns">
+        <div class="intro">
+          <div class="badge">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="4" y="10" width="16" height="12" rx="3" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3" />
+            </svg>
+            Solo mayores de 18 años
+          </div>
+          <h1>Área privada</h1>
+          <p>
+            Guarda tus listas personales cifradas en este navegador. Sus canales quedan fuera del
+            catálogo y de los favoritos.
+          </p>
+          <p>
+            El área se bloquea al ocultar la pestaña o salir. Si olvidas tu PIN, no podremos
+            recuperar tus listas.
+          </p>
+          <p class="hint">
+            El PIN limita el acceso casual. En equipos compartidos, protege también tu perfil de
+            usuario.
+          </p>
+        </div>
+        <section>
+          <form id="access" autocomplete="off">
+            <h2 id="accessTitle">Acceso con PIN</h2>
+            <label for="pin">PIN de 6 dígitos</label>
+            <input
+              id="pin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              autocomplete="off"
+              required
+            />
+            <div id="signup" hidden>
+              <label for="confirmPin">Repite el PIN</label>
+              <input
+                id="confirmPin"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="off"
+              />
+              <label class="consent"
+                ><input id="adult" type="checkbox" />Tengo 18 años o más.</label
+              >
+            </div>
+            <button id="unlock" class="primary wide" disabled>Desbloquear</button>
+          </form>
+          <p id="alert" role="alert"></p>
+          <noscript>Activa JavaScript para usar el área privada.</noscript>
+        </section>
+      </div>
+      <div id="vault" hidden>
+        <div class="heading">
+          <h1>Área privada</h1>
+          <button id="lock" class="primary">Bloquear</button>
+        </div>
+        <div class="columns">
+          <section>
+            <h2>Listas privadas</h2>
+            <p id="empty">Aún no has importado ninguna lista.</p>
+            <div id="lists"></div>
+            <form id="upload" autocomplete="off">
+              <label for="file">Archivo M3U o JSON</label>
+              <input id="file" type="file" accept=".m3u,.m3u8,.json,.txt" required />
+              <p class="hint">
+                Hasta 1 MB por archivo y 200 canales en total. Usa señales HLS públicas por HTTPS,
+                sin credenciales.
+              </p>
+              <label class="consent"
+                ><input id="authorized" type="checkbox" required />Confirmo que las señales son
+                oficiales o tengo autorización para usarlas.</label
+              >
+              <button class="primary wide" id="importList">Importar lista</button>
+            </form>
+            <p role="status" id="notice"></p>
+          </section>
+          <section class="viewer">
+            <h2 id="now">Reproductor</h2>
+            <div id="screen">
+              <video id="video" playsinline disablepictureinpicture disableremoteplayback></video>
+            </div>
+            <p id="status" role="status">Selecciona un canal de una lista privada.</p>
+            <div class="actions" id="controls" hidden>
+              <button id="stop">Detener</button>
+              <button id="mute">Silenciar</button>
+              <button id="full">Pantalla completa</button>
+            </div>
+          </section>
+        </div>
+        <p class="foot">
+          Los archivos originales siguen en tu equipo. Al reproducir, el servidor de la señal recibe
+          tu solicitud. El PIN no oculta esta conexión.
+        </p>
+      </div>
+    </main>
+    <script src="privado.js"></script>
+  </body>
+</html>

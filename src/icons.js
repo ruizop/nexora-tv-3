@@ -28,6 +28,14 @@ const labels = {
   tvu: 'TV<em>U</em>',
   c9: '<b>9</b>',
 }
-export function logo(id) {
-  return '<span aria-hidden="true" class="logo l-' + id + '">' + (labels[id] || 'TV') + '</span>'
+export function logo(id, name) {
+  const parts = name.toUpperCase().match(/[A-Z0-9ÑÁÉÍÓÚ]+/g) || ['TV']
+  const tag =
+    parts.length === 1
+      ? parts[0].slice(0, 3)
+      : parts
+          .map((p) => p[0])
+          .join('')
+          .slice(0, 3)
+  return '<span aria-hidden="true" class="logo l-' + id + '">' + (labels[id] || tag) + '</span>'
 }

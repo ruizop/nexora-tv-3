@@ -1,3 +1,4 @@
+import { getEventListeners } from 'node:events'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createPlayer } from '../src/player.js'
@@ -207,4 +208,84 @@ test('Hls.js no insiste ante una restricción del emisor', async (t) => {
   emit('error', { fatal: true, response: { code: 403 } })
   tick(60000)
   assert.deepEqual(states, ['loading', 'error'])
+})
+
+test('120 cambios de canal mantienen un motor HLS y liberan sus escuchas al detener', async (t) => {
+  let active = 0
+  let peak = 0
+  let starts = 0
+  let config
+  class Hls {
+    static Events = { ERROR: 'error' }
+    static isSupported() {
+      return true
+    }
+    constructor(options) {
+      config = options
+      starts++
+      peak = Math.max(peak, ++active)
+    }
+    on() {}
+    loadSource() {}
+    attachMedia() {}
+    destroy() {
+      active--
+    }
+  }
+  const { player, video, states, tick } = simulate(t, { Hls, MediaSource: {} })
+  for (let i = 0; i < 120; i++) {
+    const channel = i % 2 ? second : first
+    player.play(channel)
+    player.play(channel)
+    await Promise.resolve()
+    assert.equal(getEventListeners(video, 'timeupdate').length, 1)
+    assert.equal(active, 1)
+  }
+  assert.equal(starts, 120)
+  assert.equal(peak, 1)
+  assert.equal(config.maxMaxBufferLength, 16)
+  assert.equal(config.maxBufferSize, 5 * 1024 * 1024)
+  assert.equal(config.backBufferLength, 0)
+  player.stop()
+  tick(60000)
+  assert.equal(states.at(-1), 'stopped')
+  assert.equal(active, 0)
+  for (const key of ['waiting', 'playing', 'timeupdate', 'error', 'ended']) {
+    assert.equal(getEventListeners(video, key).length, 0)
+  }
+})
+
+test('Cambiar entre carga y reproducción sin avance no evita el plazo de recuperación', (t) => {
+  const { player, states, video, tick } = simulate(t)
+  player.play(first)
+  video.dispatchEvent(new Event('playing'))
+  for (let i = 0; i < 4; i++) {
+    tick(5000)
+    video.dispatchEvent(new Event('waiting'))
+    video.dispatchEvent(new Event('playing'))
+  }
+  tick(5000)
+  assert.equal(states.at(-1), 'retrying')
+  tick(1000)
+  assert.equal(states.at(-1), 'loading')
+})
+
+test('Una descarga colgada de Hls.js se libera y se puede volver a solicitar', async (t) => {
+  const { player, states, video, tick } = simulate(t, { MediaSource: {} })
+  video.canPlayType = () => ''
+  const requests = []
+  document.head = { appendChild: (script) => requests.push(script) }
+  player.play(first)
+  player.play(second)
+  assert.equal(requests.length, 1)
+  tick(12000)
+  await Promise.resolve()
+  assert.equal(requests[0].onload, null)
+  assert.equal(states.at(-1), 'retrying')
+  tick(1000)
+  assert.equal(requests.length, 2)
+  player.stop()
+  requests[1].onerror()
+  await Promise.resolve()
+  assert.equal(states.at(-1), 'stopped')
 })

@@ -42,7 +42,8 @@ before(async () => {
   origin = 'http://127.0.0.1:' + server.address().port
   browser = await chromium.launch({
     executablePath:
-      process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
+      process.env.CHROMIUM_PATH ||
+      (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
   })
 })
 
@@ -274,7 +275,9 @@ test('Integración Samsung simulada en Chromium: AVPlay, escala 1080p y Atrás',
   assert.ok(await page.evaluate(() => window.mockTV.rect[2] > 0 && window.mockTV.rect[2] < 1920))
   await page.keyboard.press('f')
   await page.waitForFunction(() => window.mockTV.rect.join(',') === '0,0,1920,1080')
-  await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 10009 })))
+  await page.evaluate(() =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 10009 })),
+  )
   await page.waitForFunction(
     () => !document.body.classList.contains('fullscreen') && window.mockTV.rect[2] < 1920,
   )
@@ -333,6 +336,7 @@ test('El filtro regional se recorre con el mando y se puede volver desde favorit
   await press('a')
   await press('ArrowUp')
   await press('ArrowUp')
+  await press('ArrowRight')
   await press('ArrowRight')
   await press('Enter')
   assert.equal(await rows.count(), 1)
@@ -432,4 +436,53 @@ test('URL de repositorio, actualización revisada y conservación ante error', a
   await page.getByText(/HTTP 403/).waitFor()
   await page.locator('#savedLists a').click()
   await page.locator('.channel strong').getByText('Dos').waitFor()
+})
+
+test('Mando en Mundo, selección de tema, salida y restablecimiento', async (t) => {
+  const page = await openApp(t)
+  const all = await page.locator('.channel').count()
+  const keys = async (...steps) => {
+    for (const k of steps) await page.keyboard.press(k)
+  }
+  await keys('ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'Enter')
+  const group = await page.locator('.channel').count()
+  assert.ok(group > 1 && group < all)
+  await keys('ArrowUp', 'Enter', 'ArrowDown', 'Enter')
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+  const subset = await page.locator('.channel').count()
+  assert.ok(subset > 0 && subset < group)
+  await keys('ArrowLeft', 'ArrowUp', 'Enter')
+  assert.equal(await page.evaluate(() => window.nexoraBack()), true)
+  await keys('Escape')
+  assert.equal(await page.locator('.channel').count(), all)
+})
+
+test('El PIN separa el área privada del catálogo y de Mis listas', async (t) => {
+  const page = await openApp(t)
+  await page.click('#myLists')
+  await page.click('a[href="privado.html"]')
+  await page.fill('#pin', '824191')
+  await page.fill('#confirmPin', '824191')
+  await page.check('#adult')
+  await page.click('#unlock')
+  await page.setInputFiles('#file', {
+    name: 'reservada.m3u',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(
+      '#EXTM3U\n#EXTINF:-1,Mi señal privada\nhttps://prueba.invalid/reservada.m3u8',
+    ),
+  })
+  await page.check('#authorized')
+  await page.click('#importList')
+  await page.locator('.play').waitFor()
+  await page.click('#lock')
+  assert.equal(await page.locator('.play').count(), 0)
+  assert.ok(!(await page.evaluate(() => JSON.stringify(localStorage).includes('reservada'))))
+  await page.reload()
+  await page.fill('#pin', '824191')
+  await page.click('#unlock')
+  await page.locator('.play').waitFor()
+  await page.goto(origin)
+  await page.locator('.channel').first().waitFor()
+  assert.equal(await page.getByText('Mi señal privada').count(), 0)
 })

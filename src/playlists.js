@@ -79,7 +79,7 @@ function entries(text) {
         .split(',')
         .slice(1)
         .join(',')
-      meta = { name, category: s.match(/group-title="(Nacional|Regional)"/i)?.[1] }
+      meta = { name, category: s.match(/group-title="(Nacional|Regional|Internacional)"/i)?.[1] }
     } else if (s && !s.startsWith('#')) {
       rows.push({ ...meta, stream: s })
       meta = {}
@@ -108,7 +108,9 @@ export function parseList(text) {
           ? 'Regional'
           : /^nacional$/i.test(item.category)
             ? 'Nacional'
-            : 'Personal',
+            : /^internacional$/i.test(item.category)
+              ? 'Internacional'
+              : 'Personal',
         city: label(item.city, 'Mi lista'),
         genre: label(item.genre, ''),
       })
@@ -116,7 +118,9 @@ export function parseList(text) {
       throw Error('El límite es de 200 señales. Divide la lista e inténtalo de nuevo.')
   }
   if (!unique.size)
-    throw Error('No hay señales válidas. Usa una lista M3U o JSON con enlaces HTTPS directos a .m3u8.')
+    throw Error(
+      'No hay señales válidas. Usa una lista M3U o JSON con enlaces HTTPS directos a .m3u8.',
+    )
   return { channels: [...unique.values()], skipped: rows.length - unique.size }
 }
 
@@ -131,8 +135,11 @@ export async function fetchList(url, controller) {
       redirect: 'error',
     })
     if (!response.ok)
-      throw Error('El servidor respondió con HTTP ' + response.status + '. Prueba con un archivo local.')
-    if (Number(response.headers.get('Content-Length')) > maxBytes) throw Error('La lista supera 1 MB.')
+      throw Error(
+        'El servidor respondió con HTTP ' + response.status + '. Prueba con un archivo local.',
+      )
+    if (Number(response.headers.get('Content-Length')) > maxBytes)
+      throw Error('La lista supera 1 MB.')
     const reader = response.body.getReader(),
       decoder = new TextDecoder()
     let size = 0,
@@ -175,11 +182,15 @@ export function readLists() {
 }
 export function writeLists(lists) {
   if (lists.reduce((total, l) => total + l.channels.length, 0) > maxChannels)
-    throw Error('Se admiten hasta 200 canales personales en total. Quita una lista antes de guardar.')
+    throw Error(
+      'Se admiten hasta 200 canales personales en total. Quita una lista antes de guardar.',
+    )
   try {
     localStorage.setItem(key, JSON.stringify(lists))
   } catch {
-    throw Error('No se pudo guardar. Revisa el espacio y los permisos de almacenamiento del navegador.')
+    throw Error(
+      'No se pudo guardar. Revisa el espacio y los permisos de almacenamiento del navegador.',
+    )
   }
 }
 

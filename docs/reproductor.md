@@ -13,6 +13,14 @@ Nexora abre una sola emisión a la vez. El dispositivo descarga el vídeo direct
 
 En Samsung, el adaptador usa [AppCommon](https://developer.samsung.com/smarttv/develop/api-references/samsung-product-api-references/appcommon-api.html) si está disponible para inhibir el protector de pantalla durante la reproducción. Lo restablece al detenerse o volver a cargar la señal. El silencio independiente de AVPlay requiere Tizen 6.5 o posterior. Nexora evita modificar el volumen global del televisor.
 
+## Uso prolongado en navegadores de TV
+
+Volver a seleccionar la señal activa conserva su decodificador. Al cambiar de canal se retiran los manejadores de eventos, se destruye el motor anterior y se libera la fuente de vídeo antes de crear otra instancia. Una descarga pendiente de Hls.js se comparte entre cambios rápidos de canal y caduca a los 12 segundos.
+
+El perfil de bajo consumo se usa si el navegador informa hasta 2 GB de memoria. Si no informa memoria, se usa cuando indica hasta dos procesadores lógicos o no publica ese dato. Hls.js apunta a 10–16 segundos de vídeo por delante, con una referencia de 5 MiB, y descarta los segmentos anteriores cuando deja de necesitarlos. Los demás equipos usan 15–24 segundos y 8 MiB. Son objetivos del búfer de vídeo. El tamaño de los segmentos, el decodificador y el propio navegador también afectan al consumo de RAM.
+
+La prueba unitaria simula 120 cambios de canal y comprueba que queda un solo motor activo y que al detenerlo se eliminan sus escuchas. Para medir el consumo real, repetir los cambios en el televisor, mantener la emisión durante una hora y comprobar en el depurador que la memoria se estabiliza y que el audio sigue sincronizado.
+
 ## Interrupciones y recuperación
 
 1. El motor gestiona los fallos transitorios de segmentos. Si comunica un fallo definitivo o el directo termina, Nexora vuelve a abrir la misma señal después de 1, 2 y 4 segundos, hasta tres intentos. Treinta segundos de reproducción estable restablecen el contador.

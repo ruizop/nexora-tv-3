@@ -4,6 +4,7 @@ export function validateCatalog(data, trusted) {
   if (!data || data.version !== 1 || !Array.isArray(data.channels) || !data.channels.length) {
     throw new Error('Catálogo incompatible o vacío')
   }
+  const reviewed = trusted && new Map(trusted.channels.map((c) => [c.id, c]))
   const ids = new Set()
   for (const c of data.channels) {
     if (
@@ -11,7 +12,7 @@ export function validateCatalog(data, trusted) {
       typeof c.id !== 'string' ||
       !/^[a-z0-9-]+$/.test(c.id) ||
       ids.has(c.id) ||
-      !['Nacional', 'Regional'].includes(c.category) ||
+      !['Nacional', 'Regional', 'Internacional'].includes(c.category) ||
       ![c.name, c.city, c.genre].every((v) => typeof v === 'string' && v.trim() && v.length <= 36)
     ) {
       throw new Error('Ficha de canal inválida')
@@ -19,16 +20,19 @@ export function validateCatalog(data, trusted) {
     ids.add(c.id)
     for (const url of [c.source, c.stream]) {
       const parsed = new URL(url)
-      if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.href !== url) {
+      if (
+        parsed.protocol !== 'https:' ||
+        parsed.username ||
+        parsed.password ||
+        parsed.href !== url
+      ) {
         throw new Error('Origen inseguro')
       }
     }
     if (!new URL(c.stream).pathname.endsWith('.m3u8')) throw new Error('Se requiere HLS')
     if (
-      trusted &&
-      !trusted.channels.some(
-        (item) => item.id === c.id && item.source === c.source && item.stream === c.stream,
-      )
+      reviewed &&
+      (reviewed.get(c.id)?.source !== c.source || reviewed.get(c.id)?.stream !== c.stream)
     ) {
       throw new Error('Señal sin revisar')
     }

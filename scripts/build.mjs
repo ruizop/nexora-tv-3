@@ -11,7 +11,7 @@ const font = 'node_modules/@fontsource-variable/manrope/'
 await copyFile(font + 'files/manrope-latin-wght-normal.woff2', 'dist/manrope.woff2')
 await copyFile(font + 'LICENSE', 'dist/manrope-LICENSE.txt')
 await build({
-  entryPoints: { app: 'src/app.js', listas: 'src/lists-page.js' },
+  entryPoints: { app: 'src/app.js', listas: 'src/lists-page.js', privado: 'src/privado.js' },
   bundle: true,
   minify: true,
   target: 'chrome63',

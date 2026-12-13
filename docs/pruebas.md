@@ -1,4 +1,4 @@
-# Pruebas de NEXORA TV 1.0
+# Pruebas de NEXORA TV 1.1
 
 ## Pruebas reproducibles en un computador
 
@@ -6,9 +6,7 @@ Usa Node.js 22 o 24, npm y FFmpeg con los codificadores `libx264` y `aac` dispon
 
 ```sh
 npm ci
-npm run build
-node --test tests/catalog.test.mjs tests/player.test.mjs tests/navigation.test.mjs
-node --test tests/web.test.mjs
+npm test
 ```
 
 Si no hay Chromium en `/usr/bin/chromium`, instala el navegador de Playwright con `npx playwright install chromium` o configura `CHROMIUM_PATH` con la ruta del ejecutable local compatible con H.264 y AAC. Para guardar capturas, ejecuta `NEXORA_SCREENSHOTS=/tmp/nexora-capturas node --test tests/web.test.mjs`.
@@ -56,12 +54,12 @@ No incluyas credenciales, identificadores de dispositivo ni URL firmadas en el r
 
 ## Resultado de la primera versión
 
-En Linux pasaron 22 pruebas automatizadas, 13 unitarias y 9 de integración en Chromium. Se usaron imágenes de prueba HLS sintéticas para simular fallos de red. También se verificó con Chromium la reproducción inicial de las seis señales del [catálogo](canales.md) desde el servidor local. Son comprobaciones puntuales. La cobertura, los derechos por programa y el ancho de banda pueden cambiar el resultado en otro lugar o momento.
+En Linux pasaron 35 pruebas automatizadas, 22 unitarias y 13 de integración en Chromium. Se usaron imágenes de prueba HLS sintéticas para simular fallos de red. También se verificó con Chromium la reproducción inicial de las 127 señales del [catálogo](canales.md) desde el servidor local. Son comprobaciones puntuales. La cobertura, los derechos por programa y el ancho de banda pueden cambiar el resultado en otro lugar o momento.
 
 Para repetir la prueba opcional en vivo, inicia `npm start` después de compilar y ejecuta `node scripts/check-live.mjs` en otra terminal. Acepta identificadores de canales separados por espacios y comprueba si el navegador comunica reproducción, dimensiones de imagen y datos de audio decodificados. No sustituye a mirar y escuchar el programa en el televisor.
 
 Las pruebas de navegación y reproducción con dobles de los sistemas operativos no validan los decodificadores de los televisores. Los casos físicos de la tabla continúan pendientes.
 
-## Actualización web de listas personales
+## Antecedente de la versión 1.0 con listas personales
 
 Se ejecutaron 27 pruebas automatizadas en total. Los cinco casos adicionales verifican formato M3U y JSON, deduplicación, límites, separación del catálogo central, importación de archivo y repositorio, reproducción simulada, favoritos, exportación JSON y conservación de la lista ante un error de actualización. El repositorio remoto de la prueba se simuló en Chromium. El servidor real debe permitir la lectura directa desde el navegador. También se verificó el ejemplo regional y el ancho de las páginas a 320, 390 y 1280 píxeles.

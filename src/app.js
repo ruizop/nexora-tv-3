@@ -47,47 +47,96 @@ function onState(state, detail) {
   wake()
 }
 const player = createPlayer({ video: $('video'), container: $('#media'), onState })
-function visible() {
-  return channels.filter((c) =>
-    filter === 'saved' ? favorites.has(c.id) : filter === 'all' || filter === c.category,
-  )
+const topics = $('#topics')
+const genreButton = $('#genres')
+let genre = ''
+const rows = new Map()
+let previous
+function openGenres() {
+  const counts = new Map()
+  for (const c of channels) {
+    if (!inGroup(c)) continue
+    const label = c.genre || 'Otros'
+    counts.set(label, (counts.get(label) || 0) + 1)
+  }
+  const options = $('#options')
+  options.textContent = ''
+  for (const label of ['', ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'es'))]) {
+    const button = document.createElement('button')
+    button.textContent = label ? label + ' · ' + counts.get(label) : 'Todas las categorías'
+    button.setAttribute('aria-pressed', String(genre === label))
+    button.onclick = () => {
+      topics.close()
+      genre = label
+      genreButton.textContent = (genre || 'Categorías') + ' ▾'
+      refresh()
+      navigation.focusActive()
+    }
+    options.appendChild(button)
+  }
+  topics.showModal()
+  ;(options.querySelector('[aria-pressed=true]') || options.firstChild).focus()
 }
-function update() {
+function inGroup(c) {
+  return filter === 'saved' ? favorites.has(c.id) : filter === 'all' || filter === c.category
+}
+function refresh() {
+  const items = visible()
+  if (!busy && items.length && !items.includes(selected)) {
+    selected = items[0]
+    onState('stopped', '')
+  }
+  render()
+  const row = rows.get(selected.id)
+  if (row && list.scrollHeight > list.clientHeight) list.scrollTop = row.offsetTop - list.offsetTop
+}
+function visible() {
+  return channels.filter((c) => inGroup(c) && (!genre || genre === (c.genre || 'Otros')))
+}
+function update(changed) {
   $('#name').textContent = selected.name
   const detail = $('#detail')
   detail.innerHTML = icon('pin')
   detail.appendChild(
     document.createTextNode(
-      selected.city + '   ·   ' + selected.category + (selected.genre ? '   ·   ' + selected.genre : ''),
+      selected.city +
+        '   ·   ' +
+        selected.category +
+        (selected.genre ? '   ·   ' + selected.genre : ''),
     ),
   )
   const saved = favorites.has(selected.id)
   save.setAttribute('aria-pressed', String(saved))
   save.innerHTML = icon('star') + (saved ? 'En favoritos' : 'Agregar a favoritos')
-  list.querySelectorAll('.channel').forEach((row) => {
-    const active = row.dataset.id === selected.id
-    const marked = favorites.has(row.dataset.id)
-    row.classList.toggle('selected', active)
-    row.classList.toggle('saved', marked)
-    row.setAttribute('aria-current', String(active))
-    row.querySelector('[data-action]').title = marked ? 'Quitar de favoritos' : 'Agregar a favoritos'
-    row.setAttribute(
-      'aria-label',
-      row.querySelector('.label').textContent + (marked ? ', favorito' : ''),
-    )
-  })
+  for (const id of new Set([previous, selected.id, changed])) mark(rows.get(id))
+  previous = selected.id
+}
+function mark(row) {
+  if (!row) return
+  const active = row.dataset.id === selected.id
+  const marked = favorites.has(row.dataset.id)
+  row.classList.toggle('selected', active)
+  row.classList.toggle('saved', marked)
+  row.setAttribute('aria-current', String(active))
+  row.querySelector('[data-action]').title = marked ? 'Quitar de favoritos' : 'Agregar a favoritos'
+  row.setAttribute(
+    'aria-label',
+    row.querySelector('.label').textContent + (marked ? ', favorito' : ''),
+  )
 }
 function render() {
   const items = visible()
   $('#count').textContent = items.length
   list.textContent = ''
   list.scrollTop = 0
+  rows.clear()
+  const fragment = document.createDocumentFragment()
   for (const c of items) {
     const row = document.createElement('button')
     row.className = 'channel'
     row.dataset.id = c.id
     row.innerHTML =
-      logo(c.id) +
+      logo(c.id, c.name) +
       '<span class="label"><strong></strong> <small></small></span>' +
       '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
       '<span class="star" data-action="favorite">' +
@@ -95,13 +144,16 @@ function render() {
       '</span>'
     row.querySelector('strong').textContent = c.name
     row.querySelector('small').textContent =
-      c.personal || (c.category === 'Regional' ? c.city : c.category)
+      c.personal || (c.category === 'Nacional' ? c.category : c.city) + ' · ' + c.genre
     row.onclick = (event) => {
       if (event.target.closest('[data-action=favorite]')) toggleFavorite(c)
       else tune(c)
     }
-    list.appendChild(row)
+    rows.set(c.id, row)
+    mark(row)
+    fragment.appendChild(row)
   }
+  list.appendChild(fragment)
   if (!items.length)
     list.innerHTML =
       filter === 'saved'
@@ -132,7 +184,7 @@ function toggleFavorite(c) {
     const refocus = list.contains(document.activeElement)
     render()
     if (refocus) navigation.focusActive()
-  } else update()
+  } else update(c.id)
 }
 function change(delta) {
   const items = visible()
@@ -153,7 +205,7 @@ function back() {
     player.stop()
     return true
   }
-  if (filter !== 'all') {
+  if (genre || filter !== 'all') {
     $('[data-filter=all]').click()
     navigation.focusActive()
     return true
@@ -162,7 +214,8 @@ function back() {
     location.href = './'
     return true
   }
-  if (window.tizen && window.tizen.application) window.tizen.application.getCurrentApplication().exit()
+  if (window.tizen && window.tizen.application)
+    window.tizen.application.getCurrentApplication().exit()
   return false
 }
 
@@ -196,6 +249,8 @@ function start(data) {
       if (e.persisted) location.reload()
     })
   }
+  genreButton.onclick = openGenres
+  $('#closeTopics').onclick = () => topics.close()
   selected = channels[0]
   render()
   control($('[data-filter=saved]'), 'star', 'Favoritos')
@@ -205,14 +260,9 @@ function start(data) {
       document
         .querySelectorAll('#filters button')
         .forEach((el) => el.setAttribute('aria-pressed', String(el === button)))
-      const items = visible()
-      if (!busy && items.length && !items.includes(selected)) {
-        selected = items[0]
-        onState('stopped', '')
-      }
-      render()
-      const row = list.querySelector('.selected')
-      if (row && list.scrollHeight > list.clientHeight) list.scrollTop = row.offsetTop - list.offsetTop
+      genre = ''
+      genreButton.textContent = 'Categorías ▾'
+      refresh()
     }
   })
   save.onclick = () => toggleFavorite(selected)
@@ -224,6 +274,8 @@ function start(data) {
   expand.onclick = () => navigation.setFullscreen(!navigation.isFullscreen())
   onState('stopped', '')
   navigation = setupNavigation({
+    topics,
+    genreButton,
     listsButton: $('#myLists'),
     onChannel: change,
     onMute: toggleMute,
@@ -270,7 +322,10 @@ function clock() {
 }
 function network() {
   $('#connection').innerHTML = navigator.onLine ? icon('wifi') : icon('offline') + ' Sin conexión'
-  $('#connection').setAttribute('aria-label', navigator.onLine ? 'Conectado a la red' : 'Sin conexión')
+  $('#connection').setAttribute(
+    'aria-label',
+    navigator.onLine ? 'Conectado a la red' : 'Sin conexión',
+  )
 }
 $('#direction').innerHTML = icon('direction')
 $('#return').innerHTML = icon('back')

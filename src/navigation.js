@@ -94,7 +94,16 @@ function browserFullscreen(enabled) {
   }
 }
 
-export function setupNavigation({ listsButton, onBack, onChannel, onFavorite, onFullscreen, onMute }) {
+export function setupNavigation({
+  topics,
+  genreButton,
+  listsButton,
+  onBack,
+  onChannel,
+  onFavorite,
+  onFullscreen,
+  onMute,
+}) {
   const unregister = registerRemote(window.tizen && window.tizen.tvinputdevice)
   const classes = document.body.classList
   const filters = () => buttons('#filters button')
@@ -124,6 +133,10 @@ export function setupNavigation({ listsButton, onBack, onChannel, onFavorite, on
   }
 
   function back() {
+    if (topics?.open) {
+      topics.close()
+      return true
+    }
     if (!fullscreen) return onBack() !== false
     setFullscreen(false)
     return true
@@ -142,18 +155,22 @@ export function setupNavigation({ listsButton, onBack, onChannel, onFavorite, on
     const tabs = fullscreen ? [] : filters()
     const player = controls()
     if (listsButton && active === listsButton) {
+      if (key === 'ArrowDown') focus(genreButton || preferred(tabs))
+    } else if (genreButton && active === genreButton) {
       if (key === 'ArrowDown') focus(preferred(tabs))
+      if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
     } else if (list.includes(active)) {
       if (key === 'ArrowRight') {
         lastChannel = active
         focus(transport(player))
-      } else if (key === 'ArrowUp' && active === list[0]) {
+      } else if (key === 'ArrowLeft' || (key === 'ArrowUp' && active === list[0])) {
         focus(preferred(tabs))
       } else if (vertical) {
         focus(list[list.indexOf(active) + step])
       }
     } else if (tabs.includes(active)) {
-      if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
+      if (key === 'ArrowUp' && genreButton) focus(genreButton)
+      else if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
       else if (key === 'ArrowDown') focus(preferred(list) || transport(player))
       else if (key === 'ArrowRight' && active === tabs[tabs.length - 1]) focus(transport(player))
       else if (!vertical) focus(tabs[tabs.indexOf(active) + step])
@@ -172,6 +189,18 @@ export function setupNavigation({ listsButton, onBack, onChannel, onFavorite, on
   function handleKey(event) {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return
     let key = codes[event.keyCode] || event.key || ''
+    if (topics?.open) {
+      const options = buttons('#topics button')
+      const i = options.indexOf(document.activeElement)
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
+        const step = ['ArrowUp', 'ArrowLeft'].includes(key) ? -1 : 1
+        focus(options[(i + options.length + step) % options.length])
+      } else if (['Back', 'GoBack', 'Backspace', 'Return', 'Escape'].includes(key)) back()
+      else if (['Enter', 'Select', 'OK', ' '].includes(key)) options[i]?.click()
+      else return
+      event.preventDefault()
+      return
+    }
     if (key.length === 1) key = key.toLowerCase()
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
       event.preventDefault()

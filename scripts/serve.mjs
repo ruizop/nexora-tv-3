@@ -14,13 +14,20 @@ const types = {
 }
 // Solo durante la vista previa privada que incluye las descargas de escritorio.
 const packages = new Set(['/Nexora-TV-Windows.exe', '/Nexora-TV-Mac.zip'])
+// Descargas opcionales de la compilación de pruebas, fuera de dist y de Vercel.
+const files = new Set([
+  '/Nexora-TV-1.1.zip', '/Nexora-TV-1.1-debug.apk', '/Nexora-TV-Tizen-1.1.zip',
+  '/Manual-Nexora-TV-1.1.pdf', '/Chile.m3u', '/Mundo.m3u',
+  '/Nexora-TV-GitHub-1.1.zip', '/SHA256-1.1.txt',
+])
 const port = Number(process.env.PORT || 3000)
 createServer(async (req, res) => {
   try {
     let path = new URL(req.url, 'http://localhost').pathname
     if (path === '/') path = '/index.html'
-    if (process.env.NEXORA_DESKTOP === '1' && packages.has(path)) {
-      const body = await readFile('./desktop/out' + path)
+    const download = process.env.NEXORA_DOWNLOADS && files.has(path)
+    if (process.env.NEXORA_DESKTOP === '1' && (packages.has(path) || download)) {
+      const body = await readFile((download ? process.env.NEXORA_DOWNLOADS : './desktop/out') + path)
       res.writeHead(200, {
         'Content-Type': path.endsWith('.zip') ? 'application/zip' : 'application/octet-stream',
         'Content-Disposition': 'attachment; filename="' + path.slice(1) + '"',

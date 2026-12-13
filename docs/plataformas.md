@@ -2,7 +2,7 @@
 
 Si descargaste **Nexora-TV-Tizen-5.5.zip**, extráelo en una carpeta vacía. Contiene `dist-tizen/` listo para firmar. Puedes pasar directamente a la sección Samsung y ejecutar los comandos desde la carpeta que contiene `dist-tizen/`. El ZIP no se instala directamente en el televisor.
 
-Para **Nexora-TV-1.0-debug.apk** solo necesitas Platform Tools y un destino Android TV o Google TV de pruebas. Una vez emparejado, ejecuta `adb devices` y `adb install -r Nexora-TV-1.0-debug.apk` desde la carpeta de descarga. La firma es de depuración. Una compilación local con otro certificado requerirá desinstalar la anterior, lo que borra los favoritos de esa instalación.
+Para **Nexora-TV-1.1-debug.apk** solo necesitas Platform Tools y un destino Android TV o Google TV de pruebas. Una vez emparejado, ejecuta `adb devices` y `adb install -r Nexora-TV-1.1-debug.apk` desde la carpeta de descarga. La firma es de depuración. Una compilación local con otro certificado requerirá desinstalar la anterior, lo que borra los favoritos de esa instalación.
 
 ## Compilar desde el código
 
@@ -51,13 +51,19 @@ adb shell am start -n cl.nexora.tv/.MainActivity
 
 El APK de depuración es para pruebas internas. Comprueba que aparece **Nexora TV** en el iniciador y ejecuta las [pruebas con mando y red](pruebas.md). Si el dispositivo solo muestra una pantalla en negro al abrir la aplicación, verifica la versión del WebView y la presencia de `index.html` y `channels.json` en los assets del APK.
 
+### Reproducción prolongada en Android 1.1
+
+Android lee el catálogo de forma secuencial y conserva en el puente solo las direcciones de las emisoras y las señales. Si una señal ofrece varias pistas de audio identificadas por idioma, Media3 da preferencia al español. En televisores que Android clasifica como de poca memoria, Media3 prioriza las variantes de hasta 1280 × 720 para reducir la carga del decodificador. La calidad disponible sigue dependiendo de la señal y de la red.
+
+Para comprobar el consumo, inicia una señal con el mando, espera cinco minutos y ejecuta `adb shell dumpsys meminfo cl.nexora.tv`. Registra el valor de **TOTAL PSS**. Cambia varias veces entre canales nacionales e internacionales y vuelve al primero. Compara el consumo tras otros cinco minutos y después de una hora. Repite la secuencia si hay un aumento continuo, cortes o audio duplicado. Al ir a Inicio, comprueba que se detiene la emisión y que al volver solo se escucha un canal.
+
 ## Arquitectura y actualizaciones
 
 - **Catálogo.** Edita `public/channels.json`, comprueba la procedencia y los permisos de la emisora, ejecuta las pruebas y recompila. Los dos paquetes para TV incluyen una copia local. Para aplicar cambios en los televisores, instala una actualización firmada por el mismo autor. Conserva los identificadores de los canales para mantener los favoritos.
 - **Controles.** `src/navigation.js` traduce las teclas a acciones. Android convierte los códigos físicos en eventos del DOM. Atrás consulta `window.nexoraBack()` antes de cerrar la actividad. En Samsung el registro usa `tizen.tvinputdevice`.
 - **Vídeo.** `src/player.js` mantiene una sesión activa, descarta eventos antiguos y gestiona la reconexión. Samsung usa AVPlay y los navegadores HLS nativo o Hls.js. El adaptador Android envía `play(url, id)`, `stop()`, `setMuted(valor)` y `resize(x, y, ancho, alto, anchoViewport, altoViewport)` a `window.NexoraAndroid`. El reproductor responde con `window.nexoraAndroidState(id, estado)`. Los estados son `loading`, `playing` y `error`.
 - **Aislamiento en Android.** WebViewAssetLoader sirve archivos locales. El puente solo acepta las URL HTTPS de reproducción del catálogo incluido en el APK. Las páginas oficiales se abren fuera de WebView si hay un navegador disponible. Media3 usa una sola textura, conserva las proporciones del vídeo, fija un objetivo de 16 MiB para el búfer comprimido y libera el reproductor en segundo plano.
-- **Límites de validación.** Se verificó la sintaxis XML de los manifiestos. Se compilaron las dos clases Java con ECJ 3.40, clases Android de Robolectric API 34, Media3 1.6.1 y AndroidX WebKit 1.12.1. AAPT2 compiló y enlazó los recursos de Android de forma aislada. La compilación completa del APK de depuración con JDK 17, SDK 35 y Gradle 8.12.1 finalizó correctamente. Se verificaron las firmas v1 y v2 con apksigner, la actividad Leanback y la igualdad de los recursos empaquetados con la compilación web. Quedan pendientes la firma del WGT y las pruebas en dispositivos físicos.
+- **Verificaciones de la versión 1.0.** Se verificó la sintaxis XML de los manifiestos. Se compilaron las dos clases Java con ECJ 3.40, clases Android de Robolectric API 34, Media3 1.6.1 y AndroidX WebKit 1.12.1. AAPT2 compiló y enlazó los recursos de Android de forma aislada. La compilación completa del APK de depuración con JDK 17, SDK 35 y Gradle 8.12.1 finalizó correctamente. Se verificaron las firmas v1 y v2 con apksigner, la actividad Leanback y la igualdad de los recursos empaquetados con la compilación web. Quedan pendientes la firma del WGT y las pruebas en dispositivos físicos.
 
 ### Extensión a otros fabricantes
 
@@ -67,3 +73,7 @@ El APK de depuración es para pruebas internas. Comprueba que aparece **Nexora T
 | Hisense VIDAA | Confirmar con el fabricante el SDK y el canal de distribución. Añadir el adaptador de reproducción y el mapa de teclas según las capacidades del modelo. | Validar permisos, TLS, reproducción sostenida y navegación con un equipo físico. |
 
 Los dos destinos son futuros. Cada adaptador nuevo debe reutilizar el catálogo, los identificadores de favoritos y el control de sesión, y superar la matriz de pruebas con su mando real.
+
+## Estado de la versión 1.1
+
+El APK de depuración usa el código de versión 2 y tiene firmas v1 y v2 verificadas con apksigner. El ZIP para Tizen contiene los recursos compilados y config.xml para Tizen Studio. Requiere vincular el televisor y firmar el WGT. Las listas personales y el área privada se ofrecen en web y computador. El mando permite filtrar por grupo y por tema en los paquetes de TV. No se comprobó en un televisor físico.
