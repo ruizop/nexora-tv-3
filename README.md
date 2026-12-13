@@ -1,0 +1,55 @@
+# Nexora TV 1.0
+
+Aplicación de televisión chilena por internet para hogares con dificultades de recepción terrestre. No pide registro, suscripción ni tarjeta. Se necesita conexión a internet y el proveedor puede cobrar por los datos. No recibe señales por antena ni permite ver emisiones sin conexión.
+
+## Probar en un computador
+
+Usa Node.js 22 o 24 y npm. En la carpeta que contiene este archivo ejecuta los dos comandos siguientes.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000) en un navegador actualizado. Selecciona un canal o pulsa el botón central. Al inicio se muestra una ilustración fotográfica generada de Santiago. No se descarga video hasta pedirlo. El reloj corresponde a Santiago de Chile.
+
+Si descargaste el ZIP de entrega con `dist/` ya compilado, basta con `npm start` y Node.js. No hace falta instalar las dependencias para servir los archivos de ese directorio. Para detener el servidor pulsa Ctrl+C.
+
+## Usar el control remoto
+
+| Acción | Control remoto | Teclado web |
+| --- | --- | --- |
+| Recorrer lista, filtros y reproductor | Flechas | Flechas |
+| Sintonizar o activar el botón enfocado | OK | Enter o espacio |
+| Cambiar de canal dentro del filtro | CH+ / CH− | Re Pág / Av Pág |
+| Guardar o quitar el canal enfocado | Verde o amarillo, si existen, o botón de estrella | A |
+| Ver los guardados | Filtro con estrella | Flechas y Enter |
+| Pantalla completa | Botón de cuatro esquinas del reproductor | F |
+| Cambiar canal en pantalla completa | Arriba o abajo | Arriba o abajo |
+| Silenciar | Volumen del televisor | M |
+| Salir de pantalla completa, detener o volver | Atrás | Esc |
+
+Para entrar a los filtros, sube desde el primer canal. Para ir al reproductor, pulsa derecha desde la lista. La flecha izquierda permite regresar desde el primer control. Las flechas mueven el foco sin descargar otra señal. Los favoritos permanecen en el dispositivo si admite almacenamiento local. Al borrar los datos de la aplicación o del navegador se pierden.
+
+## Instalación y pruebas
+
+- [Samsung UN55TU8200GXZS con Tizen 5.5, Android TV y Google TV](docs/plataformas.md). Incluye firma, instalación, arquitectura y adaptación futura a LG webOS e Hisense VIDAA.
+- [Pruebas de compatibilidad y registro por dispositivo](docs/pruebas.md). Incluye pruebas con el mando e interrupción de la conexión.
+- [Motores HLS y reconexión](docs/reproductor.md).
+- [Catálogo, procedencia y actualización](docs/canales.md).
+
+`npm run build` genera la web estática en `dist/` y el proyecto Samsung sin firmar en `dist-tizen/`. Para generar los dos directorios se usa un único catálogo. Android incorpora `dist/` en el APK. La interfaz usa JavaScript sin framework, CSS adaptable y una fuente local. Cada adaptador administra un único reproductor. Hls.js solo se evalúa si se necesita en la web.
+
+Para las pruebas automatizadas usa `npm test` después de instalar FFmpeg y Chromium según la guía de pruebas. Las pruebas no consumen televisión en vivo. Para comprobar las emisiones reales, con el servidor iniciado abre otra terminal y ejecuta `node scripts/check-live.mjs` o `node scripts/check-live.mjs tvn3 tvu`. Esta última prueba consume datos, no graba los programas y requiere Chromium con H.264/AAC.
+
+## GitHub y Vercel
+
+Mantener este repositorio independiente con el nombre `nexora-tv`. No contiene claves, cuentas de usuario, certificados de firma ni integraciones de despliegue automático. Para recuperarlo desde el archivo Git entregado se puede ejecutar `git clone nexora-tv.bundle nexora-tv` en una carpeta nueva.
+
+El archivo `vercel.json` indica `npm ci`, `npm run build` y salida `dist`. Solo los archivos estáticos de esa carpeta se deben servir. El proyecto de Vercel se prepara sin conexión automática con GitHub. La [documentación de Vercel sobre el primer despliegue](https://vercel.com/docs/platforms/multi-project-platforms/reference) advierte que puede ir a producción. No realizarlo ni conectar una rama de publicación hasta recibir autorización y revisar las condiciones de cada emisora.
+
+## Créditos y privacidad
+
+Hls.js se distribuye con su licencia Apache 2.0 y Manrope con la licencia SIL Open Font License. El build incluye los avisos junto a los archivos. Gradle Wrapper incluye su licencia en `android/gradle/wrapper/`. Las denominaciones de los canales pertenecen a sus titulares. Los distintivos tipográficos identifican señales y no implican patrocinio.
+
+Nexora no contiene analítica propia ni registra el historial de visualización en un servidor. El alojamiento web recibe las peticiones de la página. Al reproducir, el dispositivo se comunica directamente con los servidores de las emisoras y sus proveedores de distribución, que reciben datos de conexión como la IP.

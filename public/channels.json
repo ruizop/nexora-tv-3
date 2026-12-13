@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "channels": [
+    {
+      "id": "tvn3",
+      "name": "TVN 3",
+      "category": "Nacional",
+      "city": "Santiago",
+      "source": "https://www.tvn.cl/en-vivo",
+      "stream": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8",
+      "genre": "Archivo de TVN"
+    },
+    {
+      "id": "red",
+      "name": "La Red",
+      "category": "Nacional",
+      "city": "Santiago",
+      "source": "https://www.lared.cl/senal-online",
+      "stream": "https://ddycmnicl95kp.cloudfront.net/live/xmw27slnrnv8/master.m3u8",
+      "genre": "Generalista"
+    },
+    {
+      "id": "ucv",
+      "name": "UCV TV",
+      "category": "Nacional",
+      "city": "Viña del Mar",
+      "source": "https://www.ucvtv.cl/",
+      "player": "https://rudo.video/live/ucvtv2",
+      "stream": "https://unlimited1-cl-isp.dps.live/ucvtv2/ucvtv2.smil/playlist.m3u8",
+      "genre": "Cultura"
+    },
+    {
+      "id": "cdtv",
+      "name": "Cámara TV",
+      "category": "Nacional",
+      "city": "Valparaíso",
+      "source": "https://www.cdtv.cl/",
+      "stream": "https://tls-cl.cdnz.cl/streamdiptudadosa/live/playlist.m3u8",
+      "genre": "Parlamentaria"
+    },
+    {
+      "id": "tvu",
+      "name": "TVU",
+      "category": "Regional",
+      "city": "Concepción",
+      "source": "https://www.tvu.cl/",
+      "player": "https://rudo.video/live/tvu",
+      "stream": "https://unlimited1-cl-isp.dps.live/tvu/tvu.smil/playlist.m3u8",
+      "genre": "Universitaria"
+    },
+    {
+      "id": "c9",
+      "name": "Canal 9 Bío Bío",
+      "category": "Regional",
+      "city": "Concepción",
+      "source": "https://www.canal9.cl/",
+      "player": "https://rudo.video/live/c9",
+      "stream": "https://unlimited1-cl-isp.dps.live/c9/c9.smil/playlist.m3u8",
+      "genre": "Actualidad"
+    }
+  ]
+}

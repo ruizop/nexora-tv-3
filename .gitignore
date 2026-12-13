@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-tizen/
+.vercel/
+.env*
+*.wgt
+*.p12
+*.jks
+*.keystore

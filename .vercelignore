@@ -1,0 +1,9 @@
+android/
+docs/
+tests/
+dist/
+dist-tizen/
+*.wgt
+*.p12
+*.jks
+*.keystore

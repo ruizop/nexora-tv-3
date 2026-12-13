@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <title>Nexora TV · Televisión abierta de Chile</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="./mark.svg" alt="" />Nexora<span>TV</span></div>
+      <div class="region">
+        <svg viewBox="0 0 30 20" aria-hidden="true">
+          <path fill="#fff" d="M0 0h30v20H0z" />
+          <path fill="#ed3344" d="M0 10h30v10H0z" />
+          <path fill="#1458ce" d="M0 0h10v10H0z" />
+          <path fill="#fff" d="m5 1.5 1 2.4h2.5l-2 1.6.6 2.5L5 6.6 2.9 8l.6-2.5-2-1.6H4z" /></svg
+        >Chile
+      </div>
+      <span id="connection" role="status"></span>
+      <time id="time"></time>
+    </header>
+    <main>
+      <aside aria-label="Selector de canales">
+        <h1>Canales <span id="count"></span></h1>
+        <nav id="filters" aria-label="Filtrar canales">
+          <button data-filter="all" aria-pressed="true">Todos</button>
+          <button data-filter="Nacional">Nacionales</button>
+          <button data-filter="Regional">Regionales</button>
+          <button data-filter="saved" aria-label="Favoritos" title="Favoritos"></button>
+        </nav>
+        <div id="channels"></div>
+      </aside>
+      <section id="screen" aria-label="Reproductor">
+        <div id="frame">
+          <div id="media"><video playsinline preload="none"></video></div>
+          <div id="poster"></div>
+          <div id="shade"></div>
+          <div class="live"><i></i>EN VIVO</div>
+          <button data-action="play" id="transport" aria-label="Reproducir"></button>
+          <div id="status" role="status"></div>
+          <button data-action="mute" aria-label="Silenciar"></button>
+          <button data-action="fullscreen" aria-label="Pantalla completa"></button>
+        </div>
+        <div class="info">
+          <div>
+            <h2 id="name"></h2>
+            <div id="detail"></div>
+          </div>
+          <button data-action="favorite" id="save"></button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span><kbd id="direction"></kbd>Navegar</span>
+      <span><kbd>OK</kbd>Ver canal</span>
+      <span><kbd>CH ±</kbd>Cambiar canal</span>
+      <span><kbd id="return"></kbd>Volver</span>
+      <span class="guide" id="expand"></span>
+    </footer>
+    <!-- TV -->
+    <script src="./app.js"></script>
+  </body>
+</html>
