@@ -1,0 +1,41 @@
+.desktop-home {
+  padding: 0.42rem 0.85rem;
+  margin-right: 1rem;
+  border: 1px solid #40536d;
+  color: #f5f8ff;
+  background: #182637;
+  font: inherit;
+  font-size: 0.96rem;
+  border-radius: 22px;
+  cursor: pointer;
+  min-height: 2.55rem;
+}
+.desktop-home:hover {
+  background: #2b435e;
+}
+header .desktop-home:focus-visible {
+  outline: 3px solid white;
+}
+@media (max-width: 550px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  header .desktop-home {
+    font-size: 14px;
+    padding: 6px 10px;
+    margin: 0 5px;
+  }
+  header .region,
+  header time,
+  header #connection {
+    display: none;
+  }
+  header .brand {
+    font-size: 20px;
+  }
+  header .brand img {
+    width: 22px;
+    margin-right: 5px;
+  }
+}

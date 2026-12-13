@@ -12,11 +12,25 @@ const types = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain',
 }
+// Solo durante la vista previa privada que incluye las descargas de escritorio.
+const packages = new Set(['/Nexora-TV-Windows.exe', '/Nexora-TV-Mac.zip'])
 const port = Number(process.env.PORT || 3000)
 createServer(async (req, res) => {
   try {
     let path = new URL(req.url, 'http://localhost').pathname
     if (path === '/') path = '/index.html'
+    if (process.env.NEXORA_DESKTOP === '1' && packages.has(path)) {
+      const body = await readFile('./desktop/out' + path)
+      res.writeHead(200, {
+        'Content-Type': path.endsWith('.zip') ? 'application/zip' : 'application/octet-stream',
+        'Content-Disposition': 'attachment; filename="' + path.slice(1) + '"',
+        'Content-Length': body.length,
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-store',
+      })
+      res.end(body)
+      return
+    }
     if (!/^\/[\w.-]+$/.test(path) || !types[extname(path)]) throw Error()
     const body = await readFile('./dist' + path)
     res.writeHead(200, { 'Content-Type': types[extname(path)], 'Cache-Control': 'no-store' })

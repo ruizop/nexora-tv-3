@@ -2,6 +2,10 @@
 
 Aplicación de televisión chilena por internet para hogares con dificultades de recepción terrestre. No pide registro, suscripción ni tarjeta. Se necesita conexión a internet y el proveedor puede cobrar por los datos. No recibe señales por antena ni permite ver emisiones sin conexión.
 
+## Aplicación para Windows y macOS
+
+Consulta la [guía de uso y compilación de los ejecutables](desktop/README.md).
+
 ## Probar en un computador
 
 Usa Node.js 22 o 24 y npm. En la carpeta que contiene este archivo ejecuta los dos comandos siguientes.
