@@ -20,7 +20,7 @@ try {
 let channels,
   selected,
   navigation,
-  filter = 'all',
+  filter = 'home',
   busy = false,
   hideTimer
 
@@ -49,7 +49,27 @@ function onState(state, detail) {
 const player = createPlayer({ video: $('video'), container: $('#media'), onState })
 const topics = $('#topics')
 const genreButton = $('#genres')
-let genre = ''
+let genre = '', country = '', query = ''
+let recent = []
+try { recent = JSON.parse(localStorage.getItem('nexora.recent.v1') || '[]') } catch (_) {}
+const countryOf = c => c.category === 'Internacional' ? c.city : 'Chile'
+Object.defineProperty(topics, 'open', {get: () => !topics.hidden})
+topics.showModal = () => { topics.hidden = false }
+topics.close = () => { topics.hidden = true; (document.querySelector('#filters [aria-pressed=true]') || genreButton).focus() }
+function choose(title, choices) {
+  const options = $('#options'); options.textContent = ''
+  topics.setAttribute('aria-label', title)
+  for (const [label, action] of choices) { const b=document.createElement('button'); b.textContent=label; b.onclick=action; options.appendChild(b) }
+  topics.showModal(); options.firstChild.focus()
+}
+function chooseCountry() {
+  choose('Países', [['Todos los países', () => applyCountry('')], ...Array.from(new Set(channels.map(countryOf))).sort((a,b)=>a.localeCompare(b,'es')).map(c=>[c,()=>applyCountry(c)])])
+}
+function applyCountry(c) { country=c; filter='countries'; topics.close(); refresh(); navigation.focusActive() }
+function searchMenu() {
+  choose('Buscar canal', [['Buscar: '+(query||'…'),()=>{filter='search';topics.close();refresh();navigation.focusActive()}], ...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789'.split('').map(ch=>[ch,()=>{query+=ch;searchMenu()}]), ['Espacio',()=>{query+=' ';searchMenu()}], ['Borrar',()=>{query=query.slice(0,-1);searchMenu()}], ['Limpiar',()=>{query='';searchMenu()}]])
+}
+function about() { choose('Acerca de NEXORA TV', [['NEXORA TV · 1.2 Professional',()=>{}],['Desarrollado por NEXORA',()=>{}],['Diseño y desarrollo de aplicaciones a medida',()=>{}],['Soporte: ruizop@gmail.com',()=>{location.href='mailto:ruizop@gmail.com?subject=NEXORA%20TV%20-%20Soporte'}],['Volver',()=>topics.close()]]) }
 const rows = new Map()
 let previous
 function openGenres() {
@@ -78,6 +98,11 @@ function openGenres() {
   ;(options.querySelector('[aria-pressed=true]') || options.firstChild).focus()
 }
 function inGroup(c) {
+  if(filter==='home') return c.category!=='Internacional'
+  if(filter==='countries') return !country || countryOf(c)===country
+  if(filter==='news') return /noticia|informaci/i.test(c.genre)
+  if(filter==='recent') return recent.includes(c.id)
+  if(filter==='search') return c.name.toLowerCase().includes(query.trim().toLowerCase())
   return filter === 'saved' ? favorites.has(c.id) : filter === 'all' || filter === c.category
 }
 function refresh() {
@@ -91,7 +116,8 @@ function refresh() {
   if (row && list.scrollHeight > list.clientHeight) list.scrollTop = row.offsetTop - list.offsetTop
 }
 function visible() {
-  return channels.filter((c) => inGroup(c) && (!genre || genre === (c.genre || 'Otros')))
+  const result=channels.filter((c) => inGroup(c) && (!genre || genre === (c.genre || 'Otros')))
+  return filter==='recent' ? result.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)) : result
 }
 function update(changed) {
   $('#name').textContent = selected.name
@@ -163,6 +189,8 @@ function render() {
 }
 function tune(c) {
   selected = c
+  recent=[c.id,...recent.filter(id=>id!==c.id)].slice(0,30)
+  try { localStorage.setItem('nexora.recent.v1',JSON.stringify(recent)) } catch (_) {}
   update()
   player.play(c)
   if (
@@ -205,8 +233,8 @@ function back() {
     player.stop()
     return true
   }
-  if (genre || filter !== 'all') {
-    $('[data-filter=all]').click()
+  if (genre || filter !== 'home') {
+    $('[data-filter=home]').click()
     navigation.focusActive()
     return true
   }
@@ -250,13 +278,19 @@ function start(data) {
     })
   }
   genreButton.onclick = openGenres
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='home')))
   $('#closeTopics').onclick = () => topics.close()
   selected = channels[0]
   render()
   control($('[data-filter=saved]'), 'star', 'Favoritos')
   document.querySelectorAll('#filters button').forEach((button) => {
     button.onclick = () => {
-      filter = button.dataset.filter
+      const target = button.dataset.filter
+      if(target==='about') {about();return}
+      if(target==='countries') {genre='';chooseCountry();return}
+      if(target==='search') {genre='';searchMenu();return}
+      filter = target
+      country=''; query=''
       document
         .querySelectorAll('#filters button')
         .forEach((el) => el.setAttribute('aria-pressed', String(el === button)))
