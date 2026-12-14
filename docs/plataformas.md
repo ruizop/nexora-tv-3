@@ -6,7 +6,7 @@ Para **Nexora-TV-1.1-debug.apk** solo necesitas Platform Tools y un destino Andr
 
 ## Compilar desde el código
 
-Los dos paquetes se generan desde la misma interfaz. Para preparar los archivos, ejecuta estos comandos en la raíz del repositorio con Node.js 22 o 24 y npm.
+Samsung Edition usa una interfaz exclusiva (public/samsung.html, public/samsung.css y src/samsung.js), con AVPlay compartido. Android conserva la interfaz general. La vista previa web de Samsung se encuentra en /samsung.html; utiliza HLS web, no AVPlay. Para preparar los archivos, ejecuta estos comandos en la raíz del repositorio con Node.js 22 o 24 y npm.
 
 ```sh
 npm ci
