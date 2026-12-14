@@ -42,7 +42,7 @@
         </h1>
         <section id="topics" role="dialog" aria-modal="true" aria-label="Seleccionar" hidden>
           <div class="topic-heading">
-            Categorías<button id="closeTopics" aria-label="Cerrar">×</button>
+            <span id="topicTitle">Categorías</span><button id="closeTopics" aria-label="Cerrar">×</button>
           </div>
           <div id="options"></div>
         </section>
@@ -51,6 +51,11 @@
           <button data-filter="Nacional" aria-label="Nacionales de Chile">Chile</button>
           <button data-filter="Regional" aria-label="Regionales de Chile">Regiones</button>
           <button data-filter="Internacional" aria-label="Internacionales">Mundo</button>
+          <button data-filter="news">Noticias</button>
+          <button data-filter="countries">Países</button>
+          <button data-filter="recent">Recientes</button>
+          <button data-filter="search">Buscar</button>
+          <button data-filter="about">Acerca de</button>
           <button data-filter="saved" aria-label="Favoritos" title="Favoritos"></button>
         </nav>
         <div id="channels"></div>
