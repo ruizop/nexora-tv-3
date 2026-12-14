@@ -1,5 +1,5 @@
 import { createPlayer } from './player.js'
-import { parseList, maxBytes, maxChannels } from './playlists.js'
+import { parseList, maxBytes } from './playlists.js'
 
 const vaultId = 'nexora.private.v1'
 const limitsId = 'nexora.private.limits.v1'
@@ -217,12 +217,8 @@ function start() {
     const file = el('file').files[0]
     if (!file || !el('authorized').checked) return
     edit(async (lists) => {
-      if (file.size > maxBytes) throw Error('El archivo supera 1 MB.')
+      if (file.size > maxBytes) throw Error('El archivo supera 8 MB.')
       const { channels, skipped } = parseList(await file.text())
-      if (
-        lists.reduce((count, list) => count + list.channels.length, channels.length) > maxChannels
-      )
-        throw Error('El máximo es de 200 canales privados. Quita una lista antes de continuar.')
       const name = file.name
         .replace(/\.[^.]+$/, '')
         .replace(/[\u202a-\u202e\u2066-\u2069]/g, '')
