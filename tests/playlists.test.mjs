@@ -20,7 +20,6 @@ test('Manifiestos de segmentos, URLs inseguras y tamaños excesivos se rechazan'
     '{}',
     '[',
     'x'.repeat(maxBytes + 1),
-    Array.from({ length: 201 }, (_, i) => stream + '?n=' + i).join('\n'),
   ])
     assert.throws(() => parseList(text))
   for (const addr of [
@@ -53,3 +52,5 @@ test('Los canales importados no reemplazan a los originales ni inyectan identifi
   assert.match(combined[1].id, /^personal-[a-f0-9-]+$/)
   assert.equal(catalogForWeb(base, lists, lists[0].id)[1].id, combined[1].id)
 })
+
+test('Importa más de 200 canales', () => { const data=Array.from({length:1500},(_,i)=>stream+'?n='+i).join('\n'); assert.equal(parseList(data).channels.length,1500) })
