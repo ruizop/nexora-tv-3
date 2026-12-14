@@ -40,14 +40,14 @@
           <span id="catalogName">Canales</span> <span id="count"></span>
           <button id="genres" aria-haspopup="dialog">Categorías ▾</button>
         </h1>
-        <dialog id="topics" aria-label="Categorías de canales">
+        <section id="topics" role="dialog" aria-modal="true" aria-label="Seleccionar" hidden>
           <div class="topic-heading">
             Categorías<button id="closeTopics" aria-label="Cerrar">×</button>
           </div>
           <div id="options"></div>
-        </dialog>
+        </section>
         <nav id="filters" aria-label="Filtrar canales">
-          <button data-filter="all" aria-pressed="true">Todos</button>
+          <button data-filter="home" aria-pressed="true">Inicio · Chile</button><button data-filter="all" aria-pressed="false">Todos</button>
           <button data-filter="Nacional" aria-label="Nacionales de Chile">Chile</button>
           <button data-filter="Regional" aria-label="Regionales de Chile">Regiones</button>
           <button data-filter="Internacional" aria-label="Internacionales">Mundo</button>
@@ -80,7 +80,7 @@
       <span><kbd>OK</kbd>Ver canal</span>
       <span><kbd>CH ±</kbd>Cambiar canal</span>
       <span><kbd id="return"></kbd>Volver</span>
-      <span class="guide" id="expand"></span>
+      <span class="guide" id="expand"></span><span class="developer">NEXORA · Aplicaciones a medida</span>
     </footer>
     <!-- TV -->
     <script src="./app.js"></script>
