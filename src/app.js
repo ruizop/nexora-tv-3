@@ -65,9 +65,10 @@ function choose(title, choices) {
 function chooseCountry() {
   choose('Países', [['Todos los países', () => applyCountry('')], ...Array.from(new Set(channels.map(countryOf))).sort((a,b)=>a.localeCompare(b,'es')).map(c=>[c,()=>applyCountry(c)])])
 }
-function applyCountry(c) { country=c; filter='countries'; topics.close(); refresh(); navigation.focusActive() }
+function applyCountry(c) { country=c; filter='countries'; syncFilter(); topics.close(); refresh(); navigation.focusActive() }
+function syncFilter(){ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter))); $('#catalogName').textContent=filter==='countries'?(country||'Países'):filter==='search'?'Buscar: '+query:filter==='home'?'Chile':({'all':'Todos','Nacional':'Nacionales','Regional':'Regiones','Internacional':'Mundo','news':'Noticias','recent':'Recientes','saved':'Favoritos'}[filter]||'Canales') }
 function searchMenu() {
-  choose('Buscar canal', [['Buscar: '+(query||'…'),()=>{filter='search';topics.close();refresh();navigation.focusActive()}], ...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789'.split('').map(ch=>[ch,()=>{query+=ch;searchMenu()}]), ['Espacio',()=>{query+=' ';searchMenu()}], ['Borrar',()=>{query=query.slice(0,-1);searchMenu()}], ['Limpiar',()=>{query='';searchMenu()}]])
+  choose('Buscar canal', [['Buscar: '+(query||'…'),()=>{filter='search';syncFilter();topics.close();refresh();navigation.focusActive()}], ...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789'.split('').map(ch=>[ch,()=>{query+=ch;searchMenu()}]), ['Espacio',()=>{query+=' ';searchMenu()}], ['Borrar',()=>{query=query.slice(0,-1);searchMenu()}], ['Limpiar',()=>{query='';searchMenu()}]])
 }
 function about() { choose('Acerca de NEXORA TV', [['NEXORA TV · 1.2 Professional',()=>{}],['Desarrollado por NEXORA',()=>{}],['Diseño y desarrollo de aplicaciones a medida',()=>{}],['Soporte: ruizop@gmail.com',()=>{location.href='mailto:ruizop@gmail.com?subject=NEXORA%20TV%20-%20Soporte'}],['Volver',()=>topics.close()]]) }
 const rows = new Map()
@@ -280,7 +281,8 @@ function start(data) {
   genreButton.onclick = openGenres
   document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='home')))
   $('#closeTopics').onclick = () => topics.close()
-  selected = channels[0]
+  selected = channels.find(c=>c.category==='Nacional') || channels[0]
+  syncFilter()
   render()
   control($('[data-filter=saved]'), 'star', 'Favoritos')
   document.querySelectorAll('#filters button').forEach((button) => {
@@ -296,7 +298,9 @@ function start(data) {
         .forEach((el) => el.setAttribute('aria-pressed', String(el === button)))
       genre = ''
       genreButton.textContent = 'Categorías ▾'
+      syncFilter()
       refresh()
+      navigation.focusActive()
     }
   })
   save.onclick = () => toggleFavorite(selected)
