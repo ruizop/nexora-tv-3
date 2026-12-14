@@ -24,6 +24,7 @@
       <div class="columns">
         <section>
           <h2>Agregar a mi catálogo</h2>
+          <p>Listas de GitHub (catálogo NEXORA):</p><div class="tabs"><button type="button" data-github-list="https://raw.githubusercontent.com/ruizop/nexora-tv-3/main/docs/Chile.m3u">Chile</button><button type="button" data-github-list="https://raw.githubusercontent.com/ruizop/nexora-tv-3/main/docs/Mundo.m3u">Mundo</button></div><p class="hint">Importa también cualquier lista pública M3U o JSON autorizada desde GitHub. Sin límite fijo de canales; sujeto al espacio del navegador.</p>
           <div class="tabs" role="group" aria-label="Tipo de importación">
             <button type="button" data-mode="url" aria-pressed="true">URL</button>
             <button type="button" data-mode="file" aria-pressed="false">Archivo</button>
@@ -55,7 +56,7 @@
             <div id="fromFile" hidden>
               <label for="file">Lista M3U, M3U8 o JSON</label>
               <input id="file" type="file" accept=".m3u,.m3u8,.json,.txt" disabled required />
-              <p class="hint">Hasta 1 MB en UTF-8. El archivo se lee en tu dispositivo.</p>
+              <p class="hint">Hasta 8 MB en UTF-8. El archivo se lee en tu dispositivo.</p>
             </div>
             <div id="fromSignal" hidden>
               <label for="stream">Dirección de la señal HLS</label>
