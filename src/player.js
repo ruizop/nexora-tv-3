@@ -132,7 +132,9 @@ function webEngine(video, session) {
 
   function begin(url, Hls) {
     if (!session.current()) return
-    if (Hls && Hls.isSupported()) {
+    if (nativeHls && /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || '')) {
+      video.src = url
+    } else if (Hls && Hls.isSupported()) {
       const { deviceMemory, hardwareConcurrency } = window.navigator
       // Los motores antiguos suelen omitir ambas propiedades. En ese caso
       // arrancamos con el perfil de menor consumo y dejamos que ABR se adapte.
@@ -173,7 +175,7 @@ function webEngine(video, session) {
     start(url, muted) {
       video.muted = muted
       Object.keys(listeners).forEach((key) => video.addEventListener(key, listeners[key]))
-      if (nativeHls && !window.MediaSource) {
+      if (nativeHls && (!window.MediaSource || /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || ''))) {
         begin(url)
       } else {
         loadHls()
