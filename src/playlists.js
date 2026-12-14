@@ -1,7 +1,6 @@
 // Los canales personales son independientes del inventario aprobado al compilar.
 const key = 'nexora.lists.v1'
-export const maxBytes = 1024 * 1024
-export const maxChannels = 200
+export const maxBytes = 8 * 1024 * 1024
 
 export function publicURL(value, hls = false) {
   let url
@@ -89,7 +88,7 @@ function entries(text) {
 }
 
 export function parseList(text) {
-  if (new TextEncoder().encode(text).length > maxBytes) throw Error('La lista supera 1 MB.')
+  if (new TextEncoder().encode(text).length > maxBytes) throw Error('La lista supera 8 MB.')
   const rows = entries(text)
   const unique = new Map()
   for (const item of rows) {
@@ -114,8 +113,6 @@ export function parseList(text) {
         city: label(item.city, 'Mi lista'),
         genre: label(item.genre, ''),
       })
-    if (unique.size > maxChannels)
-      throw Error('El límite es de 200 señales. Divide la lista e inténtalo de nuevo.')
   }
   if (!unique.size)
     throw Error(
@@ -125,7 +122,7 @@ export function parseList(text) {
 }
 
 export async function fetchList(url, controller) {
-  const timer = setTimeout(() => controller.abort(), 12000)
+  const timer = setTimeout(() => controller.abort(), 30000)
   try {
     const response = await fetch(listURL(url), {
       signal: controller.signal,
@@ -139,7 +136,7 @@ export async function fetchList(url, controller) {
         'El servidor respondió con HTTP ' + response.status + '. Prueba con un archivo local.',
       )
     if (Number(response.headers.get('Content-Length')) > maxBytes)
-      throw Error('La lista supera 1 MB.')
+      throw Error('La lista supera 8 MB.')
     const reader = response.body.getReader(),
       decoder = new TextDecoder()
     let size = 0,
@@ -150,7 +147,7 @@ export async function fetchList(url, controller) {
       size += chunk.value.length
       if (size > maxBytes) {
         controller.abort()
-        throw Error('La lista supera 1 MB.')
+        throw Error('La lista supera 8 MB.')
       }
       text += decoder.decode(chunk.value, { stream: true })
     }
@@ -181,10 +178,6 @@ export function readLists() {
   })
 }
 export function writeLists(lists) {
-  if (lists.reduce((total, l) => total + l.channels.length, 0) > maxChannels)
-    throw Error(
-      'Se admiten hasta 200 canales personales en total. Quita una lista antes de guardar.',
-    )
   try {
     localStorage.setItem(key, JSON.stringify(lists))
   } catch {
