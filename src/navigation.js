@@ -160,20 +160,17 @@ export function setupNavigation({
       if (key === 'ArrowDown') focus(preferred(tabs))
       if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
     } else if (list.includes(active)) {
-      if (key === 'ArrowRight') {
-        lastChannel = active
-        focus(transport(player))
-      } else if (key === 'ArrowLeft' || (key === 'ArrowUp' && active === list[0])) {
-        focus(preferred(tabs))
-      } else if (vertical) {
-        focus(list[list.indexOf(active) + step])
-      }
+      const rect=active.getBoundingClientRect()
+      const candidates=list.filter(el=>el!==active).map(el=>{const r=el.getBoundingClientRect();const dx=r.left-rect.left,dy=r.top-rect.top;return {el,dx,dy}})
+      const next=candidates.filter(p=>vertical ? p.dy*step>5 : p.dx*step>5).sort((a,b)=>(vertical?Math.abs(a.dy)+Math.abs(a.dx)*3:Math.abs(a.dx)+Math.abs(a.dy)*3)-(vertical?Math.abs(b.dy)+Math.abs(b.dx)*3:Math.abs(b.dx)+Math.abs(b.dy)*3))[0]
+      if(next) focus(next.el)
+      else if(key==='ArrowLeft'||key==='ArrowUp') focus(preferred(tabs))
+      else if(key==='ArrowRight'){lastChannel=active;focus(transport(player))}
     } else if (tabs.includes(active)) {
-      if (key === 'ArrowUp' && genreButton) focus(genreButton)
-      else if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
-      else if (key === 'ArrowDown') focus(preferred(list) || transport(player))
-      else if (key === 'ArrowRight' && active === tabs[tabs.length - 1]) focus(transport(player))
-      else if (!vertical) focus(tabs[tabs.indexOf(active) + step])
+      if(key==='ArrowUp') focus(tabs[tabs.indexOf(active)-1]||genreButton)
+      else if(key==='ArrowDown') focus(tabs[tabs.indexOf(active)+1]||preferred(list))
+      else if(key==='ArrowRight') focus(preferred(list)||transport(player))
+      else if(key==='ArrowLeft') focus(genreButton)
     } else if (player.includes(active)) {
       const next = player[player.indexOf(active) + step]
       if (!vertical && !next && step < 0 && !fullscreen) {
