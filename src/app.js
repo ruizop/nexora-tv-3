@@ -52,13 +52,13 @@ const genreButton = $('#genres')
 let genre = '', country = '', query = ''
 let recent = []
 try { recent = JSON.parse(localStorage.getItem('nexora.recent.v1') || '[]') } catch (_) {}
-const countryOf = c => c.category === 'Internacional' ? c.city : 'Chile'
+const countryOf = c => c.country || (c.category === 'Internacional' ? c.city : c.category === 'Personal' ? 'Sin país' : 'Chile')
 Object.defineProperty(topics, 'open', {get: () => !topics.hidden})
 topics.showModal = () => { topics.hidden = false }
 topics.close = () => { topics.hidden = true; (document.querySelector('#filters [aria-pressed=true]') || genreButton).focus() }
 function choose(title, choices) {
   const options = $('#options'); options.textContent = ''
-  topics.setAttribute('aria-label', title)
+  topics.setAttribute('aria-label', title); $('#topicTitle').textContent=title
   for (const [label, action] of choices) { const b=document.createElement('button'); b.textContent=label; b.onclick=action; options.appendChild(b) }
   topics.showModal(); options.firstChild.focus()
 }
@@ -74,6 +74,7 @@ function about() { choose('Acerca de NEXORA TV', [['NEXORA TV · 1.2 Professiona
 const rows = new Map()
 let previous
 function openGenres() {
+  $('#topicTitle').textContent='Categorías'; topics.setAttribute('aria-label','Categorías')
   const counts = new Map()
   for (const c of channels) {
     if (!inGroup(c)) continue
@@ -99,7 +100,7 @@ function openGenres() {
   ;(options.querySelector('[aria-pressed=true]') || options.firstChild).focus()
 }
 function inGroup(c) {
-  if(filter==='home') return c.category!=='Internacional'
+  if(filter==='home') return countryOf(c)==='Chile'
   if(filter==='countries') return !country || countryOf(c)===country
   if(filter==='news') return /noticia|informaci/i.test(c.genre)
   if(filter==='recent') return recent.includes(c.id)
@@ -267,6 +268,7 @@ function start(data) {
       const current = lists.find((l) => l.id === id)
       channels = catalogForWeb(data, lists, id)
       if (current) {
+        filter='all'
         $('#catalogName').textContent = current.name
         $('#catalogName').title = current.name
         $('#catalogName').classList.add('customTitle')
@@ -281,16 +283,17 @@ function start(data) {
   genreButton.onclick = openGenres
   document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='home')))
   $('#closeTopics').onclick = () => topics.close()
-  selected = channels.find(c=>c.category==='Nacional') || channels[0]
+  selected = visible()[0] || channels[0]
   syncFilter()
+  if ($('#catalogName').classList.contains('customTitle')) $('#catalogName').textContent=$('#catalogName').title
   render()
-  control($('[data-filter=saved]'), 'star', 'Favoritos')
+  control($('[data-filter=saved]'), 'star', 'Favoritos'); $('[data-filter=saved]').appendChild(document.createTextNode(' Favoritos'))
   document.querySelectorAll('#filters button').forEach((button) => {
     button.onclick = () => {
       const target = button.dataset.filter
       if(target==='about') {about();return}
-      if(target==='countries') {genre='';chooseCountry();return}
-      if(target==='search') {genre='';searchMenu();return}
+      if(target==='countries') {genre='';genreButton.textContent='Categorías ▾';chooseCountry();return}
+      if(target==='search') {genre='';genreButton.textContent='Categorías ▾';searchMenu();return}
       filter = target
       country=''; query=''
       document
