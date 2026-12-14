@@ -185,7 +185,7 @@ export function setupNavigation({
 
   function handleKey(event) {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return
-    let key = codes[event.keyCode] || event.key || ''
+    let key = codes[event.keyCode || event.which] || ({MediaChannelUp:'ChannelUp',MediaChannelDown:'ChannelDown',Accept:'Enter','+':'ChannelUp','-':'ChannelDown'}[event.key] || event.key || '')
     if (topics?.open) {
       const options = buttons('#topics button')
       const i = options.indexOf(document.activeElement)
@@ -267,7 +267,7 @@ export function setupNavigation({
   }
   const pointerEvent = window.PointerEvent ? 'pointerdown' : 'mousedown'
   window.nexoraBack = back
-  document.addEventListener('keydown', handleKey)
+  window.addEventListener ? window.addEventListener('keydown', handleKey, true) : document.addEventListener('keydown', handleKey)
   document.addEventListener(pointerEvent, pointer)
   document.addEventListener('fullscreenchange', syncFullscreen)
   document.addEventListener('webkitfullscreenchange', syncFullscreen)
@@ -278,7 +278,7 @@ export function setupNavigation({
     isFullscreen: () => fullscreen,
     focusActive,
     destroy() {
-      document.removeEventListener('keydown', handleKey)
+      window.removeEventListener ? window.removeEventListener('keydown', handleKey, true) : document.removeEventListener('keydown', handleKey)
       document.removeEventListener(pointerEvent, pointer)
       document.removeEventListener('fullscreenchange', syncFullscreen)
       document.removeEventListener('webkitfullscreenchange', syncFullscreen)
