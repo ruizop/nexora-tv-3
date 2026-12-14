@@ -6,7 +6,6 @@ import {
   listURL,
   publicURL,
   maxBytes,
-  maxChannels,
 } from './playlists.js'
 import catalog from '../public/channels.json'
 
@@ -17,6 +16,7 @@ let lists = [],
   request,
   updating = ''
 const form = $('import')
+for (const b of document.querySelectorAll('[data-github-list]')) b.onclick = () => { switchMode('url'); $('title').value=b.textContent; $('address').value=b.dataset.githubList; review() }
 function message(text) {
   $('alert').textContent = text
   if (text) $('alert').scrollIntoView({ block: 'nearest' })
@@ -63,9 +63,7 @@ function draw() {
   $('savedLists').textContent = ''
   $('capacity').textContent =
     count(lists.reduce((n, l) => n + l.channels.length, 0)) +
-    ' de ' +
-    maxChannels +
-    ' posibles en tus listas.'
+    ' guardados en tus listas.'
   if (!lists.length)
     $('savedLists').append(
       node('p', 'Aún no hay listas. Puedes probar con el ejemplo regional para conocer el proceso.'),
@@ -141,7 +139,7 @@ async function review(sample = false) {
     if (sample) text = JSON.stringify(catalog.channels.filter((c) => ['tvu', 'c9'].includes(c.id)))
     else if (mode === 'file') {
       const file = $('file').files[0]
-      if (!file || file.size > maxBytes) throw Error('Selecciona un archivo de hasta 1 MB.')
+      if (!file || file.size > maxBytes) throw Error('Selecciona un archivo de hasta 8 MB.')
       text = await file.text()
     } else if (mode === 'signal')
       text = JSON.stringify([{ name, stream: publicURL($('stream').value, true) }])
@@ -161,11 +159,12 @@ async function review(sample = false) {
       ? 'Se omitieron ' + skipped + ' entradas duplicadas o incompatibles.'
       : 'Comprueba los nombres y los servidores antes de guardar.'
     $('review').textContent = ''
-    for (const c of channels) {
+    for (const c of channels.slice(0, 100)) {
       const li = node('li', c.name)
       li.append(node('small', new URL(c.stream).hostname))
       $('review').append(li)
     }
+    if (channels.length > 100) $('review').append(node('li', 'Vista previa: 100 de ' + channels.length + ' canales. Se guardará la lista completa.'))
     $('saveList').textContent = prior ? 'Reemplazar lista' : 'Guardar lista'
     $('preview').hidden = false
     $('preview').scrollIntoView({ block: 'nearest' })
