@@ -87,8 +87,8 @@ function tizenEngine(avplay, container, session) {
     keepAwake,
     close() {
       keepAwake(false)
-      surface.remove()
-      avplay.close()
+      try { avplay.stop() } catch (_) {}
+      try { avplay.close() } finally { surface.remove() }
     },
   }
 }
@@ -118,7 +118,7 @@ function loadHls() {
   return library
 }
 
-function webEngine(video, session) {
+function webEngine(video, session, preferNative = true) {
   let hls
   const listeners = {
     playing: session.playing,
@@ -132,7 +132,7 @@ function webEngine(video, session) {
 
   function begin(url, Hls) {
     if (!session.current()) return
-    if (nativeHls && /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || '')) {
+    if (nativeHls && preferNative && /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || '')) {
       video.src = url
     } else if (Hls && Hls.isSupported()) {
       const { deviceMemory, hardwareConcurrency } = window.navigator
@@ -175,7 +175,7 @@ function webEngine(video, session) {
     start(url, muted) {
       video.muted = muted
       Object.keys(listeners).forEach((key) => video.addEventListener(key, listeners[key]))
-      if (nativeHls && (!window.MediaSource || /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || ''))) {
+      if (nativeHls && (!window.MediaSource || (preferNative && /SamsungBrowser|SMART-TV|Tizen/i.test(navigator.userAgent || '')))) {
         begin(url)
       } else {
         loadHls()
@@ -319,7 +319,7 @@ export function createPlayer({ video, container, onState }) {
         ? androidEngine(android, container, session)
         : avplay
           ? tizenEngine(avplay, container, session)
-          : webEngine(video, session)
+          : webEngine(video, session, retries % 2 === 0)
       engine.start(url, muted)
     } catch {
       session.fail()
