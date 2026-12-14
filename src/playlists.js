@@ -87,8 +87,8 @@ function entries(text) {
   return rows
 }
 
-export function parseList(text) {
-  if (new TextEncoder().encode(text).length > maxBytes) throw Error('La lista supera 8 MB.')
+export function parseList(text, stored = false) {
+  if (!stored && new TextEncoder().encode(text).length > maxBytes) throw Error('La lista supera 8 MB.')
   const rows = entries(text)
   const unique = new Map()
   for (const item of rows) {
@@ -111,6 +111,7 @@ export function parseList(text) {
               ? 'Internacional'
               : 'Personal',
         city: label(item.city, 'Mi lista'),
+        ...(item.country ? {country:label(item.country,'')} : {}),
         genre: label(item.genre, ''),
       })
   }
@@ -173,7 +174,7 @@ export function readLists() {
       id: item.id,
       name: label(item.name, 'Mi lista'),
       url: item.url ? listURL(item.url) : '',
-      channels: parseList(JSON.stringify(item.channels)).channels,
+      channels: parseList(JSON.stringify(item.channels), true).channels,
     }
   })
 }
