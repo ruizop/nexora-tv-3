@@ -1,5 +1,6 @@
+import { collections } from './colecciones.js'
 import { createPlayer } from './player.js'
-import { parseList, maxBytes, maxChannels } from './playlists.js'
+import { fetchList, listURL, parseList, maxBytes, maxChannels } from './playlists.js'
 
 const vaultId = 'nexora.private.v1'
 const limitsId = 'nexora.private.limits.v1'
@@ -68,6 +69,7 @@ function start() {
     el('alert').textContent = text
   }
   let session, player, countdown, record
+  let download, pending
   let generation = 0
   let busy = false
 
@@ -101,6 +103,8 @@ function start() {
     session = record = null
     busy = false
     el('vault').hidden = true
+    el('collections').textContent = ''
+    el('total').textContent = ''
     el('gate').hidden = false
     if (player) player.destroy()
     player = null
@@ -112,9 +116,10 @@ function start() {
     el('controls').hidden = true
     el('mute').textContent = 'Silenciar'
     el('notice').textContent = ''
-    el('upload').reset()
+    download?.abort()
+    download = null
+    setSource(false)
     el('access').reset()
-    el('importList').disabled = false
     showGate()
   }
 
@@ -170,6 +175,7 @@ function start() {
       session = unlocked
       record = encrypted
       player = createViewer()
+      showCollections()
       render()
       el('gate').hidden = true
       el('vault').hidden = false
@@ -183,8 +189,7 @@ function start() {
   async function edit(change) {
     if (busy || !session) return
     const id = generation
-    busy = true
-    el('importList').disabled = true
+    setBusy(true)
     el('notice').textContent = 'Guardando…'
     try {
       const { lists, message } = await change(session.lists)
@@ -195,8 +200,9 @@ function start() {
       localStorage.setItem(vaultId, encrypted)
       record = encrypted
       session.lists = lists
-      el('upload').reset()
+      setSource(false)
       render()
+      el('lists').querySelector('.play')?.focus()
       el('notice').textContent = message
     } catch (error) {
       if (id === generation)
@@ -205,33 +211,171 @@ function start() {
             ? 'No se pudo guardar. Comprueba el archivo y el espacio disponible.'
             : error.message
     } finally {
+      if (id === generation) setBusy(false)
+    }
+  }
+
+  function setBusy(value) {
+    busy = value
+    for (const id of ['importList', 'accept', 'cancel', 'fromFile', 'fromURL', 'authorized'])
+      el(id).disabled = value
+    el('privateURL').disabled = value || el('remoteSource').hidden
+    el('file').disabled = value || el('localSource').hidden
+  }
+
+  function setSource(remote) {
+    pending = null
+    el('review').textContent = ''
+    el('reviewTitle').textContent = ''
+    el('notice').textContent = ''
+    el('confirmation').hidden = true
+    el('upload').hidden = false
+    el('upload').reset()
+    el('fromFile').setAttribute('aria-pressed', String(!remote))
+    el('fromURL').setAttribute('aria-pressed', String(remote))
+    el('localSource').hidden = remote
+    el('remoteSource').hidden = !remote
+    el('privateURL').required = remote
+    el('file').required = !remote
+    el('importList').textContent = remote ? 'Revisar lista' : 'Importar lista'
+    setBusy(false)
+  }
+
+  el('fromFile').onclick = () => setSource(false)
+  el('fromURL').onclick = () => setSource(true)
+  el('jump').onclick = () => {
+    const first = el('lists').querySelector('.play')
+    const source = el('remoteSource').hidden ? 'fromFile' : 'fromURL'
+    const target = first || (pending ? el('review') : el(source))
+    if (!target.disabled) target.focus()
+    el('privateTitle').scrollIntoView({ block: 'start' })
+  }
+
+  function addList(lists, name, { channels, skipped }) {
+    if (lists.reduce((count, list) => count + list.channels.length, channels.length) > maxChannels)
+      throw Error('El máximo es de 200 canales privados. Quita una lista antes de continuar.')
+    const label = name
+      .replace(/\.[^.]+$/, '')
+      .replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '')
+      .slice(0, 48)
+    return {
+      lists: [...lists, { name: label || 'Lista privada', channels }],
+      message: 'Canales guardados: ' + channels.length + '. Omitidos: ' + skipped + '.',
+    }
+  }
+
+  async function reviewURL() {
+    const id = generation
+    setBusy(true)
+    el('notice').textContent = 'Leyendo la lista…'
+    try {
+      const url = new URL(listURL(el('privateURL').value))
+      if (url.search) throw Error('Usa un enlace sin parámetros ni claves.')
+      download = new AbortController()
+      const text = await fetchList(url.href, download)
+      if (id !== generation || document.hidden) return
+      const parsed = parseList(text)
+      let name = url.pathname.split('/').pop()
+      try {
+        name = decodeURIComponent(name)
+      } catch {
+        /* El nombre puede contener un signo de porcentaje literal. */
+      }
+      pending = addList(session.lists, name, parsed)
+      const review = el('review')
+      review.textContent = ''
+      for (const channel of parsed.channels) {
+        const item = document.createElement('li')
+        item.textContent = channel.name
+        const host = document.createElement('small')
+        host.textContent = new URL(channel.stream).hostname
+        item.append(host)
+        review.append(item)
+      }
+      el('privateURL').value = ''
+      el('reviewTitle').textContent =
+        'Canales válidos: ' + parsed.channels.length + ' · Omitidos: ' + parsed.skipped
+      el('notice').textContent = ''
+      el('upload').hidden = true
+      el('confirmation').hidden = false
+      review.focus()
+    } catch (error) {
+      if (id === generation) el('notice').textContent = error.message
+    } finally {
       if (id === generation) {
-        busy = false
-        el('importList').disabled = false
+        download = null
+        setBusy(false)
       }
     }
   }
 
+  el('cancel').onclick = () => {
+    setSource(true)
+    el('privateURL').focus()
+  }
+  el('accept').onclick = () => {
+    if (pending && session) edit(() => pending)
+  }
   el('upload').onsubmit = (event) => {
     event.preventDefault()
+    if (!session || busy || !el('authorized').checked || document.hidden) return
+    if (!el('remoteSource').hidden) return reviewURL()
     const file = el('file').files[0]
-    if (!file || !el('authorized').checked) return
+    if (!file) return
     edit(async (lists) => {
       if (file.size > maxBytes) throw Error('El archivo supera 1 MB.')
-      const { channels, skipped } = parseList(await file.text())
-      if (
-        lists.reduce((count, list) => count + list.channels.length, channels.length) > maxChannels
-      )
-        throw Error('El máximo es de 200 canales privados. Quita una lista antes de continuar.')
-      const name = file.name
-        .replace(/\.[^.]+$/, '')
-        .replace(/[\u202a-\u202e\u2066-\u2069]/g, '')
-        .slice(0, 48)
-      return {
-        lists: [...lists, { name: name || 'Lista privada', channels }],
-        message: 'Canales guardados: ' + channels.length + '. Omitidos: ' + skipped + '.',
-      }
+      return addList(lists, file.name, parseList(await file.text()))
     })
+  }
+
+  function showCollections() {
+    const root = el('collections')
+    root.textContent = ''
+    const count = collections.reduce((total, c) => total + c.films.length, 0)
+    const catalogs = collections
+      .filter((c) => c.catalogs)
+      .reduce((total, c) => total + c.films.length, 0)
+    el('total').textContent = count - catalogs + ' obras · ' + catalogs + ' catálogos'
+    const glyphs = [
+      'M12 20C3 14 2 11 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 3-1 6-10 12Z',
+      'M14 2C-3 2 0 24 14 21c4-1 6-3 7-6A9 9 0 0 1 14 2ZM19 3v6m-3-3h6',
+      'M3 4h18v16H3zM8 4v16M16 4v16M3 9h5m8 0h5M3 15h5m8 0h5',
+      'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
+    ]
+    for (const [i, collection] of collections.entries()) {
+      const group = document.createElement('details')
+      const label = document.createElement('summary')
+      label.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="' +
+        glyphs[i % glyphs.length] +
+        '"/></svg>'
+      const name = document.createElement('span')
+      name.textContent = collection.name
+      const size = document.createElement('small')
+      size.textContent = collection.films.length + (collection.catalogs ? ' catálogos' : ' obras')
+      label.append(name, size)
+      const intro = document.createElement('p')
+      intro.textContent = collection.intro
+      group.append(label, intro)
+      for (const film of collection.films) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        const title = document.createElement('strong')
+        title.textContent = film.title + ' ↗'
+        const detail = document.createElement('span')
+        detail.textContent = film.detail
+        const host = document.createElement('small')
+        host.textContent = 'Abrir en ' + new URL(film.url).hostname.replace(/^www\./, '')
+        button.append(title, detail, host)
+        button.onclick = () => {
+          if (!session || !root.contains(button)) return
+          lock()
+          location.assign(film.url)
+        }
+        group.appendChild(button)
+      }
+      root.appendChild(group)
+    }
   }
 
   function render() {
@@ -247,7 +391,7 @@ function start() {
       remove.textContent = 'Borrar lista'
       remove.className = 'remove'
       remove.onclick = () => {
-        if (busy || !confirm('¿Borrar esta lista privada del navegador?')) return
+        if (!session || busy || !confirm('¿Borrar esta lista privada del navegador?')) return
         player.stop()
         el('now').textContent = 'Reproductor'
         edit((lists) => ({
@@ -296,7 +440,46 @@ function start() {
     if (!event.key || event.key === vaultId || event.key === limitsId) lock()
   })
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && session && !document.fullscreenElement) lock()
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
+    if (document.fullscreenElement || el('video').webkitDisplayingFullscreen) return
+    const active = document.activeElement
+    const input = active.matches('input[type=password], input[type=url]')
+    const key = event.keyCode === 10009 || event.keyCode === 461 ? 'Back' : event.key
+    if (['Back', 'Escape', 'GoBack', 'Return'].includes(key) || (key === 'Backspace' && !input)) {
+      if (!session) return
+      event.preventDefault()
+      lock()
+      el('pin').focus()
+      return
+    }
+    if (
+      ['OK', 'Enter', 'Select'].includes(key) &&
+      !input &&
+      active.matches('a, button, input, summary')
+    ) {
+      event.preventDefault()
+      if (!event.repeat) active.click()
+      return
+    }
+    const vertical = key === 'ArrowUp' || key === 'ArrowDown'
+    if (!vertical && (input || !['ArrowLeft', 'ArrowRight'].includes(key))) return
+    const step = key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1
+    if (active === el('review') && vertical) {
+      const canScroll =
+        step < 0
+          ? active.scrollTop > 0
+          : active.scrollTop + active.clientHeight < active.scrollHeight - 1
+      if (canScroll) return
+    }
+    event.preventDefault()
+    const nodes = Array.from(
+      document.querySelectorAll(
+        'header a, main button:enabled, main input:enabled, summary, #review',
+      ),
+    ).filter((node) => node.getClientRects().length && !node.closest('details:not([open]) button'))
+    const index = nodes.indexOf(active)
+    if (index < 0) (session ? el('lock') : el('pin')).focus()
+    else nodes[(index + step + nodes.length) % nodes.length].focus()
   })
   showGate()
 }

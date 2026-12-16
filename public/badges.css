@@ -1,0 +1,85 @@
+/* Los mismos distintivos en el catálogo, las listas y los favoritos. */
+.country-flag {
+  width: 1.32em;
+  height: 0.88em;
+  margin-right: 0.45em;
+  vertical-align: -0.08em;
+  border-radius: 0.13em;
+  pointer-events: none;
+  flex: none;
+}
+#options .country-flag {
+  width: 1.8em;
+  height: 1.2em;
+  margin-right: 0.69em;
+  vertical-align: -0.2em;
+}
+.channel .logo.badge {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px #ffffff26;
+  font-size: 1.03rem;
+}
+.badge.tone-0 {
+  --tile: #2852b1;
+  --flare: #78d5ff;
+}
+.badge.tone-1 {
+  --tile: #7441af;
+  --flare: #e0aeff;
+}
+.badge.tone-2 {
+  --tile: #026b72;
+  --flare: #6afcdc;
+}
+.badge.tone-3 {
+  --tile: #ac313f;
+  --flare: #ffb99c;
+}
+.badge.tone-4 {
+  --tile: #045e99;
+  --flare: #67e1ff;
+}
+.badge.tone-5 {
+  --tile: #a0386e;
+  --flare: #ffc6e4;
+}
+.badge.tone-6 {
+  --tile: #186145;
+  --flare: #9bf193;
+}
+.badge.tone-7 {
+  --tile: #5146a3;
+  --flare: #b9caff;
+}
+.badge.tone-8 {
+  --tile: #9c420d;
+  --flare: #ffdc75;
+}
+.badge.tone-9 {
+  --tile: #424e65;
+  --flare: #c4d3f8;
+}
+.channel .logo.design-0 {
+  background: linear-gradient(118deg, var(--tile) 73%, #ffffff1a 74%), var(--tile);
+}
+.channel .logo.design-1 {
+  background: linear-gradient(0deg, var(--flare) 0.22rem, var(--tile) 0.22rem);
+  padding-bottom: 0.1rem;
+}
+.channel .logo.design-2 {
+  color: var(--flare);
+  background: linear-gradient(150deg, #0e152b55, #0e152bd9), var(--tile);
+}
+.channel .logo.size-1 {
+  font-size: 1.58rem;
+}
+.channel .logo.size-2 {
+  font-size: 1.29rem;
+}
+.channel .logo.size-4 {
+  font-size: 0.85rem;
+}

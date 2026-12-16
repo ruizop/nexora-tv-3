@@ -1,3 +1,4 @@
+import { createTVKeyboard } from './tv-keyboard.js'
 // En algunos mandos de Samsung event.key llega como "Unidentified".
 const tvKeys = {
   19: 'MediaPause',
@@ -28,7 +29,7 @@ const codes = {
 function registerRemote(input) {
   const registered = []
   if (input) {
-    for (const key of Object.values(tvKeys)) {
+    for (const key of [...Object.values(tvKeys), ...'0123456789']) {
       try {
         input.registerKey(key)
         registered.push(key)
@@ -95,8 +96,12 @@ function browserFullscreen(enabled) {
 }
 
 export function setupNavigation({
+  share,
+  search,
+  dial,
   topics,
-  genreButton,
+  placeButton,
+  picker,
   listsButton,
   onBack,
   onChannel,
@@ -111,6 +116,7 @@ export function setupNavigation({
   const controls = () => buttons('#screen button')
   const previousBack = window.nexoraBack
   let fullscreen = false
+  const keyboard = createTVKeyboard(search, focusActive)
   let lastChannel
 
   function focusActive() {
@@ -133,8 +139,10 @@ export function setupNavigation({
   }
 
   function back() {
+    if (share?.close() || keyboard?.close()) return true
+    if (dial?.cancel()) return true
     if (topics?.open) {
-      topics.close()
+      picker.back()
       return true
     }
     if (!fullscreen) return onBack() !== false
@@ -151,14 +159,22 @@ export function setupNavigation({
       return
     }
 
+    // Evita medir hasta 417 elementos por pulsación en televisores antiguos.
+    if (!fullscreen && vertical && active?.classList?.contains('channel')) {
+      const next = step === 1 ? active.nextElementSibling : active.previousElementSibling
+      if (next) {
+        focus(next)
+        return
+      }
+    }
     const list = fullscreen ? [] : channels()
     const tabs = fullscreen ? [] : filters()
     const player = controls()
     if (listsButton && active === listsButton) {
-      if (key === 'ArrowDown') focus(genreButton || preferred(tabs))
-    } else if (genreButton && active === genreButton) {
+      if (key === 'ArrowDown') focus(search || placeButton || preferred(tabs))
+    } else if (placeButton && active === placeButton) {
       if (key === 'ArrowDown') focus(preferred(tabs))
-      if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
+      if (key === 'ArrowUp') focus(search || (listsButton && !listsButton.hidden && listsButton))
     } else if (list.includes(active)) {
       if (key === 'ArrowRight') {
         lastChannel = active
@@ -169,7 +185,7 @@ export function setupNavigation({
         focus(list[list.indexOf(active) + step])
       }
     } else if (tabs.includes(active)) {
-      if (key === 'ArrowUp' && genreButton) focus(genreButton)
+      if (key === 'ArrowUp' && placeButton) focus(placeButton)
       else if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
       else if (key === 'ArrowDown') focus(preferred(list) || transport(player))
       else if (key === 'ArrowRight' && active === tabs[tabs.length - 1]) focus(transport(player))
@@ -189,15 +205,51 @@ export function setupNavigation({
   function handleKey(event) {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return
     let key = codes[event.keyCode] || event.key || ''
+    if (share?.handle(key, event) || keyboard?.handle(key, event)) return
     if (topics?.open) {
       const options = buttons('#topics button')
       const i = options.indexOf(document.activeElement)
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
+      if (key === 'ArrowLeft') back()
+      else if (key === 'ArrowRight') {
+        if (
+          !event.repeat &&
+          ['LATAM', 'Regional', 'CARIB', 'CENAMER', 'SOUTHAM', 'WORLD'].includes(
+            options[i]?.dataset.place,
+          ) &&
+          !options[i].hasAttribute('aria-pressed')
+        )
+          options[i].click()
+      } else if (['ArrowUp', 'ArrowDown'].includes(key)) {
         const step = ['ArrowUp', 'ArrowLeft'].includes(key) ? -1 : 1
         focus(options[(i + options.length + step) % options.length])
       } else if (['Back', 'GoBack', 'Backspace', 'Return', 'Escape'].includes(key)) back()
-      else if (['Enter', 'Select', 'OK', ' '].includes(key)) options[i]?.click()
-      else return
+      else if (['Enter', 'Select', 'OK', ' '].includes(key)) {
+        if (!event.repeat) options[i]?.click()
+      } else return
+      event.preventDefault()
+      return
+    }
+    if (search && document.activeElement === search) {
+      if (key === 'ArrowDown') focus(placeButton)
+      else if (key === 'ArrowUp' && listsButton && !listsButton.hidden) focus(listsButton)
+      else if (['Enter', 'OK', 'Select'].includes(key)) {
+        if (keyboard && !event.repeat) keyboard.open()
+        else if (!event.repeat) focusActive()
+      } else if (['Back', 'GoBack', 'Return', 'Escape'].includes(key)) back()
+      else return // Texto, espacio, retroceso y atajos propios del campo.
+      event.preventDefault()
+      classes.add('remote-focus')
+      return
+    }
+    if (search && key === '/' && !fullscreen) {
+      event.preventDefault()
+      search.focus()
+      return
+    }
+    if (event.keyCode >= 48 && event.keyCode <= 57 && !event.shiftKey)
+      key = String(event.keyCode - 48)
+    if (event.keyCode >= 96 && event.keyCode <= 105) key = String(event.keyCode - 96)
+    if (dial?.handle(key, event.repeat)) {
       event.preventDefault()
       return
     }

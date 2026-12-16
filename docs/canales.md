@@ -2,6 +2,18 @@
 
 El archivo [public/channels.json](../public/channels.json) es la fuente común para las tres compilaciones. La aplicación enlaza a la emisora o al proveedor de video identificado en el inventario. No retransmite la señal ni usa credenciales. La prueba de reproducción se realizó el 13 de diciembre de 2026 UTC desde Chromium en Cloud.
 
+## Edición 1.2.1 · NXTV-0007
+
+Se conserva la selección 001 a 217 y su numeración. Los filtros por país se generan a partir de las señales presentes en la guía. Se reconocen nombres de país y regiones de Chile en `group-title` cuando no hay códigos más específicos. Para las entradas sin metadatos se aplica la ubicación elegida. La revisión de IPTV-org es voluntaria y se realiza desde el navegador del usuario. No se añaden nuevas emisoras al inventario común ni se actualiza en segundo plano.
+
+## Edición 1.2.0 · NXTV-0006
+
+La guía de prueba conserva los números 001 a 127 y añade 90 señales, 11 chilenas y 79 internacionales. De las 149 candidatas adicionales de [IPTV-org](https://github.com/iptv-org/iptv), 90 superaron el ensayo de inicio en Chromium, ejecutado en grupos de hasta cinco. Se aplicó el mismo umbral de reproducción descrito abajo. El CSV incluye ambas rondas. El resultado puntual no acredita permiso de distribución, disponibilidad en Chile ni estabilidad a largo plazo. Revisa con cada titular las condiciones antes de publicar una señal.
+
+[places.json](../src/places.json) utiliza los códigos de [países](https://iptv-org.github.io/api/countries.json), [zonas](https://iptv-org.github.io/api/regions.json) y [subdivisiones](https://iptv-org.github.io/api/subdivisions.json) de IPTV-org. Se incluyen 250 países y territorios para clasificar listas. Hay señales en 42, incluidos los 20 países soberanos de Latinoamérica y Puerto Rico. Se reconocen las 16 regiones de Chile. Arica y Parinacota no tenía una señal que superase el ensayo. Algunas emisoras aparecen en más de una región por cobertura y otras solo en la lista general si no se pudo precisar su región. La presencia en el catálogo no indica recepción terrestre.
+
+En el inventario usa **country** para el código de dos letras, **region** para la región de Chile y **coverage** para regiones adicionales. En M3U se admiten `tvg-country`, `tvg-region` y el sufijo de país en `tvg-id`. El código GB se reconoce como UK. Las banderas y los monogramas son ilustraciones locales simplificadas. [Administración remota y permisos](administracion.md).
+
 ## Selección de la versión 1.1
 
 Se partió de las seis emisiones de la versión inicial, más 178 candidatas de dos proyectos públicos con contribuciones y reportes de usuarios.

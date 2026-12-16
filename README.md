@@ -1,14 +1,26 @@
-# Nexora TV 1.1
+# Nexora TV 1.2.1 · Serie NXTV-0007
 
 Aplicación de televisión chilena por internet para hogares con dificultades de recepción terrestre. No pide registro, suscripción ni tarjeta. Se necesita conexión a internet y el proveedor puede cobrar por los datos. No recibe señales por antena ni permite ver emisiones sin conexión.
 
+## Listas por país
+
+En **Mis listas → URL → IPTV-org por país** elige un país, por ejemplo Chile, y pulsa **Revisar canales de Chile**. También puedes pegar `https://iptv-org.github.io/iptv/countries/cl.m3u` o usar [el acceso directo local](http://localhost:3000/listas.html#iptv-cl). Si se pega la portada o la lista mundial, se propone elegir un país, con Chile como punto de partida. La solicitud al directorio solo se realiza al revisar. Las listas son comunitarias y su disponibilidad y permisos pueden cambiar.
+
+Filtra por origen o nombre y marca las señales autorizadas que quieras incorporar. Se revisan hasta 5000 entradas válidas por archivo de 1 MB y se muestran 40 por página. La capacidad total de las listas personales sigue siendo de 200 canales. Revisa las marcas de todas las páginas antes de confirmar. Los datos se guardan en el navegador. Al actualizar una lista se conservan las marcas previas de los enlaces que sigan presentes.
+
+El menú muestra automáticamente los países con canales. Primero van Chile y los vecinos Argentina, Bolivia y Perú. Siguen los demás países y territorios de Latinoamérica por distancia aproximada de sus capitales a Santiago, y los restantes en orden alfabético. La numeración de los canales se conserva. No se requiere la ubicación del usuario.
+
 ## Selección de canales de prueba
 
-Hay 30 señales nacionales, 54 regionales y 43 internacionales. Algunas corresponden a radios con video. [Procedencia y limitaciones](docs/canales.md) · [Métricas de inicio](docs/validacion.csv) · [Pruebas de estabilidad](docs/estabilidad.md). Se incluyen dos listas M3U, [Chile](docs/Chile.m3u) y [Mundo](docs/Mundo.m3u). Ya están integradas en el catálogo.
+Hay 217 señales de 42 países y territorios, con 30 nacionales de Chile, 65 regionales y 122 internacionales. Algunas corresponden a radios con video. [Procedencia y limitaciones](docs/canales.md) · [Métricas de inicio](docs/validacion.csv) · [Pruebas de estabilidad](docs/estabilidad.md). Se incluyen dos listas M3U, [Chile](docs/Chile.m3u) y [Mundo](docs/Mundo.m3u). Ya están integradas en el catálogo.
 
-Con las flechas, pulsa izquierda desde cualquier canal para elegir **Todos**, **Chile**, **Regiones**, **Mundo** o la estrella de favoritos. Sube desde esa fila para abrir **Categorías**. Confirma con OK. Cambiar de grupo elimina el filtro temático.
+Desde un canal pulsa **izquierda** para elegir **Todos**, **Chile**, **Regiones**, **Latinos** o la estrella de favoritos. Sube una vez para **País y región** y otra vez para el buscador. En las aplicaciones de TV, OK en el buscador abre el teclado de pantalla. También puedes buscar por nombre, lugar o código, como `CL-BI` o `PE`. La selección de lugar se recuerda localmente. La serie identifica la compilación y es la misma en todos los equipos.
 
-En la web por HTTPS o localhost y en los lanzadores de computador, **Mis listas → Área privada +18** permite importar archivos M3U o JSON propios con un PIN de seis dígitos. No hay señales para adultos precargadas. El contenido privado queda cifrado con AES-GCM de 256 bits y una clave derivada del PIN mediante PBKDF2-SHA256 con 600.000 iteraciones. El PIN solo protege frente al acceso casual. Quien tenga el perfil puede intentar descubrirlo fuera de la aplicación. Se bloquea al salir u ocultar la pestaña. Conserva tus originales en un lugar seguro. No hay recuperación de PIN, control parental de todo el equipo ni sincronización. El importador general sigue siendo público en el equipo.
+**Compartir** muestra el código QR de la web pública, [nexora-tv-3.vercel.app](https://nexora-tv-3.vercel.app/). En computador y móvil ofrece WhatsApp y copiar el enlace. Quien lo recibe verá la edición publicada, que puede ser anterior. No incorpora consultas privadas ni listas. La dirección de destino está en `scripts/build.mjs`. La imagen QR se genera al compilar con qrcode-generator (MIT).
+
+**Mis listas → Administrar catálogo** prepara una selección de señales y su orden. La conexión opcional a GitHub viene desactivada. Sigue la [guía de permisos y administración remota](docs/administracion.md) para probarla en la web o en una compilación nueva de escritorio.
+
+En la web por HTTPS o localhost y en los lanzadores de computador, **Mis listas → Área privada +18** permite importar listas M3U o JSON propias por archivo o por URL pública, también de GitHub, con un PIN de seis dígitos. La selección editorial de [colecciones](src/colecciones.js) se muestra al desbloquear. Reúne dos catálogos, cuatro cortos y ocho sesiones de videoarte en los sitios originales. No se carga material externo hasta elegir una obra. Al salir se detiene la reproducción y se bloquea el área. Los enlaces editoriales son públicos y figuran en el código. El PIN no impide acceder a las páginas externas de manera independiente ni borra el historial. Las condiciones de registro, edición y disponibilidad dependen de cada sitio. El contenido privado queda cifrado con AES-GCM de 256 bits y una clave derivada del PIN mediante PBKDF2-SHA256 con 600.000 iteraciones. El PIN solo protege frente al acceso casual. Quien tenga el perfil puede intentar descubrirlo fuera de la aplicación. Se bloquea al salir u ocultar la pestaña. Conserva tus originales en un lugar seguro. No hay recuperación de PIN, control parental de todo el equipo ni sincronización. El importador general sigue siendo público en el equipo.
 
 ## Aplicación para Windows y macOS
 
@@ -41,6 +53,7 @@ Exporta las listas para conservar una copia antes de borrar los datos del navega
 | --- | --- | --- |
 | Recorrer lista, filtros y reproductor | Flechas | Flechas |
 | Sintonizar o activar el botón enfocado | OK | Enter o espacio |
+| Ir directamente al número de canal | Cifras y OK, o esperar dos segundos | Ejemplo 005 para TVU |
 | Cambiar de canal dentro del filtro | CH+ / CH− | Re Pág / Av Pág |
 | Guardar o quitar el canal enfocado | Verde o amarillo, si existen, o botón de estrella | A |
 | Ver los guardados | Filtro con estrella | Flechas y Enter |
@@ -64,7 +77,7 @@ Para las pruebas automatizadas usa `npm test` después de instalar FFmpeg y Chro
 
 ## GitHub y Vercel
 
-Mantener este repositorio independiente con el nombre `nexora-tv`. No contiene claves, cuentas de usuario, certificados de firma ni integraciones de despliegue automático. Para recuperarlo desde el archivo Git entregado se puede ejecutar `git clone nexora-tv.bundle nexora-tv` en una carpeta nueva.
+Mantener este repositorio independiente con el nombre `nexora-tv`. No contiene claves, cuentas de usuario, certificados de firma ni integraciones de despliegue automático. El ZIP contiene la carpeta `nexora-tv/` con el código y sin el historial Git. Para importarlo usa esa raíz, donde está `package.json`. Para Vercel el preajuste es **Other**, con raíz `./` y salida `dist`. Evita seleccionar `desktop`.
 
 El archivo `vercel.json` indica `npm ci`, `npm run build` y salida `dist`. Solo los archivos estáticos de esa carpeta se deben servir. El proyecto de Vercel se prepara sin conexión automática con GitHub. La [documentación de Vercel sobre el primer despliegue](https://vercel.com/docs/platforms/multi-project-platforms/reference) advierte que puede ir a producción. No realizarlo ni conectar una rama de publicación hasta recibir autorización y revisar las condiciones de cada emisora.
 

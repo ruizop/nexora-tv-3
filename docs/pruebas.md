@@ -1,4 +1,4 @@
-# Pruebas de NEXORA TV 1.1
+# Pruebas de NEXORA TV 1.2.1 · NXTV-0007
 
 ## Pruebas reproducibles en un computador
 
@@ -52,9 +52,15 @@ Si el sitio de la emisora también falla, registra la incidencia de origen y rep
 
 No incluyas credenciales, identificadores de dispositivo ni URL firmadas en el registro.
 
-## Resultado de la primera versión
+## Guía y acceso en la serie NXTV-0006
 
-En Linux pasaron 35 pruebas automatizadas, 22 unitarias y 13 de integración en Chromium. Se usaron imágenes de prueba HLS sintéticas para simular fallos de red. También se verificó con Chromium la reproducción inicial de las 127 señales del [catálogo](canales.md) desde el servidor local. Son comprobaciones puntuales. La cobertura, los derechos por programa y el ancho de banda pueden cambiar el resultado en otro lugar o momento.
+Prueba **Latinos → Argentina**, cierra y vuelve a abrir. Comprueba **Todos → Regiones → Biobío**. En el buscador escribe PE y luego CL-NB. En los paquetes de TV pulsa OK sobre el buscador y usa las flechas para escribir. Comprueba que Atrás cancela. Marca 005 en el mando fuera del campo de texto y confirma TVU con OK. En **Compartir**, escanea el QR y verifica el dominio público. Evita enviar mensajes durante esta prueba.
+
+En web comprueba que las listas privadas importadas por URL necesitan confirmación y quedan cifradas. Oculta la pestaña mientras carga una lista y confirma que permanece bloqueada. Verifica que un JSON con identificadores ajenos al inventario no se aplica en el editor. El servidor de GitHub y los proveedores de contenido se simulan en la batería automática.
+
+## Resultado histórico de la versión 1.1
+
+En Linux pasaron 36 pruebas automatizadas, 22 unitarias y 14 de integración en Chromium. Se usaron imágenes de prueba HLS sintéticas para simular fallos de red. También se verificó con Chromium la reproducción inicial de las 127 señales del [catálogo](canales.md) desde el servidor local. Son comprobaciones puntuales. La cobertura, los derechos por programa y el ancho de banda pueden cambiar el resultado en otro lugar o momento.
 
 Para repetir la prueba opcional en vivo, inicia `npm start` después de compilar y ejecuta `node scripts/check-live.mjs` en otra terminal. Acepta identificadores de canales separados por espacios y comprueba si el navegador comunica reproducción, dimensiones de imagen y datos de audio decodificados. No sustituye a mirar y escuchar el programa en el televisor.
 
@@ -63,3 +69,17 @@ Las pruebas de navegación y reproducción con dobles de los sistemas operativos
 ## Antecedente de la versión 1.0 con listas personales
 
 Se ejecutaron 27 pruebas automatizadas en total. Los cinco casos adicionales verifican formato M3U y JSON, deduplicación, límites, separación del catálogo central, importación de archivo y repositorio, reproducción simulada, favoritos, exportación JSON y conservación de la lista ante un error de actualización. El repositorio remoto de la prueba se simuló en Chromium. El servidor real debe permitir la lectura directa desde el navegador. También se verificó el ejemplo regional y el ancho de las páginas a 320, 390 y 1280 píxeles.
+
+## Selección independiente en la web y en el computador
+
+En la versión 1.1 se comprobó que las tres listas aparecen después de entrar con el PIN, se retiran al bloquear y no inician peticiones externas al desplegarlas. La prueba de salida intercepta el destino con una página local simulada y comprueba que al volver se exige el PIN. Las 12 fichas públicas de los creadores respondieron por HTTPS el 13 de diciembre de 2026. La disponibilidad de reproducción, la edición y los requisitos del proveedor no se verificaron.
+
+## Verificación del paquete NXTV-0006
+
+El 13 de diciembre de 2026 pasaron 51 pruebas automáticas en Linux. Se comprobaron el teclado en pantalla, las teclas numéricas, los filtros, el PIN, el bloqueo durante la carga de una lista, la selección remota con respuestas simuladas y el enlace público de WhatsApp sin datos personales. No se envió ningún mensaje. Las pruebas de Go y del lanzador en Chromium con Linux también pasaron. Se generó el APK Android 1.2.0, código 6, y se verificaron sus firmas de depuración v1 y v2. El ZIP de Tizen requiere firma. Continúan pendientes las comprobaciones en equipos físicos.
+
+## Edición NXTV-0007
+
+Se aprobaron 57 pruebas automáticas. Los nuevos casos cubren la detección de enlaces de IPTV-org y texto copiado, la revisión por páginas de listas extensas, el límite de almacenamiento, los permisos, el orden de los países, los grupos por ubicación y la selección con el mando. Las pruebas de importación con guardado utilizan señales simuladas.
+
+El 13 de diciembre de 2026, en un perfil temporal de Chromium, la lectura de las listas comunitarias de Chile, Argentina, Bolivia, Perú y Brasil devolvió 187, 159, 63, 157 y 282 entradas compatibles, respectivamente. De las 187 entradas del archivo chileno, 180 se clasificaron como chilenas. Esta comprobación se limitó a descargar los archivos y revisar el formato. No se guardaron canales ni se verificó la reproducción o la autorización de esas señales. Los resultados varían con cada actualización del proveedor.

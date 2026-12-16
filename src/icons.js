@@ -28,14 +28,79 @@ const labels = {
   tvu: 'TV<em>U</em>',
   c9: '<b>9</b>',
 }
+export { flag } from './flags.js'
+
+// Se conserva la identidad al cambiar de región, reordenar o guardar un favorito.
+// Textos de hasta cuatro signos, sin copiar marcas gráficas de los emisores.
+const monograms = {
+  '24-horas': '24',
+  'bio-bio-tv': 'BB',
+  'chile-channel': 'CH',
+  cooperativa: 'Co',
+  'dance-fm': 'DFM',
+  mega: 'M',
+  'solo-tv': 'Solo',
+  't13-en-vivo': 'T13',
+  'tv-mas': 'TV+',
+  'tv-senado': 'TS',
+  'uchile-tv': 'UCh',
+  'el-3-de-conce': '3C',
+  'chiloe-red-25': '25',
+  'frecuencia-7-tv': 'F7',
+  '3-24': '3/24',
+  'abc-news': 'ABC',
+  'bbc-news': 'BBC',
+  'canal-del-congreso-45-1': '45',
+  'canal-sur-2': 'S2',
+  'canal-once': '11',
+  'la-1': '1',
+  'france-24-arabe': 'F24',
+  'france-24-espanol': 'F24',
+  'nhk-world-japan': 'NHK',
+  'rne-para-todos': 'RNE',
+  'tele-10-nayarit': '10',
+  'trt-haber': 'TRT',
+  'trt-world': 'TRT',
+  'tv-publica-fueguina': 'TPF',
+  'tv-publica-marcos-paz': 'TPM',
+  'cl-lila-tv-pencahue': 'Lila',
+  'co-momento24': 'M24',
+  'co-noticiero-90-minutos': '90',
+  'cw-tv-direct-13': '13',
+  'sv-megavision-canal-21': '21',
+  'radio-ancoa-tv': 'ANC',
+  'pr-teleonce': '11',
+}
+function initials(name) {
+  const words = name.match(/[A-Za-z0-9ÑÁÉÍÓÚÜñáéíóúü]+/g) || ['TV']
+  if (/^canal$/i.test(words[0]) && words[1] && /^[A-Z0-9]{1,3}$/.test(words[1])) return words[1]
+  if (/^[A-Z0-9]{2,4}$/.test(words[0]) && !['TV', 'FM'].includes(words[0])) return words[0]
+  const wordsOnly = words.filter((word) => !/^(tv|televisión|de|del|y)$/i.test(word))
+  if (wordsOnly.length < 2) return (wordsOnly[0] || words[0]).slice(0, 3).toUpperCase()
+  return wordsOnly
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 3)
+    .toUpperCase()
+}
+
 export function logo(id, name) {
-  const parts = name.toUpperCase().match(/[A-Z0-9ÑÁÉÍÓÚ]+/g) || ['TV']
-  const tag =
-    parts.length === 1
-      ? parts[0].slice(0, 3)
-      : parts
-          .map((p) => p[0])
-          .join('')
-          .slice(0, 3)
-  return '<span aria-hidden="true" class="logo l-' + id + '">' + (labels[id] || tag) + '</span>'
+  const start = '<span aria-hidden="true" class="logo '
+  if (Object.prototype.hasOwnProperty.call(labels, id))
+    return start + 'l-' + id + '">' + labels[id] + '</span>'
+  const tag = Object.prototype.hasOwnProperty.call(monograms, id) ? monograms[id] : initials(name)
+  let seed = 0
+  for (let i = 0; i < id.length; i++) seed = (seed * 31 + id.charCodeAt(i)) >>> 0
+  return (
+    start +
+    'badge tone-' +
+    (seed % 10) +
+    ' design-' +
+    (Math.floor(seed / 10) % 3) +
+    ' size-' +
+    tag.length +
+    '">' +
+    tag +
+    '</span>'
+  )
 }

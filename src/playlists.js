@@ -1,3 +1,4 @@
+import { countries, chile } from './places.js'
 // Los canales personales son independientes del inventario aprobado al compilar.
 const key = 'nexora.lists.v1'
 export const maxBytes = 1024 * 1024
@@ -54,6 +55,24 @@ function label(value, fallback) {
     : fallback
 }
 
+// Algunas listas describen el país en group-title en vez de tvg-id.
+// Se aceptan nombres completos, sin interpretar temas ni abreviaturas ambiguas.
+const plainName = (text) =>
+  text
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+const namedCountries = new Map(
+  Object.keys(countries).map((code) => [plainName(countries[code]), code]),
+)
+const namedRegions = new Map(Object.keys(chile).map((code) => [plainName(chile[code]), code]))
+function groupLocation(value) {
+  const name = typeof value === 'string' ? plainName(value) : ''
+  const region = namedRegions.get(name)
+  return { country: region ? 'CL' : namedCountries.get(name), region }
+}
+
 function entries(text) {
   const data = text.replace(/^\uFEFF/, '').trim()
   if (/^[\[{]/.test(data)) {
@@ -79,7 +98,14 @@ function entries(text) {
         .split(',')
         .slice(1)
         .join(',')
-      meta = { name, category: s.match(/group-title="(Nacional|Regional|Internacional)"/i)?.[1] }
+      meta = {
+        name,
+        country:
+          s.match(/tvg-country="([a-z]{2})"/i)?.[1] ||
+          s.match(/tvg-id="[^"]+\.([a-z]{2})(?:@[^"]+)?"/i)?.[1],
+        region: s.match(/tvg-region="(CL-[a-z]{2})"/i)?.[1],
+        category: s.match(/group-title="([^"]+)"/i)?.[1],
+      }
     } else if (s && !s.startsWith('#')) {
       rows.push({ ...meta, stream: s })
       meta = {}
@@ -89,6 +115,15 @@ function entries(text) {
 }
 
 export function parseList(text) {
+  return parseEntries(text, maxChannels)
+}
+
+// En la revisión se elige un subconjunto. El almacenamiento mantiene su límite habitual.
+export function reviewList(text) {
+  return parseEntries(text, 5000)
+}
+
+function parseEntries(text, limit) {
   if (new TextEncoder().encode(text).length > maxBytes) throw Error('La lista supera 1 MB.')
   const rows = entries(text)
   const unique = new Map()
@@ -100,22 +135,41 @@ export function parseList(text) {
     } catch {
       continue
     }
+    const group = groupLocation(item.category)
+    const code = String(item.country || group.country || '')
+      .trim()
+      .toUpperCase()
+      .replace(/^GB$/, 'UK')
+    const region = String(item.region || group.region || '')
+      .trim()
+      .toUpperCase()
+    const regional = Object.prototype.hasOwnProperty.call(chile, region) && (!code || code === 'CL')
+    const country = regional
+      ? 'CL'
+      : Object.prototype.hasOwnProperty.call(countries, code)
+        ? code
+        : ''
     if (!unique.has(stream))
       unique.set(stream, {
         name: label(item.name, new URL(stream).hostname),
         stream,
-        category: /^regional$/i.test(item.category)
-          ? 'Regional'
-          : /^nacional$/i.test(item.category)
-            ? 'Nacional'
-            : /^internacional$/i.test(item.category)
-              ? 'Internacional'
-              : 'Personal',
+        country,
+        region: regional ? region : '',
+        category:
+          country && country !== 'CL'
+            ? 'Internacional'
+            : regional || /^regional$/i.test(item.category)
+              ? 'Regional'
+              : /^nacional$/i.test(item.category)
+                ? 'Nacional'
+                : /^internacional$/i.test(item.category)
+                  ? 'Internacional'
+                  : 'Personal',
         city: label(item.city, 'Mi lista'),
         genre: label(item.genre, ''),
       })
-    if (unique.size > maxChannels)
-      throw Error('El límite es de 200 señales. Divide la lista e inténtalo de nuevo.')
+    if (unique.size > limit)
+      throw Error('El límite es de ' + limit + ' señales. Divide la lista e inténtalo de nuevo.')
   }
   if (!unique.size)
     throw Error(

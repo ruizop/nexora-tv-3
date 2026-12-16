@@ -2,80 +2,109 @@
 <html lang="es-CL">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Nexora TV · Descargar para computador</title>
-    <link rel="icon" href="icon.png" />
-    <link rel="stylesheet" href="listas.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Descargar Nexora TV · {{serial}}</title>
+    <link rel="stylesheet" href="./listas.css" />
+    <link rel="icon" href="./icon.png" />
     <style>
       main,
       header {
-        max-width: 1050px;
-      }
-      .columns {
-        grid-template-columns: 1fr 1fr;
-        align-items: stretch;
-      }
-      section {
-        display: flex;
-        flex-direction: column;
-      }
-      section p {
-        margin-bottom: 22px;
-      }
-      section a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 12px;
-        margin-top: auto;
-        gap: 13px;
-        text-align: center;
-      }
-      section a:hover {
-        background: #68f7d9;
-        text-decoration: none;
-      }
-      section svg {
-        width: 24px;
-        flex: none;
+        max-width: 920px;
       }
       h1 {
-        font-size: clamp(30px, 4vw, 44px);
+        font-size: clamp(1.8rem, 5vw, 2.55rem);
+        margin: 0.4rem 0 0;
+        letter-spacing: -0.045em;
       }
-      .hint {
-        margin-top: 26px;
-        font-size: 16px;
+      .edition {
+        font-weight: 800;
+        font-size: 0.94rem;
+        letter-spacing: 0.04em;
+        color: #6deacb;
       }
-      .guide {
-        border-top: 1px solid #354157;
-        padding-top: 24px;
-        margin-top: 22px;
+      header {
+        margin-bottom: 1.7rem;
       }
-      .guide img {
-        width: 100%;
-        border-radius: 16px;
+      .buttons {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1.25rem 0;
+      }
+      .watch {
+        display: inline-block;
+        background: #3de8c3;
+        color: #08232b;
+        font-weight: 800;
+        text-decoration: none;
+        padding: 0.85rem 1.25rem;
+        border-radius: 0.85rem;
+      }
+      .watch:hover,
+      .watch:focus {
+        color: #072020;
+        background: #79f4d9;
+        text-decoration: none;
+      }
+      h2 {
+        margin: 1.5rem 0 0.65rem;
+      }
+      nav {
+        display: grid;
+        gap: 0.78rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(325px, 100%), 1fr));
+        margin: 1rem 0;
+      }
+      nav a {
+        padding: 1.12rem 1.2rem;
+        border-radius: 1rem;
+        text-decoration: none;
+        background: #152338;
+        border: 1px solid #324358;
+        font-weight: 800;
+        color: #f5faff;
+      }
+      nav a:first-child {
+        border-color: #3de8c3;
+        background: linear-gradient(124deg, #133739, #142839);
+      }
+      nav a:hover,
+      nav a:focus {
+        border-color: #3de8c3;
+        background: #173038;
+        text-decoration: none;
+      }
+      small {
         display: block;
+        color: #bcd0e1;
+        margin-top: 0.4rem;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        font-weight: 500;
       }
-      b {
-        color: #fff;
+      nav b {
+        color: #3de8c3;
+        margin-right: 0.38rem;
       }
-      @media (max-width: 760px) {
-        .columns {
-          grid-template-columns: 1fr;
-          margin-top: 18px;
+      .muted {
+        font-size: 0.94rem;
+        color: #a9bdd3;
+      }
+      main {
+        padding-bottom: 2rem;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        header a:last-child {
+          font-size: 0.86rem;
         }
-        header {
-          margin-bottom: 16px;
+        .brand {
+          font-size: 1.3rem;
         }
-        section {
-          padding: 20px;
-        }
-        section p {
-          font-size: 16px;
-          margin-bottom: 15px;
-        }
-        section h2 {
-          margin-bottom: 6px;
+        .brand img {
+          width: 1.7rem;
         }
       }
     </style>
@@ -83,68 +112,127 @@
   <body>
     <header>
       <a class="brand" href="./"><img src="mark.svg" alt="" />Nexora <span>TV</span></a
-      ><a href="manual.html">Manual de uso</a>
+      ><a href="./manual.html">Manual de uso</a>
     </header>
     <main>
-      <h1>Elige tu computador</h1>
-      <p>Descarga solo el archivo de tu equipo. Nexora TV abre el menú en tu navegador habitual.</p>
-      <div class="columns">
-        <section>
-          <h2>PC con Windows</h2>
-          <p>
-            Windows 10 u 11 de 64 bits (x64). En <b>Descargas</b>, haz doble clic en
-            <b>Nexora-TV-Windows.exe</b>.
-          </p>
-          <a class="primary" download href="./Nexora-TV-Windows.exe"
-            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M2 3.8l8-1.1V11H2zm10-1.4L22 1v10H12zM2 13h8v8.3l-8-1.1zm10 0h10v10l-10-1.4z"
-              /></svg
-            >Descargar para Windows</a
-          >
-        </section>
-        <section>
-          <h2>Mac</h2>
-          <p>
-            macOS 13 o posterior, con Intel o Apple Silicon. En <b>Descargas</b>, abre el ZIP y luego haz
-            doble clic en <b>Nexora TV</b>.
-          </p>
-          <a class="primary" download href="./Nexora-TV-Mac.zip"
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M9 21h6M12 17v4M12 6v7m-3-3 3 3 3-3" /></svg
-            >Descargar para Mac</a
-          >
-        </section>
-      </div>
-      <p class="hint">
-        Versiones de prueba sin firma de editor ni notarización de Apple. Si el sistema bloquea la
-        apertura, puedes <a href="./">usar Nexora en la web</a> sin cambiar la seguridad del equipo.
+      <div class="edition">PRUEBA PRIVADA · v{{version}} · {{serial}}</div>
+      <h1>Ver o descargar Nexora TV</h1>
+      <p>
+        Elige tu país o región entre {{channels}} señales. También puedes escribir el nombre del
+        canal o marcar su número.
       </p>
-      <div class="guide">
-        <h2>¿Qué botón presiono al abrir la aplicación?</h2>
-        <p>
-          Elige <b>Ver televisión</b> y haz clic en un canal. Para agregar uno, pulsa <b>Mis listas</b>.
-          Para cerrar el programa, usa <b>Inicio → Salir</b>.
-        </p>
-        <img
-          src="./Inicio-Nexora-TV.png"
-          alt="Menú de Nexora TV. El primer botón verde dice Ver televisión."
-        />
-        <p class="hint">
-          Las listas se guardan en el navegador de ese equipo. Para llevar una lista guardada en la demo
-          al programa, usa <b>Mis listas → Exportar</b> y luego <b>Mis listas → Archivo</b> en el
-          programa.
-        </p>
+      <div class="buttons">
+        <a class="watch" href="./">▶ Ver televisión</a
+        ><a href="listas.html#iptv-cl">Agregar lista de Chile</a>
+        <a href="privado.html">Área +18 con PIN</a>
       </div>
+      <h2>Descargas</h2>
+      <p>
+        En Mac, abre esta página con Safari. Pulsa una vez el botón de descarga y busca el archivo
+        en <strong>Finder → Descargas</strong>.
+      </p>
+      <nav aria-label="Descargas">
+        <a href="{{serial}}-Mac.zip" download
+          ><b>↓</b> Descargar para Mac
+          <small
+            >macOS 13 o posterior, Intel y Apple Silicon. Abre el ZIP y después Nexora TV.app. Pulsa
+            Ver televisión.</small
+          ></a
+        >
+        <a href="{{serial}}-Windows.exe" download
+          ><b>↓</b> Descargar para Windows
+          <small>Windows 10 u 11 de 64 bits. Abre el programa y pulsa Ver televisión.</small></a
+        >
+        <a href="{{serial}}-GitHub.zip" download
+          ><b>↓</b> Web para GitHub y Vercel
+          <small
+            >Archivos para actualizar la web. Descomprime y sube el contenido en una rama de
+            prueba.</small
+          >
+        </a>
+        <a href="{{serial}}-Proyecto.zip" download
+          ><b>↓</b> Proyecto completo
+          <small
+            >Código fuente, web compilada, proyectos de TV y escritorio, listas y manual. Los
+            ejecutables se descargan por separado.</small
+          ></a
+        >
+        <a href="{{serial}}-Manual.pdf" download
+          ><b>↓</b> Manual en PDF
+          <small
+            >Guía del mando, listas personales, acceso con PIN, código QR, WhatsApp y
+            administración.</small
+          ></a
+        >
+        <a href="{{serial}}-Android.apk" download
+          ><b>↓</b> Android TV y Google TV
+          <small
+            >APK de depuración para pruebas. El proyecto incluye las instrucciones para instalarlo
+            con ADB.</small
+          ></a
+        >
+        <a href="{{serial}}-Tizen.zip" download
+          ><b>↓</b> Samsung Tizen 5.5
+          <small
+            >Proyecto para Tizen Studio. Se debe firmar para el televisor antes de
+            instalarlo.</small
+          ></a
+        >
+      </nav>
+      <p class="muted">
+        Los programas de Mac y Windows abren tu navegador local. No tienen certificado de editor. Si
+        el sistema los bloquea, usa <a href="./">Ver televisión</a> sin cambiar la seguridad del
+        equipo.
+      </p>
+      <h2>Cómo subir la web a Vercel sin cambiar la versión pública</h2>
+      <ol>
+        <li>Descarga <strong>Web para GitHub y Vercel</strong> y abre el ZIP en Descargas.</li>
+        <li>
+          Abre
+          <a href="https://github.com/ruizop/nexora-tv-3" target="_blank" rel="noopener noreferrer"
+            >tu repositorio en GitHub</a
+          >. Pulsa <strong>main</strong>, escribe <strong>prueba-0007</strong> y pulsa
+          <strong>Create branch</strong>.
+        </li>
+        <li>
+          Comprueba que estás en <strong>prueba-0007</strong>. Pulsa
+          <strong>Add file → Upload files</strong>. Arrastra todo lo que hay dentro de la carpeta
+          descomprimida. Debes ver <strong>package.json</strong> en la raíz. Pulsa
+          <strong>Commit changes</strong> en la rama de prueba.
+        </li>
+        <li>
+          En
+          <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer"
+            >Vercel</a
+          >
+          abre <strong>nexora-tv-3 → Deployments</strong>. Busca <strong>prueba-0007</strong> con la
+          etiqueta <strong>Preview</strong>. Cuando diga <strong>Ready</strong>, pulsa
+          <strong>Visit</strong>. Mantén la rama separada de main durante las pruebas.
+        </li>
+      </ol>
+      <h2>Para compartir con otras personas</h2>
+      <p>
+        En el reproductor, pulsa <strong>Compartir</strong> junto a la estrella. WhatsApp y el QR
+        ofrecen la
+        <a href="https://nexora-tv-3.vercel.app/" target="_blank" rel="noopener noreferrer"
+          >web pública actual</a
+        >, que puede ser anterior. Esta dirección de prueba es personal.
+      </p>
+      <h2>Para ordenar los canales</h2>
+      <p>
+        <a href="administrar.html">Abrir el editor</a> para preparar una propuesta. La
+        sincronización remota está desactivada. Consulta <strong>docs/administracion.md</strong> en
+        el proyecto para configurar los permisos en GitHub.
+      </p>
+      <p class="muted">
+        Las listas ya están incluidas. Para guardar una copia M3U, elige
+        <a href="{{serial}}-Chile.m3u" download>Chile</a> o
+        <a href="{{serial}}-Mundo.m3u" download>Otros países</a>. La disponibilidad depende de la
+        emisora y del lugar de conexión.
+      </p>
+      <p class="muted">
+        <a href="{{serial}}-SHA256.txt" download>Verificación de los archivos con SHA-256</a>
+      </p>
     </main>
   </body>
 </html>

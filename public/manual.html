@@ -121,15 +121,14 @@
     <main>
       <article>
         <h1>Manual de uso de Nexora TV</h1>
-        <p>Versión 1.1 · Chile y el mundo</p>
+        <p>Versión {{version}} · Serie {{serial}} · Chile y el mundo</p>
         <p class="web">
           <a href="listas.html">Abrir Mis listas</a> ·
           <button class="text" onclick="window.print()">Imprimir o guardar en PDF</button>
         </p>
         <h2>1. Ver televisión</h2>
         <p>
-          Abre Nexora TV y selecciona un canal. La foto de Santiago es la portada. La transmisión
-          comienza cuando pulsas el canal o el botón de reproducción. Necesitas conexión a internet.
+          Abre Nexora TV y selecciona un canal. Con el control, pulsa <b>izquierda</b> para llegar a los filtros. Elige <b>Regiones</b> o <b>Latinos</b> y confirma con <b>OK</b>. Se necesita internet.
         </p>
         <ul>
           <li>
@@ -197,9 +196,7 @@
           </li>
         </ul>
         <p>
-          En las tres opciones pulsa <b>Revisar canales</b>. Comprueba los nombres y los servidores,
-          revisa las entradas omitidas, confirma los permisos y pulsa <b>Guardar lista</b>. Si eliges un
-          nombre ya utilizado se te ofrecerá reemplazar esa lista.
+          En <b>URL → IPTV-org por país</b> elige Chile u otro país. Nexora completa el nombre y el enlace. Pulsa <b>Revisar canales</b> y marca solo los que tengas permiso para usar. Filtrar u ocultar una página conserva tus marcas. Confirma la autorización y pulsa <b>Guardar lista</b>. Un nombre repetido permite reemplazar la lista previa.
         </p>
         <h2>4. Preparar un archivo propio</h2>
         <p>
@@ -209,7 +206,7 @@
         </p>
         <pre>
 #EXTM3U
-#EXTINF:-1 group-title="Regional",Mi canal
+#EXTINF:-1 tvg-country="CL" tvg-region="CL-BI",Mi canal
 https://emisora.example/vivo.m3u8</pre
         >
         <p>También puedes usar un archivo <b>canales.json</b> con esta estructura.</p>
@@ -221,8 +218,7 @@ https://emisora.example/vivo.m3u8</pre
 ]}</pre
         >
         <p>
-          El filtro <b>Todos</b> incluye las señales sin categoría. Para clasificarlas usa Nacional, Regional o
-          Internacional en <b>category</b> o <b>group-title</b>.
+          En <b>País o región para canales sin ubicación</b> selecciona el origen. Se respetan los códigos que traiga cada canal en <b>tvg-country</b> y <b>tvg-region</b>, o en <b>country</b> y <b>region</b> de JSON.
         </p>
       </article>
       <article>
@@ -273,17 +269,55 @@ https://emisora.example/vivo.m3u8</pre
         </p>
       </article>
       <article>
-        <h2>Canales y categorías</h2>
-        <p>Elige <b>Chile</b> para las señales nacionales, <b>Regiones</b> para las locales o <b>Mundo</b> para las internacionales. La estrella muestra tus favoritos. Al entrar en otro grupo se limpia el filtro por tema.</p>
-        <p>Abre <b>Categorías</b> para ver solo noticias, música, cultura u otro tema disponible en el grupo. Con el mando, desde cualquier canal pulsa <b>izquierda</b> para ir a los grupos y <b>arriba</b> para llegar a Categorías. Pulsa OK, recorre las opciones con las flechas y confirma con OK. Pulsa <b>Todos</b> para volver al catálogo completo.</p>
+        <h1>Tu guía con el control remoto</h1>
+        <p>Desde la lista pulsa <b>izquierda</b> y elige con las flechas. <b>Chile</b> reúne señales nacionales y locales. <b>Regiones</b> abre las 16 regiones. <b>Latinos</b> abre los países latinoamericanos. <b>★</b> muestra tus favoritos. Confirma con <b>OK</b>.</p>
+        <p>Pulsa <b>arriba</b> desde los filtros para elegir <b>País y región</b>. Las categorías aparecen según los canales guardados. Primero verás Chile, Argentina, Bolivia y Perú si cuentan con señales. Siguen los demás países latinos y el resto del mundo. Se recuerda el lugar en este dispositivo. <b>Todos</b> borra los filtros. Las opciones sin señal se saltan al recorrer el menú.</p>
+        <p>Sube otra vez al buscador. En la app para TV pulsa <b>OK</b>, elige letras con las flechas y confirma cada letra con <b>OK</b>. Elige <b>Ver</b> para ir a la lista. En web escribe directamente y pulsa Enter. Prueba <b>concepcion</b>, <b>AR</b>, <b>Perú</b> o <b>CL-BI</b>.</p>
+        <p>Si el mando tiene números, marca <b>005</b> para TVU. Pulsa OK o espera dos segundos. Atrás cancela. La numeración busca en toda la guía abierta, incluso en pantalla completa.</p>
         <h2>Área privada +18 en web y computador</h2>
         <ol>
-          <li>Entra en <b>Mis listas → Área privada +18</b>. Crea un PIN de seis dígitos, repítelo y confirma que eres mayor de edad.</li>
-          <li>Elige un archivo M3U o JSON autorizado, marca la casilla y pulsa <b>Importar lista</b>. Pulsa el nombre de un canal para reproducirlo. Se admiten hasta 200 canales privados y 1 MB por archivo.</li>
-          <li>Pulsa <b>Bloquear</b> al terminar. Se bloquea también al salir u ocultar la pestaña. Cinco intentos fallidos requieren esperar un minuto.</li>
+          <li>Abre <b>Mis listas → Área privada +18</b>. Crea un PIN de seis dígitos, repítelo y confirma que eres mayor de edad.</li>
+          <li>En <b>Selección independiente +18</b> elige una colección. Hay 12 obras y dos catálogos externos. Al salir, el área se bloquea. El sitio externo puede verificar edad, solicitar una cuenta o cambiar su oferta. La visita puede quedar en tu historial.</li>
+          <li>Para usar listas propias elige <b>Archivo</b> o <b>URL o GitHub</b>. Usa M3U o JSON de señales autorizadas. Para enlaces públicos HTTPS, confirma tus permisos, pulsa <b>Revisar lista</b> y luego <b>Guardar lista</b>. El límite es 1 MB por archivo y 200 canales privados en total.</li>
+          <li>Sal con <b>Bloquear</b> o Esc. Se bloquea al ocultar la pestaña. Cinco intentos fallidos obligan a esperar un minuto.</li>
         </ol>
-        <p>Las listas privadas se cifran en este navegador. Si olvidas el PIN o borras sus datos, no se pueden recuperar. Protege el archivo original. El PIN limita el acceso casual y no es un control parental del dispositivo. Las listas que importes fuera de esta sección serán visibles sin PIN.</p>
-        <p>Las señales dependen del país, horario y operador. Si una falla, espera a la reconexión automática o prueba otro canal.</p>
+        <p>Las listas privadas se cifran en este navegador. Si olvidas el PIN o borras los datos, no se recuperan. El PIN limita el acceso casual. Las listas importadas fuera de esta sección son visibles sin PIN.</p>
+      </article>
+      <article>
+        <h1>Compartir Nexora TV</h1>
+        <p>En la pantalla de televisión, busca el botón <b>Compartir</b> junto a la estrella. En el teléfono se ve como tres puntos unidos. Para abrirlo con el mando, pulsa derecha desde un canal y avanza hasta Compartir.</p>
+        <ol>
+          <li><b>Desde un teléfono o computador</b>, elige <b>Compartir por WhatsApp</b>. Revisa el texto, elige a la persona y pulsa <b>Enviar</b> en WhatsApp. También puedes usar <b>Copiar enlace</b>.</li>
+          <li><b>Desde el televisor</b>, apunta la cámara del teléfono al código QR y abre la página. Puedes compartirla desde tu teléfono. Pulsa Atrás para cerrar el código.</li>
+        </ol>
+        <p>El enlace abre <b>{{publicUrl}}</b>. La versión publicada puede ser anterior a la edición de prueba {{serial}}. El enlace contiene solo la dirección de la aplicación. Conservas en tu equipo tus listas, tu PIN y tus favoritos.</p>
+        <h2>Administrar los canales de la guía</h2>
+        <p>Abre <b>Mis listas → Administrar catálogo</b> en la web o en el computador. Busca un país, marca los canales y mueve las filas con las flechas. Pulsa <b>Descargar nexora.json</b> para guardar tu propuesta.</p>
+        <p>El archivo se guarda en tu equipo. Únicamente quienes tienen permisos para actualizar la rama de catálogo de GitHub pueden cambiar la guía compartida. La conexión remota viene desactivada. El proyecto incluye los pasos de configuración en <b>docs/administracion.md</b>.</p>
+        <p>La propuesta permite seleccionar y ordenar señales existentes. Para añadir nuevas emisoras a la guía general hay que revisar su procedencia y actualizar la aplicación. El responsable del catálogo no puede ver tus listas privadas ni controlar tu televisor.</p>
+        <h2>Antes de instalar</h2>
+        <p><b>Mac</b> · Abre Finder → Descargas. Descomprime {{serial}}-Mac.zip y abre Nexora TV.app. En <b>Windows</b> abre {{serial}}-Windows.exe. Pulsa <b>Ver televisión</b>. Si el sistema bloquea el programa de prueba, usa la web y conserva las protecciones del equipo.</p>
+        <p>Para Samsung Tizen 5.5, Android TV y Google TV consulta <b>docs/plataformas.md</b> en el proyecto completo.</p>
+      </article>
+      <article>
+        <h1>Listas por país y subida de la web</h1>
+        <h2>Agregar una lista desde el teléfono o el computador</h2>
+        <ol>
+          <li>Entra en <b>Mis listas → URL → IPTV-org por país</b>. Elige Chile y pulsa <b>Revisar canales de Chile</b>. También puedes pegar el enlace directo de la lista chilena.</li>
+        </ol>
+        <pre>https://iptv-org.github.io/iptv/countries/cl.m3u</pre>
+        <p>La dirección <b>https://iptv-org.github.io</b> abre un directorio. Al pegarla en Nexora se propone Chile y puedes cambiar de país. No necesitas instalar dependencias para importar una lista.</p>
+        <ol start="2">
+          <li>Usa <b>Filtrar por país de origen</b> o busca por nombre. A veces hay señales de otros países. Los archivos de hasta 1 MB admiten revisión de hasta 5000 señales, con 40 por página. Hay 200 cupos personales entre las listas de la guía.</li>
+          <li>Marca los canales que quieras guardar. Cada selección se mantiene al cambiar de página. <b>Desmarcar todo</b> limpia todas las marcas. Confirma que las señales son oficiales o que tienes autorización. Pulsa <b>Guardar lista → Ver lista</b>.</li>
+          <li>Abre <b>País y región</b>. El menú incluye los países detectados en tu lista. Si faltan datos, antes de revisar puedes indicar una ubicación en el formulario. Las listas personales se guardan en ese navegador. Para trasladarlas, pulsa <b>Exportar</b> e importa el archivo en el destino.</li>
+        </ol>
+        <h2>Probar el proyecto en Vercel desde GitHub</h2>
+        <ol>
+          <li>Descomprime <b>{{serial}}-GitHub.zip</b>. En GitHub abre <b>ruizop/nexora-tv-3</b>. En el selector de ramas pulsa <b>main</b>, escribe <b>prueba-0007</b> y elige <b>Create branch</b>.</li>
+          <li>Comprueba que figura <b>prueba-0007</b>. Pulsa <b>Add file → Upload files</b>. Arrastra el contenido de la carpeta extraída. Comprueba que <b>package.json</b> y <b>vercel.json</b> queden en la raíz. Pulsa <b>Commit changes</b> en esa rama de prueba.</li>
+          <li>En Vercel abre el proyecto y entra en <b>Deployments</b>. Busca <b>prueba-0007</b>, comprueba que diga <b>Preview</b> y abre <b>Visit</b> cuando esté <b>Ready</b>. Deja la rama separada de <b>main</b> y evita <b>Promote to Production</b> mientras pruebes.</li>
+        </ol>
       </article>
     </main>
   </body>

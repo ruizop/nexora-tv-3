@@ -39,3 +39,9 @@ header .desktop-home:focus-visible {
     margin-right: 5px;
   }
 }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  #searchBox {
+    left: 24%;
+    width: 27%;
+  }
+}

@@ -1,8 +1,8 @@
 # Instalación en televisores
 
-Si descargaste **Nexora-TV-Tizen-5.5.zip**, extráelo en una carpeta vacía. Contiene `dist-tizen/` listo para firmar. Puedes pasar directamente a la sección Samsung y ejecutar los comandos desde la carpeta que contiene `dist-tizen/`. El ZIP no se instala directamente en el televisor.
+Si descargaste **NXTV-0007-Tizen.zip**, extráelo en una carpeta vacía. Contiene `dist-tizen/` listo para firmar. Puedes pasar directamente a la sección Samsung y ejecutar los comandos desde la carpeta que contiene `dist-tizen/`. El ZIP no se instala directamente en el televisor.
 
-Para **Nexora-TV-1.1-debug.apk** solo necesitas Platform Tools y un destino Android TV o Google TV de pruebas. Una vez emparejado, ejecuta `adb devices` y `adb install -r Nexora-TV-1.1-debug.apk` desde la carpeta de descarga. La firma es de depuración. Una compilación local con otro certificado requerirá desinstalar la anterior, lo que borra los favoritos de esa instalación.
+Para **NXTV-0007-Android.apk** solo necesitas Platform Tools y un destino Android TV o Google TV de pruebas. Una vez emparejado, ejecuta `adb devices` y `adb install -r NXTV-0007-Android.apk` desde la carpeta de descarga. La firma es de depuración. Una compilación local con otro certificado requerirá desinstalar la anterior, lo que borra los favoritos de esa instalación.
 
 ## Compilar desde el código
 
@@ -74,6 +74,6 @@ Para comprobar el consumo, inicia una señal con el mando, espera cinco minutos 
 
 Los dos destinos son futuros. Cada adaptador nuevo debe reutilizar el catálogo, los identificadores de favoritos y el control de sesión, y superar la matriz de pruebas con su mando real.
 
-## Estado de la versión 1.1
+## Estado de la versión 1.2.1 · NXTV-0007
 
-El APK de depuración usa el código de versión 2 y tiene firmas v1 y v2 verificadas con apksigner. El ZIP para Tizen contiene los recursos compilados y config.xml para Tizen Studio. Requiere vincular el televisor y firmar el WGT. Las listas personales y el área privada se ofrecen en web y computador. El mando permite filtrar por grupo y por tema en los paquetes de TV. No se comprobó en un televisor físico.
+El APK de depuración usa el código de versión 7. El ZIP para Tizen contiene los recursos compilados y config.xml para Tizen Studio. Requiere vincular el televisor y firmar el WGT. Las listas personales, la configuración remota del catálogo y el área privada se ofrecen en web y computador. El control permite elegir países, regiones, buscar con un teclado de pantalla y marcar números de canal cuando el dispositivo entrega esas teclas. La compatibilidad física sigue pendiente.

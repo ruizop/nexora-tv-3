@@ -40,8 +40,8 @@
           </div>
           <h1>Área privada</h1>
           <p>
-            Guarda tus listas personales cifradas en este navegador. Sus canales quedan fuera del
-            catálogo y de los favoritos.
+            Explora tres colecciones de cine y videoarte para adultos o agrega una lista propia. Tus
+            listas se guardan cifradas en este navegador y no aparecen en los favoritos públicos.
           </p>
           <p>
             El área se bloquea al ocultar la pestaña o salir. Si olvidas tu PIN, no podremos
@@ -88,16 +88,69 @@
       <div id="vault" hidden>
         <div class="heading">
           <h1>Área privada</h1>
-          <button id="lock" class="primary">Bloquear</button>
+          <div class="actions">
+            <button id="jump" type="button">Mis listas privadas ↓</button>
+            <button id="lock" class="primary">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="12" rx="3" />
+                <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3" />
+              </svg>
+              Bloquear
+            </button>
+          </div>
         </div>
+        <section aria-labelledby="curation" class="curation">
+          <div class="collection-title">
+            <h2 id="curation">Selección independiente +18</h2>
+            <span id="total"></span>
+          </div>
+          <p>
+            Abre una colección con OK y elige una obra para visitar su sitio oficial. Algunas tienen
+            contenido sexual explícito. Atrás o Esc bloquea el área.
+          </p>
+          <div id="collections"></div>
+          <p class="hint">
+            El proveedor puede pedir una cuenta o verificar tu edad. La disponibilidad, el costo y
+            la edición dependen de cada sitio. Nexora se bloquea antes de salir. La visita externa
+            puede quedar en tu historial.
+          </p>
+        </section>
         <div class="columns">
           <section>
-            <h2>Listas privadas</h2>
+            <h2 id="privateTitle">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h16M3 11h10M3 17h7M18 12v10m-5-5h10" />
+              </svg>
+              Listas privadas
+            </h2>
             <p id="empty">Aún no has importado ninguna lista.</p>
             <div id="lists"></div>
             <form id="upload" autocomplete="off">
-              <label for="file">Archivo M3U o JSON</label>
-              <input id="file" type="file" accept=".m3u,.m3u8,.json,.txt" required />
+              <div class="tabs" role="group" aria-label="Origen de la lista">
+                <button type="button" id="fromFile" aria-pressed="true">Archivo</button>
+                <button type="button" id="fromURL" aria-pressed="false">URL o GitHub</button>
+              </div>
+              <div id="localSource">
+                <label for="file">Archivo M3U o JSON</label>
+                <input id="file" type="file" accept=".m3u,.m3u8,.json,.txt" required />
+              </div>
+              <div id="remoteSource" hidden>
+                <label for="privateURL">Enlace público a un archivo M3U o JSON</label>
+                <input
+                  id="privateURL"
+                  type="url"
+                  inputmode="url"
+                  maxlength="2048"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="https://…"
+                  disabled
+                />
+                <p class="hint">
+                  Al revisar, el servidor recibirá tu solicitud. Usa un enlace HTTPS sin claves ni
+                  parámetros. Solo se guarda una copia cifrada de los canales de la lista.
+                </p>
+              </div>
               <p class="hint">
                 Hasta 1 MB por archivo y 200 canales en total. Usa señales HLS públicas por HTTPS,
                 sin credenciales.
@@ -108,10 +161,24 @@
               >
               <button class="primary wide" id="importList">Importar lista</button>
             </form>
+            <div id="confirmation" hidden>
+              <h3 id="reviewTitle"></h3>
+              <ul id="review" tabindex="0" aria-labelledby="reviewTitle"></ul>
+              <div class="actions">
+                <button id="accept" class="primary">Guardar lista</button>
+                <button id="cancel">Cancelar</button>
+              </div>
+            </div>
             <p role="status" id="notice"></p>
           </section>
           <section class="viewer">
-            <h2 id="now">Reproductor</h2>
+            <h2>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="3" rx="3" />
+                <path d="m10 7 5 3-5 3zM8 21h8" />
+              </svg>
+              <span id="now">Reproductor</span>
+            </h2>
             <div id="screen">
               <video id="video" playsinline disablepictureinpicture disableremoteplayback></video>
             </div>

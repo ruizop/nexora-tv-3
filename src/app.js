@@ -1,9 +1,12 @@
+import { createPicker, matchesPlace, placeSummary, placeName, chile, regions } from './places.js'
 import { readLists, catalogForWeb } from './playlists.js'
 import bundled from '../public/channels.json'
 import { loadCatalog } from './catalog.js'
 import { setupNavigation } from './navigation.js'
+import { createGuide, createDial } from './guide.js'
 import { createPlayer } from './player.js'
-import { icon, logo } from './icons.js'
+import { icon, logo, flag } from './icons.js'
+import { setupShare } from './share.js'
 
 const $ = (selector) => document.querySelector(selector)
 const list = $('#channels'),
@@ -48,37 +51,38 @@ function onState(state, detail) {
 }
 const player = createPlayer({ video: $('video'), container: $('#media'), onState })
 const topics = $('#topics')
-const genreButton = $('#genres')
-let genre = ''
+const placeButton = $('#places')
+const search = $('#search')
+let guide
+const placeKey = 'nexora.place.v1'
+let rememberPlace = true
 const rows = new Map()
 let previous
-function openGenres() {
-  const counts = new Map()
-  for (const c of channels) {
-    if (!inGroup(c)) continue
-    const label = c.genre || 'Otros'
-    counts.set(label, (counts.get(label) || 0) + 1)
-  }
-  const options = $('#options')
-  options.textContent = ''
-  for (const label of ['', ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'es'))]) {
-    const button = document.createElement('button')
-    button.textContent = label ? label + ' · ' + counts.get(label) : 'Todas las categorías'
-    button.setAttribute('aria-pressed', String(genre === label))
-    button.onclick = () => {
-      topics.close()
-      genre = label
-      genreButton.textContent = (genre || 'Categorías') + ' ▾'
-      refresh()
-      navigation.focusActive()
+function setPlace(code, persist = true) {
+  filter = code
+  clearSearch()
+  const active = chile[code]
+    ? 'Regional'
+    : regions.LATAM.includes(code) && code !== 'CL'
+      ? 'LATAM'
+      : code
+  document
+    .querySelectorAll('#filters button')
+    .forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.filter === active)))
+  const name = ['all', 'saved', 'CL', 'Regional'].includes(code) ? 'País y región' : placeName(code)
+  placeButton.textContent = name + ' ▾'
+  placeButton.title = name
+  if (rememberPlace && persist && code !== 'saved') {
+    try {
+      localStorage.setItem(placeKey, code)
+    } catch {
+      /* Sesión sin almacenamiento. */
     }
-    options.appendChild(button)
   }
-  topics.showModal()
-  ;(options.querySelector('[aria-pressed=true]') || options.firstChild).focus()
+  refresh()
 }
 function inGroup(c) {
-  return filter === 'saved' ? favorites.has(c.id) : filter === 'all' || filter === c.category
+  return filter === 'saved' ? favorites.has(c.id) : matchesPlace(c, filter)
 }
 function refresh() {
   const items = visible()
@@ -91,20 +95,13 @@ function refresh() {
   if (row && list.scrollHeight > list.clientHeight) list.scrollTop = row.offsetTop - list.offsetTop
 }
 function visible() {
-  return channels.filter((c) => inGroup(c) && (!genre || genre === (c.genre || 'Otros')))
+  return channels.filter((c) => inGroup(c) && guide.matches(c))
 }
 function update(changed) {
   $('#name').textContent = selected.name
   const detail = $('#detail')
   detail.innerHTML = icon('pin')
-  detail.appendChild(
-    document.createTextNode(
-      selected.city +
-        '   ·   ' +
-        selected.category +
-        (selected.genre ? '   ·   ' + selected.genre : ''),
-    ),
-  )
+  detail.appendChild(document.createTextNode(placeSummary(selected)))
   const saved = favorites.has(selected.id)
   save.setAttribute('aria-pressed', String(saved))
   save.innerHTML = icon('star') + (saved ? 'En favoritos' : 'Agregar a favoritos')
@@ -121,7 +118,10 @@ function mark(row) {
   row.querySelector('[data-action]').title = marked ? 'Quitar de favoritos' : 'Agregar a favoritos'
   row.setAttribute(
     'aria-label',
-    row.querySelector('.label').textContent + (marked ? ', favorito' : ''),
+    row.querySelector('.number').textContent +
+      ', ' +
+      row.querySelector('.label').textContent +
+      (marked ? ', favorito' : ''),
   )
 }
 function render() {
@@ -136,6 +136,9 @@ function render() {
     row.className = 'channel'
     row.dataset.id = c.id
     row.innerHTML =
+      '<span class="number">' +
+      guide.label(c) +
+      '</span>' +
       logo(c.id, c.name) +
       '<span class="label"><strong></strong> <small></small></span>' +
       '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
@@ -143,8 +146,9 @@ function render() {
       icon('star') +
       '</span>'
     row.querySelector('strong').textContent = c.name
-    row.querySelector('small').textContent =
-      c.personal || (c.category === 'Nacional' ? c.category : c.city) + ' · ' + c.genre
+    const place = row.querySelector('small')
+    place.textContent = placeSummary(c)
+    if (c.country && c.country !== 'CL') place.insertAdjacentHTML('afterbegin', flag(c.country))
     row.onclick = (event) => {
       if (event.target.closest('[data-action=favorite]')) toggleFavorite(c)
       else tune(c)
@@ -155,10 +159,11 @@ function render() {
   }
   list.appendChild(fragment)
   if (!items.length)
-    list.innerHTML =
-      filter === 'saved'
+    list.innerHTML = search.value.trim()
+      ? '<p>Sin coincidencias en este grupo. Prueba otro término o elige Todos.</p>'
+      : filter === 'saved'
         ? '<p>Sin favoritos en esta lista.<br>Selecciona la estrella de un canal para guardarlo aquí.</p>'
-        : '<p>Esta lista no tiene canales en esa categoría. Elige Todos.</p>'
+        : '<p>Esta lista no tiene canales en esta zona. Elige Todos.</p>'
   update()
 }
 function tune(c) {
@@ -200,12 +205,23 @@ function toggleMute() {
   control(mute, muted ? 'unmute' : 'mute', muted ? 'Activar sonido' : 'Silenciar')
   wake()
 }
+function clearSearch() {
+  search.value = ''
+  guide.search('')
+}
+
 function back() {
+  if (search.value || document.activeElement === search) {
+    clearSearch()
+    refresh()
+    navigation.focusActive()
+    return true
+  }
   if (busy) {
     player.stop()
     return true
   }
-  if (genre || filter !== 'all') {
+  if (filter !== 'all') {
     $('[data-filter=all]').click()
     navigation.focusActive()
     return true
@@ -238,6 +254,7 @@ function start(data) {
       const current = lists.find((l) => l.id === id)
       channels = catalogForWeb(data, lists, id)
       if (current) {
+        rememberPlace = false
         $('#catalogName').textContent = current.name
         $('#catalogName').title = current.name
         $('#catalogName').classList.add('customTitle')
@@ -249,20 +266,50 @@ function start(data) {
       if (e.persisted) location.reload()
     })
   }
-  genreButton.onclick = openGenres
-  $('#closeTopics').onclick = () => topics.close()
+  guide = createGuide(bundled.channels, channels)
+  search.value = ''
+  search.oninput = () => {
+    guide.search(search.value)
+    refresh()
+  }
+  const dial = createDial($('#dial'), guide, (channel) => {
+    if (!rows.has(channel.id)) $('[data-filter=all]').click()
+    tune(channel)
+    navigation.focusActive()
+  })
+  document.addEventListener('mousedown', dial.cancel)
+  document.addEventListener('touchstart', dial.cancel, { passive: true })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) dial.cancel()
+  })
+  window.addEventListener('blur', dial.cancel)
+  const picker = createPicker(topics, channels, (code) => {
+    setPlace(code)
+    navigation.focusActive()
+  })
+  placeButton.onclick = () => picker.open(filter)
   selected = channels[0]
-  render()
+  if (rememberPlace) {
+    try {
+      const last = localStorage.getItem(placeKey)
+      if (
+        last &&
+        last !== 'saved' &&
+        placeName(last) &&
+        channels.some((c) => matchesPlace(c, last))
+      )
+        filter = last
+    } catch {
+      /* Mostrar todos. */
+    }
+  }
+  setPlace(filter, false)
   control($('[data-filter=saved]'), 'star', 'Favoritos')
   document.querySelectorAll('#filters button').forEach((button) => {
     button.onclick = () => {
-      filter = button.dataset.filter
-      document
-        .querySelectorAll('#filters button')
-        .forEach((el) => el.setAttribute('aria-pressed', String(el === button)))
-      genre = ''
-      genreButton.textContent = 'Categorías ▾'
-      refresh()
+      const code = button.dataset.filter
+      if (code === 'Regional' || code === 'LATAM') picker.open(filter, code)
+      else setPlace(code)
     }
   })
   save.onclick = () => toggleFavorite(selected)
@@ -273,9 +320,14 @@ function start(data) {
   control(expand, 'fullscreen', 'Pantalla completa')
   expand.onclick = () => navigation.setFullscreen(!navigation.isFullscreen())
   onState('stopped', '')
+  const share = setupShare()
   navigation = setupNavigation({
+    share,
+    search,
+    dial,
     topics,
-    genreButton,
+    placeButton,
+    picker,
     listsButton: $('#myLists'),
     onChannel: change,
     onMute: toggleMute,
@@ -301,6 +353,7 @@ function start(data) {
   frame.addEventListener('click', wake)
   frame.addEventListener('focusin', wake)
   window.addEventListener('pagehide', (event) => {
+    dial.cancel()
     if (!event.persisted) {
       navigation.destroy()
       player.destroy()

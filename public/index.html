@@ -7,10 +7,14 @@
     <title>Nexora TV · Canales de Chile y el mundo</title>
     <link rel="icon" href="./icon.png" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./badges.css" />
   </head>
   <body>
     <header>
-      <div class="brand"><img src="./mark.svg" alt="" />Nexora<span>TV</span></div>
+      <div class="brand">
+        <img src="./mark.svg" alt="" />
+        <div>Nexora<span>TV</span><small id="release">v{{version}} · {{serial}}</small></div>
+      </div>
       <button id="myLists" hidden>
         <svg
           viewBox="0 0 24 24"
@@ -29,28 +33,57 @@
           <path fill="#ed3344" d="M0 10h30v10H0z" />
           <path fill="#1458ce" d="M0 0h10v10H0z" />
           <path fill="#fff" d="m5 1.5 1 2.4h2.5l-2 1.6.6 2.5L5 6.6 2.9 8l.6-2.5-2-1.6H4z" /></svg
-        >Chile
+        >Hora de Chile
       </div>
       <span id="connection" role="status"></span>
       <time id="time"></time>
     </header>
     <main>
       <aside aria-label="Selector de canales">
+        <label id="searchBox">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" />
+          </svg>
+          <input
+            type="search"
+            id="search"
+            autocomplete="off"
+            maxlength="60"
+            spellcheck="false"
+            enterkeyhint="search"
+            placeholder="Canal, país, región o número"
+            aria-label="Buscar por canal, país, región o número"
+          />
+        </label>
         <h1>
-          <span id="catalogName">Canales</span> <span id="count"></span>
-          <button id="genres" aria-haspopup="dialog">Categorías ▾</button>
+          <span id="catalogName">Canales</span> <span id="count" aria-live="polite"></span>
+          <button id="places" aria-haspopup="dialog">País y región ▾</button>
         </h1>
-        <dialog id="topics" aria-label="Categorías de canales">
+        <dialog id="topics" aria-labelledby="placeTitle">
           <div class="topic-heading">
-            Categorías<button id="closeTopics" aria-label="Cerrar">×</button>
+            <button id="parentPlaces" aria-label="Volver a países" hidden>←</button>
+            <span id="placeTitle">País y región</span
+            ><button id="closeTopics" aria-label="Cerrar">×</button>
           </div>
           <div id="options"></div>
         </dialog>
         <nav id="filters" aria-label="Filtrar canales">
           <button data-filter="all" aria-pressed="true">Todos</button>
-          <button data-filter="Nacional" aria-label="Nacionales de Chile">Chile</button>
-          <button data-filter="Regional" aria-label="Regionales de Chile">Regiones</button>
-          <button data-filter="Internacional" aria-label="Internacionales">Mundo</button>
+          <button data-filter="CL" aria-label="Todo Chile">Chile</button>
+          <button data-filter="Regional" aria-haspopup="dialog" aria-label="Regionales de Chile">
+            Regiones
+          </button>
+          <button data-filter="LATAM" aria-label="Países de Latinoamérica" aria-haspopup="dialog">
+            Latinos
+          </button>
           <button data-filter="saved" aria-label="Favoritos" title="Favoritos"></button>
         </nav>
         <div id="channels"></div>
@@ -62,6 +95,7 @@
           <div id="shade"></div>
           <div class="live"><i></i>EN VIVO</div>
           <button data-action="play" id="transport" aria-label="Reproducir"></button>
+          <div id="dial" role="status" hidden></div>
           <div id="status" role="status"></div>
           <button data-action="mute" aria-label="Silenciar"></button>
           <button data-action="fullscreen" aria-label="Pantalla completa"></button>
@@ -72,16 +106,59 @@
             <div id="detail"></div>
           </div>
           <button data-action="favorite" id="save"></button>
+          <button
+            id="share"
+            aria-haspopup="dialog"
+            aria-label="Compartir Nexora TV"
+            title="Compartir Nexora TV"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+            </svg>
+            <span>Compartir</span>
+          </button>
         </div>
       </section>
     </main>
     <footer>
       <span><kbd id="direction"></kbd>Navegar</span>
       <span><kbd>OK</kbd>Ver canal</span>
+      <span><kbd>123</kbd>Ir al canal</span>
       <span><kbd>CH ±</kbd>Cambiar canal</span>
       <span><kbd id="return"></kbd>Volver</span>
       <span class="guide" id="expand"></span>
     </footer>
+    <dialog id="shareDialog" aria-labelledby="shareTitle">
+      <div class="topic-heading">
+        <span id="shareTitle">Compartir Nexora TV</span>
+        <button id="shareClose" aria-label="Cerrar">×</button>
+      </div>
+      <img
+        src="./compartir.svg"
+        alt="Código QR de la web pública de Nexora TV"
+        width="185"
+        height="185"
+      />
+      <p>Escanea el código con la cámara del teléfono.</p>
+      <div id="publicLink">{{publicUrl}}</div>
+      <p id="shareNote">
+        El enlace abre la versión pública. Esta edición de prueba puede ser distinta.
+      </p>
+      <div id="sendOptions">
+        <a id="whatsapp" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
+        <button id="copyLink">Copiar enlace</button>
+      </div>
+      <div id="copied" role="status"></div>
+    </dialog>
     <!-- TV -->
     <script src="./app.js"></script>
   </body>

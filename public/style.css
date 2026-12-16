@@ -873,7 +873,7 @@ footer {
   background: #344356;
   border-radius: 1rem;
 }
-#genres {
+#places {
   margin-left: auto;
   background: transparent;
   color: var(--mint);
@@ -894,7 +894,7 @@ footer {
   border-radius: 1rem;
   color: white;
   background: #101a2a;
-  width: 22rem;
+  width: 25rem;
   max-width: 94vw;
   padding: 1.2rem;
 }
@@ -936,18 +936,344 @@ footer {
 #options button:focus {
   outline: 3px solid white;
 }
-.channel:nth-child(4n + 7) .logo {
-  background: #225c77;
-}
-.channel:nth-child(4n + 8) .logo {
-  background: #504285;
-}
-.channel:nth-child(4n + 9) .logo {
-  background: #83445e;
-}
 @media (max-width: 410px) {
   #filters button {
     padding: 0 0.33rem;
     margin: 0;
   }
+}
+
+/* Identificación de edición y controles de la guía. */
+.brand {
+  line-height: 1.06;
+}
+#release {
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  margin: 0.26rem 0 0 0.12rem;
+  line-height: 1.2;
+}
+#searchBox {
+  position: absolute;
+  top: 5.4vh;
+  transform: translateY(-50%);
+  left: 29%;
+  width: 28%;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  color: var(--muted);
+  background: #141e2e;
+  border: 1px solid #324259;
+  border-radius: 2rem;
+  padding: 0 0.95rem;
+}
+#searchBox svg {
+  flex: none;
+  width: 1.15rem;
+}
+#searchBox:focus-within {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 2px var(--mint);
+}
+#search {
+  background: transparent;
+  border: none;
+  font: inherit;
+  color: #fff;
+  font-size: 0.97rem;
+  padding: 0.54rem 0.2rem 0.54rem 0.62rem;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  height: 2.6rem;
+  box-sizing: border-box;
+}
+#search::placeholder {
+  color: #b7c4d9;
+}
+#search::-webkit-search-cancel-button {
+  cursor: pointer;
+  filter: brightness(3);
+}
+.number {
+  flex: none;
+  color: #a7b9d3;
+  font-size: 0.9rem;
+  font-weight: 750;
+  min-width: 2.25rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.selected .number {
+  color: var(--mint);
+}
+.channel {
+  padding-left: 0.66rem;
+}
+.channel .logo {
+  width: 3.18rem;
+}
+.channel .label {
+  margin-left: 0.72rem;
+}
+#frame #dial {
+  position: absolute;
+  z-index: 4;
+  right: 1rem;
+  top: 1rem;
+  max-width: 78%;
+  padding: 0.55rem 1.05rem;
+  background: #101b2bf5;
+  border: 2px solid var(--mint);
+  color: white;
+  border-radius: 0.8rem;
+  font-size: 1.28rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#dial[hidden] {
+  display: none;
+}
+@media (max-aspect-ratio: 155/100) {
+  #searchBox {
+    top: 4.5vh;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #searchBox {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+  #search {
+    font-size: 16px;
+  }
+  #release {
+    font-size: 0.69rem;
+  }
+}
+#options button {
+  justify-content: space-between;
+  text-align: left;
+  min-height: 3.1rem;
+  font-size: 1rem;
+}
+#options button span:last-child {
+  margin-left: 0.65rem;
+  flex-shrink: 0;
+  font-size: 0.94em;
+}
+#options button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+#parentPlaces {
+  background: #24334b;
+  border-radius: 50%;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.55rem;
+}
+#placeTitle {
+  flex: 1;
+  line-height: 1.25;
+  font-size: 1.25rem;
+}
+#closeTopics {
+  flex: none;
+}
+#topics {
+  max-height: 93vh;
+}
+@media (max-width: 380px) {
+  #topics {
+    padding: 0.67rem;
+  }
+  #options button {
+    font-size: 0.94rem;
+  }
+}
+#share {
+  border-radius: 0.77rem;
+  border: 1px solid #38545d;
+  background: #112a31;
+  color: var(--mint);
+  height: 3rem;
+  margin-left: 0.65rem;
+  padding: 0 1rem;
+  font-size: 0.97rem;
+  flex-shrink: 0;
+}
+#share:hover {
+  background: #20434b;
+}
+#share svg {
+  width: 1.26rem;
+  height: 1.26rem;
+  margin-right: 0.55rem;
+}
+#save {
+  margin-left: auto;
+}
+.info > div:first-child {
+  margin-right: 0.6rem;
+}
+#shareDialog {
+  box-sizing: border-box;
+  margin: auto;
+  text-align: center;
+  color: #fff;
+  background: #121e30;
+  border: 1px solid #3c506b;
+  border-radius: 1.3rem;
+  width: 30rem;
+  max-width: 94vw;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 1.4rem;
+}
+#shareDialog::backdrop {
+  background: rgba(1, 7, 18, 0.82);
+}
+#shareClose {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #24334b;
+}
+#shareDialog img {
+  width: 13rem;
+  max-width: 75%;
+  height: auto;
+  border-radius: 0.6rem;
+  margin: 0.5rem auto;
+}
+#shareDialog p {
+  color: #c5d1e4;
+  margin: 0.65rem 0;
+  line-height: 1.4;
+}
+#shareDialog #shareNote {
+  font-size: 0.89rem;
+}
+#publicLink {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: var(--mint);
+}
+#sendOptions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#sendOptions > * {
+  font-size: 1rem;
+  border-radius: 0.65rem;
+  font-weight: 800;
+  padding: 0.85rem;
+  text-decoration: none;
+  margin-top: 0.75rem;
+  width: 100%;
+}
+#whatsapp {
+  background: var(--mint);
+  color: #072822;
+}
+#copyLink {
+  background: #25354b;
+}
+#whatsapp:focus {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+#copied:not(:empty) {
+  margin-top: 0.55rem;
+  color: var(--mint);
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #share {
+    width: 2.95rem;
+    padding: 0;
+    margin-left: 0.5rem;
+  }
+  #share svg {
+    margin: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  #share span {
+    display: none;
+  }
+}
+#tvKeyboard {
+  width: 51rem;
+  margin: auto;
+  padding: 1.4rem;
+  background: #101c2e;
+  color: #fff;
+  border: 1px solid #546980;
+  border-radius: 1.2rem;
+}
+#tvKeyboard::backdrop {
+  background: rgba(1, 7, 18, 0.82);
+}
+#tvKeyboard div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.4rem 0.4rem 1rem;
+}
+#tvKeyboard strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.6rem;
+}
+#tvKeyboard span {
+  flex-shrink: 0;
+  color: var(--mint);
+  margin-left: 1rem;
+}
+#tvKeyboard section {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+#tvKeyboard button {
+  border-radius: 0.55rem;
+  margin: 0.21rem;
+  height: 3.5rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: #23354c;
+}
+#tvKeyboard button:nth-last-child(-n + 3) {
+  font-size: 0.93rem;
+  background: #225363;
+}
+#tvKeyboard button:focus {
+  color: #08172a;
+  background: var(--mint);
+  outline: 3px solid #fff;
+  outline-offset: 0;
+}
+#tvKeyboard p {
+  margin: 1rem 0 0.25rem;
+  text-align: center;
+  color: #c6d3e7;
+}
+.place-heading {
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: #84e7d4;
+  margin: 0.8rem 0.3rem 0.55rem;
+}
+.place-heading:first-child {
+  margin-top: 0;
 }

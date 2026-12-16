@@ -12,22 +12,60 @@ const types = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain',
 }
-// Solo durante la vista previa privada que incluye las descargas de escritorio.
-const packages = new Set(['/Nexora-TV-Windows.exe', '/Nexora-TV-Mac.zip'])
-// Descargas opcionales de la compilación de pruebas, fuera de dist y de Vercel.
-const files = new Set([
-  '/Nexora-TV-1.1.zip', '/Nexora-TV-1.1-debug.apk', '/Nexora-TV-Tizen-1.1.zip',
-  '/Manual-Nexora-TV-1.1.pdf', '/Chile.m3u', '/Mundo.m3u',
-  '/Nexora-TV-GitHub-1.1.zip', '/SHA256-1.1.txt',
+// En la vista privada solo se sirven los archivos de esta edición con nombre exacto.
+const directory = process.env.NEXORA_DOWNLOADS
+const release = JSON.parse(await readFile('./dist/version.json', 'utf8'))
+const files = new Set(
+  [
+    'Mac.zip',
+    'Windows.exe',
+    'Proyecto.zip',
+    'GitHub.zip',
+    'Tizen.zip',
+    'Android.apk',
+    'Manual.pdf',
+    'Chile.m3u',
+    'Mundo.m3u',
+    'SHA256.txt',
+  ].map((suffix) => '/' + release.serial + '-' + suffix),
+)
+const previous = new Set([
+  '/Nexora-TV-GitHub-1.1.zip',
+  '/Nexora-TV-1.1.zip',
+  '/github.html',
+  '/escritorio.html',
+  '/descargar-listas.html',
+  '/descargar.html',
+  '/descargas.html',
+  '/Nexora-TV-Mac.zip',
+  '/Nexora-TV-Windows.exe',
 ])
 const port = Number(process.env.PORT || 3000)
 createServer(async (req, res) => {
   try {
     let path = new URL(req.url, 'http://localhost').pathname
     if (path === '/') path = '/index.html'
-    const download = process.env.NEXORA_DOWNLOADS && files.has(path)
-    if (process.env.NEXORA_DESKTOP === '1' && (packages.has(path) || download)) {
-      const body = await readFile((download ? process.env.NEXORA_DOWNLOADS : './desktop/out') + path)
+    if (
+      directory &&
+      (previous.has(path) ||
+        /^\/NXTV-0006-(?:Mac\.zip|Proyecto\.zip|Tizen\.zip|Windows\.exe|Android\.apk|Manual\.pdf|Chile\.m3u|Mundo\.m3u|SHA256\.txt)$/.test(
+          path,
+        ))
+    ) {
+      res.writeHead(302, { Location: '/pruebas.html', 'Cache-Control': 'no-store' }).end()
+      return
+    }
+    if (directory && path === '/pruebas.html') {
+      const page = await readFile('./desktop/descargas.html', 'utf8')
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+      })
+      res.end(page.replace(/{{(serial|version|channels)}}/g, (_, name) => release[name]))
+      return
+    }
+    if (directory && files.has(path)) {
+      const body = await readFile(directory + path)
       res.writeHead(200, {
         'Content-Type': path.endsWith('.zip') ? 'application/zip' : 'application/octet-stream',
         'Content-Disposition': 'attachment; filename="' + path.slice(1) + '"',

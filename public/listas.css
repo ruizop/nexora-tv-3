@@ -262,3 +262,81 @@ article h3 {
   border-radius: 0.6em;
   font-weight: 700;
 }
+#directory,
+#pickCountry,
+#defaultPlace {
+  font: inherit;
+  width: 100%;
+  padding: 0.67rem;
+  font-size: 1rem;
+  border-radius: 0.7rem;
+  color: #fff;
+  border: 1px solid #40536d;
+  background: #0c1320;
+}
+#directory:focus,
+#pickCountry:focus,
+#defaultPlace:focus {
+  outline: 2px solid #3de8c3;
+}
+.list-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.list-tools a:last-child {
+  color: #b9c9de;
+  font-size: 0.92rem;
+}
+.private-link svg {
+  vertical-align: -0.16rem;
+  margin-right: 0.6rem;
+}
+#directoryBox {
+  background: #112e34;
+  border: 1px solid #2c5c60;
+  padding: 14px;
+  margin-top: 18px;
+  border-radius: 14px;
+}
+#directoryBox label {
+  margin-top: 0;
+  color: #75f0d6;
+  font-weight: 800;
+}
+#directoryBox p {
+  margin-bottom: 0;
+}
+#pickTools .actions {
+  margin-top: 12px;
+}
+#review label {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  cursor: pointer;
+  gap: 10px;
+}
+#review input {
+  margin: 3px 0 0;
+}
+#review label span {
+  min-width: 0;
+}
+#review li + li {
+  border-top: 1px solid #344259;
+}
+#pickCount {
+  color: #7ce7d4;
+  font-size: 0.95rem;
+}
+#pager {
+  justify-content: space-between;
+}
+
+#quickReview {
+  margin-top: 0.85rem;
+  overflow-wrap: anywhere;
+}

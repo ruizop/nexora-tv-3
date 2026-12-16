@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Editar catálogo · Nexora TV</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="listas.css" />
+    <link rel="stylesheet" href="administrar.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" alt="" />Nexora <span>TV</span></a>
+      <a href="./">Volver a TV</a>
+    </header>
+    <main>
+      <p class="source" id="source">Cargando catálogo…</p>
+      <h1>Editar catálogo</h1>
+      <p>
+        Prepara una propuesta para la guía de TV. Solo quien tenga permisos en GitHub puede aplicar
+        los cambios.
+      </p>
+      <noscript>Activa JavaScript para editar el catálogo.</noscript>
+      <div class="columns" id="editor" hidden>
+        <section>
+          <div class="heading">
+            <h2>Canales</h2>
+            <output id="count" aria-live="polite"></output>
+          </div>
+          <label for="query">Buscar por nombre, país o número</label>
+          <input
+            id="query"
+            type="search"
+            maxlength="60"
+            placeholder="Ej. TVU o Biobío"
+            autocomplete="off"
+          />
+          <p class="hint">
+            Marca las señales que quieres mostrar. Las flechas cambian su posición en la guía y
+            conservan el número de cada canal.
+          </p>
+          <div class="actions">
+            <button id="only">Dejar solo los resultados</button>
+            <button id="all">Incluir todos</button>
+          </div>
+          <ol id="rows" aria-label="Canales del catálogo"></ol>
+          <p id="empty" hidden>Sin coincidencias. Prueba con otro nombre o número.</p>
+          <button class="text" id="reset">Restaurar selección inicial</button>
+        </section>
+        <section>
+          <h2>Guardar propuesta</h2>
+          <p>
+            El archivo contiene solo los códigos de los canales visibles, en el orden elegido. Las
+            listas personales y el PIN quedan fuera.
+          </p>
+          <button class="primary wide" id="download">Descargar nexora.json</button>
+          <button class="wide" id="copy">Copiar el contenido</button>
+          <p role="status" id="notice"></p>
+          <label for="file">Continuar desde un archivo anterior</label>
+          <input id="file" type="file" accept=".json,application/json" />
+          <p class="hint">
+            Al abrir una propuesta válida se reemplaza el borrador actual. Se perderán los cambios
+            sin guardar.
+          </p>
+          <article>
+            <h2>Aplicar desde GitHub</h2>
+            <p id="mode"></p>
+            <a class="action" id="repository" target="_blank" rel="noreferrer noopener" hidden
+              >Revisar el archivo en GitHub ↗</a
+            >
+            <p class="hint">
+              Revisa la propuesta antes de aprobarla. Para volver atrás, recupera la versión
+              anterior en GitHub. Nunca escribas claves en Nexora.
+            </p>
+          </article>
+        </section>
+      </div>
+      <p class="foot">
+        Este editor es público. Nadie puede publicar desde esta pantalla. Cambiar la guía no da
+        acceso a los equipos de otras personas.
+      </p>
+    </main>
+    <script src="administrar.js"></script>
+  </body>
+</html>

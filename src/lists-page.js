@@ -1,13 +1,16 @@
 import {
   readLists,
   writeLists,
-  parseList,
+  reviewList,
   fetchList,
   listURL,
   publicURL,
   maxBytes,
   maxChannels,
 } from './playlists.js'
+import { countries, chile, availableCountries } from './places.js'
+import { countryURL, directoryEntry } from './iptv-directory.js'
+import { setupReview } from './review.js'
 import catalog from '../public/channels.json'
 
 const $ = (id) => document.getElementById(id)
@@ -17,6 +20,22 @@ let lists = [],
   request,
   updating = ''
 const form = $('import')
+const picker = setupReview()
+const directoryHint = $('directoryHint').textContent
+const locationCodes = availableCountries(Object.keys(countries))
+for (const code of locationCodes) {
+  $('directory').appendChild(new Option(countries[code] + ' · ' + code, code))
+}
+for (const [title, entries] of [
+  ['Países y territorios', locationCodes],
+  ['Regiones de Chile', Object.keys(chile)],
+]) {
+  const group = document.createElement('optgroup')
+  group.label = title
+  for (const code of entries)
+    group.appendChild(new Option((chile[code] || countries[code]) + ' · ' + code, code))
+  $('defaultPlace').appendChild(group)
+}
 function message(text) {
   $('alert').textContent = text
   if (text) $('alert').scrollIntoView({ block: 'nearest' })
@@ -29,12 +48,17 @@ function clear() {
   $('preview').hidden = true
   $('authorized').checked = false
   $('saveList').disabled = true
-  form.querySelector('button').disabled = false
+  $('quickReview').disabled = form.querySelector('[type=submit]').disabled = false
   message('')
 }
 function switchMode(next) {
   clear()
   mode = next
+  $('directoryBox').hidden = mode !== 'url'
+  if ($('directory').value) $('defaultPlace').value = ''
+  $('directory').value = ''
+  $('quickReview').hidden = true
+  $('directoryHint').textContent = directoryHint
   updating = ''
   document
     .querySelectorAll('[data-mode]')
@@ -68,7 +92,10 @@ function draw() {
     ' posibles en tus listas.'
   if (!lists.length)
     $('savedLists').append(
-      node('p', 'Aún no hay listas. Puedes probar con el ejemplo regional para conocer el proceso.'),
+      node(
+        'p',
+        'Aún no hay listas. Puedes probar con el ejemplo regional para conocer el proceso.',
+      ),
     )
   for (const l of lists) {
     const article = node('article', '')
@@ -83,6 +110,8 @@ function draw() {
         updating = l.id
         $('address').value = l.url
         $('title').value = l.name
+        $('defaultPlace').value = ''
+        fillDirectory(directoryEntry(l.url), true)
         review()
       }
       actions.append(refresh)
@@ -131,11 +160,15 @@ async function review(sample = false) {
   $('notice').textContent = ''
   const token = new AbortController()
   request = token
-  form.querySelector('button').disabled = true
+  $('quickReview').disabled = form.querySelector('[type=submit]').disabled = true
   try {
+    const directory = mode === 'url' && directoryEntry($('address').value)
+    if (directory) fillDirectory(directory, true)
     const name = $('title').value.trim()
     if (!name) throw Error('Escribe un nombre.')
-    const prior = lists.find((l) => l.name.toLowerCase() === name.toLowerCase() || l.id === updating)
+    const prior = lists.find(
+      (l) => l.name.toLowerCase() === name.toLowerCase() || l.id === updating,
+    )
     let url = '',
       text = ''
     if (sample) text = JSON.stringify(catalog.channels.filter((c) => ['tvu', 'c9'].includes(c.id)))
@@ -151,8 +184,28 @@ async function review(sample = false) {
       text = await fetchList(url, token)
     }
     if (request !== token) return
-    const { channels, skipped } = parseList(text)
-    pending = { name, url, channels, id: prior?.id || randomID() }
+    const { channels, skipped } = reviewList(text)
+    const place = $('defaultPlace').value
+    for (const c of channels) {
+      if (!c.country && prior) {
+        const existing = prior.channels.find((item) => item.stream === c.stream)
+        if (existing?.country)
+          Object.assign(c, {
+            country: existing.country,
+            region: existing.region,
+            category: existing.category,
+          })
+      }
+      if (chile[place] && (!c.country || c.country === 'CL') && !c.region) {
+        Object.assign(c, { country: 'CL', region: place, category: 'Regional' })
+      } else if (!c.country && countries[place]) {
+        c.country = place
+        if (place !== 'CL') c.category = 'Internacional'
+      }
+    }
+    const capacity =
+      maxChannels - lists.reduce((n, l) => (l === prior ? n : n + l.channels.length), 0)
+    pending = { name, url, id: prior?.id || randomID() }
     $('summary').textContent =
       (prior ? 'Reemplazar «' + prior.name + '»' : 'Revisar «' + name + '»') +
       ' · ' +
@@ -160,27 +213,88 @@ async function review(sample = false) {
     $('omitted').textContent = skipped
       ? 'Se omitieron ' + skipped + ' entradas duplicadas o incompatibles.'
       : 'Comprueba los nombres y los servidores antes de guardar.'
-    $('review').textContent = ''
-    for (const c of channels) {
-      const li = node('li', c.name)
-      li.append(node('small', new URL(c.stream).hostname))
-      $('review').append(li)
-    }
+    picker.start(channels, capacity, prior, !!directory)
     $('saveList').textContent = prior ? 'Reemplazar lista' : 'Guardar lista'
     $('preview').hidden = false
     $('preview').scrollIntoView({ block: 'nearest' })
-    $('authorized').focus({ preventScroll: true })
+    const first = $('pickTools').hidden ? $('authorized') : $('pickCountry')
+    first.focus({ preventScroll: true })
   } catch (err) {
     if (request === token) message(err.message)
   } finally {
     if (request === token) {
-      form.querySelector('button').disabled = false
+      $('quickReview').disabled = form.querySelector('[type=submit]').disabled = false
       $('notice').textContent = ''
       request = null
     }
   }
 }
-document.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => switchMode(b.dataset.mode)))
+function fillDirectory(entry, keepTitle = false) {
+  if (!entry) return
+  const last = $('directory').value
+  const title = $('title').value
+  if (!title.trim() || (!keepTitle && title === 'IPTV-org · ' + countries[last])) {
+    $('title').value = entry.title
+  }
+  $('quickReview').hidden = false
+  $('quickReview').textContent = 'Revisar canales de ' + countries[entry.code]
+  $('directory').value = entry.code
+  $('address').value = entry.url
+  if (entry.home || !$('defaultPlace').value || $('defaultPlace').value === last) {
+    $('defaultPlace').value = entry.code
+  }
+  $('directoryHint').textContent =
+    (entry.home ? 'Elegimos Chile como punto de partida. Puedes cambiar de país. ' : '') +
+    'Pulsa Revisar canales y marca solo las señales autorizadas. Algunas listas incluyen canales de otros países.'
+}
+
+$('directory').onchange = () => {
+  clear()
+  updating = ''
+  const code = $('directory').value
+  if (!code) {
+    $('quickReview').hidden = true
+    $('directoryHint').textContent = directoryHint
+    $('address').value = $('title').value = $('defaultPlace').value = ''
+    return
+  }
+  $('title').value = ''
+  $('defaultPlace').value = code
+  fillDirectory(directoryEntry(countryURL(code)))
+}
+$('address').addEventListener('paste', (e) => {
+  const entry = directoryEntry(e.clipboardData?.getData('text') || '')
+  if (!entry) return
+  e.preventDefault()
+  updating = ''
+  clear()
+  fillDirectory(entry)
+})
+$('address').onchange = () => {
+  const entry = directoryEntry($('address').value)
+  if (entry) fillDirectory(entry)
+  else if ($('directory').value) {
+    if ($('defaultPlace').value === $('directory').value) $('defaultPlace').value = ''
+    if ($('title').value === 'IPTV-org · ' + countries[$('directory').value]) $('title').value = ''
+    $('directory').value = ''
+    $('quickReview').hidden = true
+    $('directoryHint').textContent = directoryHint
+  }
+}
+$('quickReview').onclick = () => form.querySelector('[type=submit]').click()
+function openShortcut() {
+  const code = location.hash.match(/^#iptv-([a-z]{2})$/i)?.[1].toUpperCase()
+  if (!countryURL(code)) return
+  switchMode('url')
+  $('directory').value = code
+  $('directory').onchange()
+  $('directory').focus()
+}
+openShortcut()
+window.addEventListener('hashchange', openShortcut)
+document
+  .querySelectorAll('[data-mode]')
+  .forEach((b) => (b.onclick = () => switchMode(b.dataset.mode)))
 form.oninput = () => {
   updating = ''
   clear()
@@ -196,13 +310,12 @@ $('sample').onclick = () => {
   $('title').value = 'Regionales del Biobío'
   review(true)
 }
-$('authorized').onchange = () => {
-  $('saveList').disabled = !$('authorized').checked
-}
 $('saveList').onclick = () => {
   if (!pending || !$('authorized').checked) return
+  const channels = picker.selected()
+  if (!channels.length) return
   try {
-    const next = [pending, ...lists.filter((l) => l.id !== pending.id)]
+    const next = [{ ...pending, channels }, ...lists.filter((l) => l.id !== pending.id)]
     writeLists(next)
     lists = next
     form.reset()

@@ -98,13 +98,36 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private static String digitKey(KeyEvent event) {
+        if (!event.hasNoModifiers()) return null;
+        int code = event.getKeyCode();
+        if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9)
+            return Integer.toString(code - KeyEvent.KEYCODE_0);
+        if (code >= KeyEvent.KEYCODE_NUMPAD_0 && code <= KeyEvent.KEYCODE_NUMPAD_9)
+            return Integer.toString(code - KeyEvent.KEYCODE_NUMPAD_0);
+        return null;
+    }
+
+    // Los eventos sintéticos de WebView no escriben en los campos de texto.
+    // Si la guía no consumió el dígito, insertarlo en la selección del buscador.
+    private static final String SEND_KEY = """
+        (function(target, key, repeat) {
+          const event = new KeyboardEvent('keydown', {key, repeat, bubbles:true, cancelable:true});
+          if (!target.dispatchEvent(event) || target.id !== 'search' || !/^[0-9]$/.test(key)) return;
+          const start = target.selectionStart, end = target.selectionEnd;
+          if (target.maxLength >= 0 && target.value.length - (end - start) >= target.maxLength) return;
+          target.setRangeText(key, start, end, 'end');
+          target.dispatchEvent(new Event('input', {bubbles:true}));
+        })
+        """;
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         String key = switch (event.getKeyCode()) {
             case KeyEvent.KEYCODE_DPAD_UP -> "ArrowUp";
             case KeyEvent.KEYCODE_DPAD_DOWN -> "ArrowDown";
             case KeyEvent.KEYCODE_DPAD_LEFT -> "ArrowLeft";
             case KeyEvent.KEYCODE_DPAD_RIGHT -> "ArrowRight";
-            case KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> "Enter";
+            case KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> "Enter";
             case KeyEvent.KEYCODE_CHANNEL_UP -> "ChannelUp";
             case KeyEvent.KEYCODE_CHANNEL_DOWN -> "ChannelDown";
             case KeyEvent.KEYCODE_MEDIA_PLAY -> "MediaPlay";
@@ -113,13 +136,12 @@ public final class MainActivity extends Activity {
             case KeyEvent.KEYCODE_MEDIA_STOP -> "MediaStop";
             case KeyEvent.KEYCODE_PROG_GREEN -> "ColorF1Green";
             case KeyEvent.KEYCODE_PROG_YELLOW -> "ColorF2Yellow";
-            default -> null;
+            default -> digitKey(event);
         };
         if (key == null) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            web.evaluateJavascript("(document.activeElement||document).dispatchEvent("
-                + "new KeyboardEvent('keydown',{key:'" + key + "',bubbles:true,cancelable:true,"
-                + "repeat:" + (event.getRepeatCount() > 0) + "}))", null);
+            web.evaluateJavascript(SEND_KEY + "(document.activeElement||document,'"
+                + key + "'," + (event.getRepeatCount() > 0) + ")", null);
         }
         return true;
     }

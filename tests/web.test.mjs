@@ -326,10 +326,9 @@ test('El filtro regional se recorre con el mando y se puede volver desde favorit
   const page = await openApp(t, { viewport: { width: 960, height: 540 } })
   const press = (key) => page.keyboard.press(key)
   await page.locator('.channel.selected').focus()
-  for (const key of ['ArrowUp', 'ArrowRight', 'ArrowRight', 'Enter']) await press(key)
+  for (const key of ['ArrowUp', 'ArrowRight', 'ArrowRight', 'Enter', 'Enter']) await press(key)
   const rows = page.locator('.channel')
   assert.ok((await rows.count()) >= 2)
-  await press('ArrowDown')
   await press('ArrowDown')
   const id = await page.locator('.channel:focus').getAttribute('data-id')
   assert.equal(id, await rows.nth(1).getAttribute('data-id'))
@@ -408,7 +407,51 @@ test('Carga de M3U personal, confirmación, reproducción, favoritos, recarga y 
   await page.locator('.channel').first().waitFor()
   assert.equal(await page.locator('.channel').count(), count)
 })
-test('URL de repositorio, actualización revisada y conservación ante error', async (t) => {
+test('La región elegida completa el M3U, conserva países explícitos y admite el mando', async (t) => {
+  const page = await openApp(t)
+  await page.click('#myLists')
+  await page.click('[data-mode=file]')
+  await page.fill('#title', 'Mi selección')
+  await page.selectOption('#defaultPlace', 'CL-AP')
+  await page.setInputFiles('#file', {
+    name: 'mi-seleccion.m3u',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(
+      [
+        '#EXTM3U',
+        '#EXTINF:-1,Señal local',
+        'https://ejemplo.invalid/local.m3u8',
+        '#EXTINF:-1 tvg-country="AR",Señal argentina',
+        'https://ejemplo.invalid/argentina.m3u8',
+      ].join('\n'),
+    ),
+  })
+  await page.click('button[type=submit]')
+  await page.locator('#preview').waitFor()
+  const places = await page.locator('#review li small').allTextContents()
+  assert.match(places[0], /Arica y Parinacota/)
+  assert.match(places[1], /Argentina/)
+  await page.check('#authorized')
+  await page.click('#saveList')
+  await page.click('#savedLists a')
+  await page.locator('.channel.selected').waitFor()
+  assert.equal(await page.locator('.channel').count(), 2)
+  for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowDown'])
+    await page.keyboard.press(key)
+  assert.equal(await page.locator('#options :focus').getAttribute('data-place'), 'CL-AP')
+  await page.keyboard.press('Enter')
+  assert.deepEqual(await page.locator('.channel strong').allTextContents(), ['Señal local'])
+  assert.equal(await page.locator('.channel:focus').count(), 1)
+  await page.keyboard.press('Escape')
+  assert.equal(await page.locator('.channel').count(), 2)
+  await page.fill('#search', 'AR')
+  assert.deepEqual(await page.locator('.channel strong').allTextContents(), ['Señal argentina'])
+  await page.goto(origin)
+  await page.locator('.channel.selected').waitFor()
+  assert.equal(await page.locator('[data-filter=all]').getAttribute('aria-pressed'), 'true')
+})
+
+test('URL de repositorio, país elegido, actualización revisada y conservación ante error', async (t) => {
   const page = await openApp(t)
   await page.goto(origin + '/listas.html')
   let value = 'Uno'
@@ -421,6 +464,7 @@ test('URL de repositorio, actualización revisada y conservación ante error', a
   )
   await page.fill('#address', 'https://github.com/demo/tv/blob/main/canales.json')
   await page.fill('#title', 'Noticias')
+  await page.selectOption('#defaultPlace', 'PE')
   await page.click('button[type=submit]')
   for (const text of ['Uno', 'Dos']) {
     if (text === 'Dos') {
@@ -428,6 +472,7 @@ test('URL de repositorio, actualización revisada y conservación ante error', a
       await page.getByText('Actualizar', { exact: true }).click()
     }
     await page.locator('#review').getByText(text).waitFor()
+    assert.match(await page.locator('#review li small').textContent(), /Perú/)
     await page.check('#authorized')
     await page.click('#saveList')
   }
@@ -436,25 +481,52 @@ test('URL de repositorio, actualización revisada y conservación ante error', a
   await page.getByText(/HTTP 403/).waitFor()
   await page.locator('#savedLists a').click()
   await page.locator('.channel strong').getByText('Dos').waitFor()
+  await page.fill('#search', 'PE')
+  assert.equal(await page.locator('.channel').count(), 1)
 })
 
-test('Mando en Mundo, selección de tema, salida y restablecimiento', async (t) => {
+test('Mando en Latinos, selección de país, persistencia y salida', async (t) => {
   const page = await openApp(t)
   const all = await page.locator('.channel').count()
   const keys = async (...steps) => {
     for (const k of steps) await page.keyboard.press(k)
   }
   await keys('ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'Enter')
-  const group = await page.locator('.channel').count()
-  assert.ok(group > 1 && group < all)
-  await keys('ArrowUp', 'Enter', 'ArrowDown', 'Enter')
+  assert.equal(await page.locator('#topics[open]').count(), 1)
+  await keys('ArrowDown', 'Enter')
   assert.equal(await page.locator('dialog[open]').count(), 0)
-  const subset = await page.locator('.channel').count()
-  assert.ok(subset > 0 && subset < group)
+  assert.ok(
+    await page
+      .locator('#places')
+      .textContent()
+      .then((s) => s.includes('Argentina')),
+  )
+  assert.equal(await page.locator('.channel').count(), 10)
+  await page.reload()
+  await page.locator('.channel.selected').waitFor()
+  assert.equal(await page.locator('.channel').count(), 10)
   await keys('ArrowLeft', 'ArrowUp', 'Enter')
   assert.equal(await page.evaluate(() => window.nexoraBack()), true)
   await keys('Escape')
   assert.equal(await page.locator('.channel').count(), all)
+})
+
+test('Regiones muestra las 16 opciones, omite las no disponibles al navegar y vuelve al país', async (t) => {
+  const page = await openApp(t)
+  await page.click('[data-filter=Regional]')
+  assert.equal(await page.locator('#options [data-place^="CL-"]').count(), 16)
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await page.locator('#options :focus').isEnabled())
+  await page.keyboard.press('ArrowLeft')
+  assert.equal(await page.locator('#placeTitle').textContent(), 'País y región')
+  await page.keyboard.press('Enter')
+  await page.click('[data-place=CL-BI]')
+  assert.ok(await page.locator('.channel[data-id=tvu]').count())
+  await page.click('[data-filter=all]')
+  await page.fill('#search', 'PE')
+  assert.equal(await page.locator('.channel small').first().textContent(), 'Perú · PE')
+  await page.fill('#search', 'CL-NB')
+  assert.match(await page.locator('.channel small').first().textContent(), /Ñuble/)
 })
 
 test('El PIN separa el área privada del catálogo y de Mis listas', async (t) => {
@@ -485,4 +557,189 @@ test('El PIN separa el área privada del catálogo y de Mis listas', async (t) =
   await page.goto(origin)
   await page.locator('.channel').first().waitFor()
   assert.equal(await page.getByText('Mi señal privada').count(), 0)
+})
+
+test('Las colecciones solo aparecen con PIN y se bloquean antes de salir al sitio oficial', async (t) => {
+  const external = []
+  const page = await openApp(t, {
+    intercept(route, url) {
+      external.push(url.href)
+      return route.fulfill({ contentType: 'text/html', body: '<p>Ficha de prueba</p>' })
+    },
+  })
+  await page.click('#myLists')
+  await page.click('.private-link')
+  const titles = page.locator('#collections button')
+  assert.equal(await titles.count(), 0)
+  await page.fill('#pin', '349071')
+  await page.fill('#confirmPin', '349071')
+  await page.check('#adult')
+  await page.click('#unlock')
+  await page.locator('#collections summary').first().waitFor()
+  assert.equal(await page.locator('#collections summary').count(), 4)
+  assert.equal(await titles.count(), 14)
+  assert.equal(await page.locator('#total').textContent(), '12 obras · 2 catálogos')
+  await page.locator('#collections summary').first().click()
+  assert.deepEqual(external, [])
+  await page.click('#lock')
+  assert.equal(await titles.count(), 0)
+  await page.fill('#pin', '349071')
+  await page.click('#unlock')
+  await page.locator('#collections summary').first().click()
+  await titles.first().click()
+  await page.waitForURL('https://erikalust.com/film/wash-me')
+  assert.deepEqual(external, ['https://erikalust.com/film/wash-me'])
+  await page.goBack()
+  await page.locator('#pin').waitFor()
+  assert.equal(await titles.count(), 0)
+})
+
+test('La edición, el buscador y los números de canal coinciden con el catálogo', async (t) => {
+  const page = await openApp(t)
+  const version = await page.evaluate(async () => (await fetch('/version.json')).json())
+  assert.ok((await page.locator('#release').textContent()).includes(version.serial))
+  assert.equal(version.channels, await page.locator('.channel').count())
+  await page.keyboard.press('/')
+  await page.keyboard.type('concepcion biobio')
+  assert.equal(await page.locator('#search:focus').count(), 1)
+  assert.equal(await page.locator('.channel[data-id=tvu] .number').textContent(), '005')
+  assert.equal(await page.locator('.channel.saved').count(), 0)
+  await page.keyboard.press('Enter')
+  assert.equal(await page.locator('.channel:focus').count(), 1)
+  await page.keyboard.press('Escape')
+  assert.equal(await page.locator('.channel').count(), version.channels)
+  await page.locator('[data-filter=Regional]').click()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('5')
+  assert.match(await page.locator('#dial').textContent(), /TVU/)
+  assert.equal(await page.evaluate(() => window.nexoraBack()), true)
+  assert.equal(await page.locator('#dial').isVisible(), false)
+  await page.keyboard.press('1')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.locator('#name').textContent(), 'TVN 3')
+  assert.equal(await page.locator('.channel').count(), version.channels)
+  assert.equal(await page.locator('#dial').isVisible(), false)
+})
+
+test('Compartir solo abre la dirección pública y el mando permite cerrar el QR', async (t) => {
+  const page = await openApp(t)
+  await page.evaluate(() => history.replaceState({}, '', '/?lista=secreta#privado'))
+  await page.click('#share')
+  const root = 'https://nexora-tv-3.vercel.app/'
+  assert.equal(await page.locator('#publicLink').textContent(), root)
+  const wa = new URL(await page.locator('#whatsapp').getAttribute('href'))
+  assert.equal(wa.origin, 'https://wa.me')
+  assert.ok(wa.searchParams.get('text').endsWith(root))
+  assert.ok(!wa.href.includes('secreta') && !wa.href.includes('privado'))
+  assert.ok(await page.locator('#shareDialog img').evaluate((e) => e.naturalWidth > 0))
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await page.locator('#copyLink:focus').count())
+  assert.ok(await page.evaluate(() => window.nexoraBack()))
+  assert.ok(await page.locator('#share:focus').count())
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+})
+
+test('El teclado de TV escribe con flechas y OK, permite cancelar y abre resultados', async (t) => {
+  const page = await openApp(t, {
+    init: () => {
+      window.tizen = {}
+    },
+  })
+  const press = async (...keys) => {
+    for (const key of keys) await page.keyboard.press(key)
+  }
+  await page.focus('.channel.selected')
+  await press('ArrowLeft', 'ArrowUp', 'ArrowUp', 'Enter', 'Enter', 'Escape')
+  assert.equal(await page.inputValue('#search'), '')
+  await press('Enter', 'Enter', 'ArrowLeft', 'Enter')
+  assert.equal(await page.inputValue('#search'), 'A')
+  assert.ok(await page.locator('.channel:focus').count())
+  await page.focus('#search')
+  await press('Enter', 'ArrowRight', 'Enter')
+  assert.equal(await page.inputValue('#search'), 'AB')
+  assert.ok(await page.evaluate(() => window.nexoraBack()))
+  assert.equal(await page.inputValue('#search'), 'A')
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+})
+
+test('País y región abre en Chile, los vecinos siguen por orden y los demás aparecen según la lista', async (t) => {
+  const page = await openApp(t)
+  await page.click('#places')
+  const first = await page
+    .locator('#options [data-place]')
+    .evaluateAll((nodes) => nodes.slice(0, 7).map((n) => n.dataset.place))
+  assert.deepEqual(first, ['CL', 'AR', 'BO', 'PE', 'UY', 'PY', 'BR'])
+  assert.equal(await page.locator('#options :focus').getAttribute('data-place'), 'CL')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  assert.match(await page.locator('#places').textContent(), /Bolivia/)
+})
+
+test('IPTV-org por país no consulta sin revisar y permite elegir señales en varias páginas', async (t) => {
+  const page = await openApp(t)
+  const url = 'https://iptv-org.github.io/iptv/countries/cl.m3u'
+  let hits = 0
+  await page.route(url, (route) => {
+    hits++
+    return route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body:
+        '#EXTM3U\n' +
+        Array.from(
+          { length: 234 },
+          (_, i) =>
+            '#EXTINF:-1 ' +
+            (i === 233 ? 'tvg-id="Prueba.is@SD"' : '') +
+            ',Estación ' +
+            i +
+            '\nhttps://senal.invalid/' +
+            i +
+            '.m3u8',
+        ).join('\n'),
+    })
+  })
+  await page.goto(origin + '/listas.html#iptv-cl')
+  assert.equal(await page.inputValue('#address'), url)
+  await page.selectOption('#directory', 'PE')
+  assert.equal(await page.inputValue('#defaultPlace'), 'PE')
+  assert.match(await page.inputValue('#address'), /pe\.m3u$/)
+  await page.selectOption('#directory', '')
+  await page.evaluate(() => {
+    const data = new DataTransfer()
+    data.setData('text/plain', '# install dependencies\\\nhttps\\://iptv-org.github.io')
+    document
+      .querySelector('#address')
+      .dispatchEvent(
+        new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
+      )
+  })
+  assert.equal(await page.inputValue('#title'), 'IPTV-org · Chile')
+  assert.equal(await page.inputValue('#address'), url)
+  assert.equal(hits, 0)
+  await page.getByRole('button', { name: 'Revisar canales de Chile' }).click()
+  await page.waitForSelector('#review li')
+  assert.equal(hits, 1)
+  assert.equal(await page.locator('#review li').count(), 40)
+  assert.equal(await page.isDisabled('#authorized'), true)
+  await page.click('#nextPage')
+  await page.locator('#review input').first().check()
+  await page.check('#authorized')
+  await page.selectOption('#pickCountry', 'IS')
+  await page.locator('#review input').first().check()
+  assert.equal(await page.isDisabled('#saveList'), true)
+  await page.check('#authorized')
+  await page.click('#saveList')
+  await page.click('#savedLists a')
+  await page.waitForSelector('.channel.selected')
+  assert.equal(await page.locator('.channel').count(), 2)
+  await page.click('#places')
+  assert.deepEqual(
+    await page
+      .locator('#options [data-place]')
+      .evaluateAll((nodes) => nodes.slice(0, 2).map((n) => n.dataset.place)),
+    ['CL', 'IS'],
+  )
+  await page.click('[data-place="IS"]')
+  assert.equal(await page.locator('.channel strong').textContent(), 'Estación 233')
 })

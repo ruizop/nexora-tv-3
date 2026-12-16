@@ -2,7 +2,7 @@
 
 ## Primer uso
 
-1. En Windows 10 u 11 x64, haz doble clic en **Nexora-TV-Windows.exe**. En macOS 13 o posterior, abre **Nexora-TV-Mac.zip** y luego **Nexora TV.app**. La misma aplicación de Mac incluye código para Intel y Apple Silicon.
+1. En Windows 10 u 11 x64, haz doble clic en **NXTV-0007-Windows.exe**. En macOS 13 o posterior, abre **NXTV-0007-Mac.zip** y luego **Nexora TV.app**. La misma aplicación de Mac incluye código para Intel y Apple Silicon.
 2. En la pestaña que se abre, pulsa el botón verde **Ver televisión** y elige un canal. Con el teclado también puedes pulsar Enter. Pulsa F para ampliar y Esc para volver.
 3. Para importar un archivo, elige **Inicio → Mis listas → Archivo**. La aplicación guarda listas y favoritos en el perfil del navegador para la dirección local. Para llevar listas desde la demo, usa Exportar en la demo y luego impórtalas como archivo en el equipo.
 4. Para terminar, pulsa **Inicio → Salir** y confirma. Esto cierra el servicio local y las sesiones de reproducción abiertas en ese perfil. Si cierras todas las pestañas manualmente, el servicio termina tras aproximadamente cinco minutos sin actividad.

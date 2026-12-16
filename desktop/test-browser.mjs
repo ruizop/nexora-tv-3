@@ -10,17 +10,21 @@ try {
   const [line] = await once(proc.stdout, 'data')
   const home = line.toString().trim()
   assert.equal(home, 'http://127.0.0.1:38726/inicio.html')
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
+  })
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.setDefaultTimeout(6000)
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   await page.goto(home)
   await page.evaluate(() => document.fonts.ready)
+  const version = await page.evaluate(async () => (await fetch('/version.json')).json())
+  assert.ok((await page.locator('main p').textContent()).includes(version.serial))
   await page.screenshot({ path: 'desktop/out/Inicio-Nexora-TV.png' })
   await page.keyboard.press('Enter')
   await page.locator('.channel.selected').waitFor()
-  assert.ok(await page.locator('.channel').count() > 90)
+  assert.ok((await page.locator('.channel').count()) > 90)
   await page.click('.desktop-home')
   await page.locator('[href="listas.html"]').click()
   await page.click('#sample')

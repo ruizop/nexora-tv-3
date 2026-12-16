@@ -8,7 +8,8 @@
       "city": "Santiago",
       "source": "https://www.tvn.cl/en-vivo",
       "stream": "https://mdstrm.com/live-stream-playlist/5653641561b4eba30a7e4929.m3u8",
-      "genre": "Archivo"
+      "genre": "Archivo",
+      "country": "CL"
     },
     {
       "id": "red",
@@ -17,7 +18,8 @@
       "city": "Santiago",
       "source": "https://www.lared.cl/senal-online",
       "stream": "https://ddycmnicl95kp.cloudfront.net/live/xmw27slnrnv8/master.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "ucv",
@@ -27,7 +29,8 @@
       "source": "https://www.ucvtv.cl/",
       "player": "https://rudo.video/live/ucvtv2",
       "stream": "https://unlimited1-cl-isp.dps.live/ucvtv2/ucvtv2.smil/playlist.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "CL"
     },
     {
       "id": "cdtv",
@@ -36,7 +39,8 @@
       "city": "Valparaíso",
       "source": "https://www.cdtv.cl/",
       "stream": "https://tls-cl.cdnz.cl/streamdiptudadosa/live/playlist.m3u8",
-      "genre": "Parlamentaria"
+      "genre": "Parlamentaria",
+      "country": "CL"
     },
     {
       "id": "tvu",
@@ -46,7 +50,9 @@
       "source": "https://www.tvu.cl/",
       "player": "https://rudo.video/live/tvu",
       "stream": "https://unlimited1-cl-isp.dps.live/tvu/tvu.smil/playlist.m3u8",
-      "genre": "Universitaria"
+      "genre": "Universitaria",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "c9",
@@ -56,7 +62,9 @@
       "source": "https://www.canal9.cl/",
       "player": "https://rudo.video/live/c9",
       "stream": "https://unlimited1-cl-isp.dps.live/c9/c9.smil/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "24-horas",
@@ -65,7 +73,8 @@
       "city": "Chile",
       "source": "https://www.24horas.cl/",
       "stream": "https://mdstrm.com/live-stream-playlist/689ba606ecfe7915e1f8f741.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "bio-bio-tv",
@@ -74,7 +83,8 @@
       "city": "Chile",
       "source": "https://www.biobiochile.cl/biobiotv/",
       "stream": "https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/bbtv/bbtv.smil/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "canal-isb",
@@ -83,7 +93,8 @@
       "city": "Chile",
       "source": "https://www.canalisb.cl/",
       "stream": "https://unlimited1-us.dps.live/isb/isb.smil/playlist.m3u8",
-      "genre": "Religión"
+      "genre": "Religión",
+      "country": "CL"
     },
     {
       "id": "chile-channel",
@@ -92,7 +103,8 @@
       "city": "Chile",
       "source": "https://chilechanneltv.cl/",
       "stream": "https://v2.tustreaming.cl/chilechannel/index.m3u8",
-      "genre": "Viajes"
+      "genre": "Viajes",
+      "country": "CL"
     },
     {
       "id": "cooperativa",
@@ -101,7 +113,8 @@
       "city": "Chile",
       "source": "https://www.cooperativa.cl/",
       "stream": "https://unlimited1-cl-isp.dps.live/coopetv/coopetv.smil/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "dance-fm",
@@ -110,7 +123,8 @@
       "city": "Chile",
       "source": "https://www.dancefm.cl/live/",
       "stream": "https://5eaccbab48461.streamlock.net:1936/dancefm_1/dancefm_1/playlist.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL"
     },
     {
       "id": "fortaleza-tv",
@@ -119,7 +133,8 @@
       "city": "Chile",
       "source": "https://www.fortalezatv.cl/",
       "stream": "https://multimedia.fortalezatv.cl/video/video.m3u8",
-      "genre": "Religión"
+      "genre": "Religión",
+      "country": "CL"
     },
     {
       "id": "la-clave",
@@ -128,7 +143,8 @@
       "city": "Chile",
       "source": "https://www.laclave.cl/",
       "stream": "https://unlimited1-cl-isp.dps.live/laclavetv/laclavetv.smil/playlist.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL"
     },
     {
       "id": "mega",
@@ -137,7 +153,8 @@
       "city": "Chile",
       "source": "https://www.mega.cl/",
       "stream": "https://unlimited2-cl-isp.dps.live/mega/mega.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "radio-armonia-tv",
@@ -146,7 +163,8 @@
       "city": "Chile",
       "source": "https://www.armonia.cl/",
       "stream": "https://v2.tustreaming.cl/armoniamovil/index.m3u8",
-      "genre": "Religión"
+      "genre": "Religión",
+      "country": "CL"
     },
     {
       "id": "radio-duna",
@@ -155,7 +173,8 @@
       "city": "Chile",
       "source": "https://www.duna.cl/",
       "stream": "https://mdstrm.com/live-stream-playlist/67ed8a8d6db4af9a0188555c.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL"
     },
     {
       "id": "radio-usach",
@@ -164,7 +183,8 @@
       "city": "Chile",
       "source": "https://radio.usach.cl/",
       "stream": "https://rusach2.janus.cl/playlist/stream.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL"
     },
     {
       "id": "solo-bailalo",
@@ -173,7 +193,8 @@
       "city": "Chile",
       "source": "https://www.solobailalo.cl/",
       "stream": "https://5ff3d9babae13.streamlock.net/8000/8000/playlist.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL"
     },
     {
       "id": "solo-tv",
@@ -182,7 +203,8 @@
       "city": "Chile",
       "source": "https://www.solotv.cl/",
       "stream": "https://sproxy.solotv.cl/hls/live/fhd.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "t13-en-vivo",
@@ -191,7 +213,8 @@
       "city": "Chile",
       "source": "https://www.t13.cl/",
       "stream": "https://redirector.dps.live/hls/t13/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "televida",
@@ -200,7 +223,8 @@
       "city": "Chile",
       "source": "https://www.televida.cl/",
       "stream": "https://tls-cl.cdnz.cl/televida/live/playlist.m3u8",
-      "genre": "Religión"
+      "genre": "Religión",
+      "country": "CL"
     },
     {
       "id": "tendencias-prime",
@@ -209,7 +233,8 @@
       "city": "Chile",
       "source": "https://www.tendenciastv.cl/",
       "stream": "https://v4.tustreaming.cl/tendenciastv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "tevex",
@@ -218,7 +243,8 @@
       "city": "Chile",
       "source": "https://tevex.cl/",
       "stream": "https://v2.tustreaming.cl/tevex/index.m3u8",
-      "genre": "Economía"
+      "genre": "Economía",
+      "country": "CL"
     },
     {
       "id": "turno",
@@ -227,7 +253,8 @@
       "city": "Chile",
       "source": "https://www.turno.live/",
       "stream": "https://redirector.dps.live/hls/turno/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "tv-mas",
@@ -236,7 +263,8 @@
       "city": "Chile",
       "source": "https://www.tvmas.tv/",
       "stream": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/ey6283je82983je9823je8jowowiekldk9838274/tvmas/tvmas.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "tv-senado",
@@ -245,7 +273,8 @@
       "city": "Chile",
       "source": "https://www.senado.cl/",
       "stream": "https://janus-tv-ply.senado.cl/playlist/playlist.m3u8",
-      "genre": "Parlamentaria"
+      "genre": "Parlamentaria",
+      "country": "CL"
     },
     {
       "id": "tv-usach",
@@ -254,7 +283,8 @@
       "city": "Chile",
       "source": "https://www.santiagotelevision.cl/",
       "stream": "https://stv4.janus.cl/playlist/stream.m3u8",
-      "genre": "Universitaria"
+      "genre": "Universitaria",
+      "country": "CL"
     },
     {
       "id": "tvr",
@@ -263,7 +293,8 @@
       "city": "Chile",
       "source": "https://www.tvr.cl/",
       "stream": "https://unlimited1-us.dps.live/tvr/tvr.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL"
     },
     {
       "id": "uchile-tv",
@@ -272,7 +303,8 @@
       "city": "Chile",
       "source": "https://tv.uchile.cl/",
       "stream": "https://unlimited1-cl-isp.dps.live/uchiletv/uchiletv.smil/playlist.m3u8",
-      "genre": "Universitaria"
+      "genre": "Universitaria",
+      "country": "CL"
     },
     {
       "id": "verso-tv",
@@ -281,7 +313,8 @@
       "city": "Chile",
       "source": "https://www.verso.cl/television",
       "stream": "https://verso.coopcom.cl/live/SHf6GLCpn4hDSpWdzaDzgX0ciU82/index.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "CL"
     },
     {
       "id": "wapp",
@@ -290,7 +323,8 @@
       "city": "Chile",
       "source": "https://www.wapptv.cl/",
       "stream": "https://stream.wapptv.cl/video/index.m3u8",
-      "genre": "Estilo de vida"
+      "genre": "Estilo de vida",
+      "country": "CL"
     },
     {
       "id": "antofagasta-tv",
@@ -299,7 +333,9 @@
       "city": "Antofagasta",
       "source": "https://www.antofagasta.tv/",
       "stream": "https://unlimited6-cl.dps.live/atv/atv.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AN"
     },
     {
       "id": "atacama-noticias",
@@ -308,7 +344,9 @@
       "city": "Atacama",
       "source": "https://www.atacamanoticias.cl/",
       "stream": "https://v2.tustreaming.cl/atacamanoticias/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL",
+      "region": "CL-AT"
     },
     {
       "id": "campustv",
@@ -317,7 +355,9 @@
       "city": "Talca",
       "source": "https://tv.utalca.cl/",
       "stream": "https://unlimited2-cl-isp.dps.live/campustv/campustv.smil/playlist.m3u8",
-      "genre": "Universitaria"
+      "genre": "Universitaria",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "canal-2-quellon",
@@ -326,7 +366,9 @@
       "city": "Quellón",
       "source": "https://canal2quellon.cl/",
       "stream": "https://pantera1-100gb-cl-movistar.dps.live/tvquellon/tvquellon.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LL"
     },
     {
       "id": "canal-30-loncomilla",
@@ -335,7 +377,9 @@
       "city": "Loncomilla",
       "source": "https://canal30.cl/",
       "stream": "https://v1.tustreaming.cl/canal30loncomilla/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "canal-5-puerto-montt",
@@ -344,16 +388,20 @@
       "city": "Puerto Montt",
       "source": "https://canal5.cl/wp/",
       "stream": "https://5ff3d9babae13.streamlock.net/aufymdjpjf/aufymdjpjf/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LL"
     },
     {
       "id": "canal-local",
       "name": "Canal Local",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Quillota",
       "source": "https://www.canallocal.cl/",
       "stream": "https://v2.tustreaming.cl/canallocalcl/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "chiloe-red-25",
@@ -362,16 +410,20 @@
       "city": "Chiloé",
       "source": "https://chiloered25.cl/",
       "stream": "https://v2.tustreaming.cl/chiloered/index.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "CL",
+      "region": "CL-LL"
     },
     {
       "id": "ciudadano-radio",
       "name": "Ciudadano Radio",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Coyhaique",
       "source": "https://ciudadanoradio.cl/",
       "stream": "https://5eaccbab48461.streamlock.net:1936/8222/8222/playlist.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "concepcion-tv",
@@ -380,7 +432,9 @@
       "city": "Concepción",
       "source": "https://www.concepciontv.cl/",
       "stream": "https://stream.blserver.cl/hls/ctv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "contivision",
@@ -389,7 +443,9 @@
       "city": "Maule",
       "source": "https://www.contivision.cl/",
       "stream": "https://unlimited2-cl-isp.dps.live/cm/cm.smil/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "coyhaique-tv",
@@ -398,16 +454,20 @@
       "city": "Coyhaique",
       "source": "https://www.coyhaique-tv.cl/",
       "stream": "https://v2.tustreaming.cl/coyhaiquetv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "dch-tv",
       "name": "DCH TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Antofagasta",
       "source": "https://www.dch.tv/",
       "stream": "https://v2.tustreaming.cl/dchtv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AN"
     },
     {
       "id": "decima-tv",
@@ -416,7 +476,9 @@
       "city": "Los Lagos",
       "source": "https://www.decimatv.cl/",
       "stream": "https://unlimited2-cl-isp.dps.live/decimatv/decimatv.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LL"
     },
     {
       "id": "el-3-de-conce",
@@ -425,7 +487,9 @@
       "city": "Concepción",
       "source": "https://el3deconce.cl/",
       "stream": "https://5ff3d9babae13.streamlock.net/xedkektnqj/xedkektnqj/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "el-centro-tv",
@@ -434,7 +498,9 @@
       "city": "Maule",
       "source": "https://www.diarioelcentro.cl/centro-tv/",
       "stream": "https://v1.tustreaming.cl/diarioelcentrotv/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "el-pinguino-tv",
@@ -443,7 +509,9 @@
       "city": "Punta Arenas",
       "source": "https://elpinguino.com/",
       "stream": "https://redirector.dps.live/hls/pinguinotv/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL",
+      "region": "CL-MA"
     },
     {
       "id": "en-linea-maule",
@@ -452,16 +520,20 @@
       "city": "Maule",
       "source": "https://www.enlineamaule.cl/",
       "stream": "https://v2.tustreaming.cl/enlineamauletv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "enfoque-digital-tv",
       "name": "Enfoque Digital TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Huasco",
       "source": "https://enfoquedigital.cl/",
       "stream": "https://5eaccbab48461.streamlock.net:1936/8074/8074/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AT"
     },
     {
       "id": "estacion-limache-tv",
@@ -470,16 +542,20 @@
       "city": "Limache",
       "source": "https://limachetv.com/",
       "stream": "https://v4.tustreaming.cl/limachemovil/index.m3u8",
-      "genre": "Entretenimiento"
+      "genre": "Entretenimiento",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "estacion-tv",
       "name": "Estación TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Concepción",
       "source": "https://estaciontv.cl/",
       "stream": "https://unlimited1-cl-isp.dps.live/supersonikatv/supersonikatv.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "fm-plus-tv",
@@ -488,25 +564,31 @@
       "city": "Antofagasta",
       "source": "https://www.fmplus.cl/",
       "stream": "https://v2.tustreaming.cl/fmplus/index.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL",
+      "region": "CL-AN"
     },
     {
       "id": "frecuencia-7-tv",
       "name": "Frecuencia 7 TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "San Felipe",
       "source": "https://www.frecuencia7tv.cl/",
       "stream": "https://v2.tustreaming.cl/frecuencia7/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "genial-tv",
       "name": "Genial TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Aysén",
       "source": "https://radiogenial.cl/genial-tv/",
       "stream": "https://v1.tustreaming.cl/genialtv/index.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "holvoet-tv",
@@ -515,7 +597,9 @@
       "city": "Copiapó",
       "source": "https://www.holvoet.cl/",
       "stream": "https://unlimited2-cl-isp.dps.live/holvoettv/holvoettv.smil/playlist.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "CL",
+      "region": "CL-AT"
     },
     {
       "id": "isa-tv",
@@ -524,7 +608,9 @@
       "city": "Punta Arenas",
       "source": "https://www.isapuntaarenas.com/",
       "stream": "https://scl.edge.grupoz.cl/isatv/live/playlist.m3u8",
-      "genre": "Religión"
+      "genre": "Religión",
+      "country": "CL",
+      "region": "CL-MA"
     },
     {
       "id": "itv-patagonia",
@@ -533,7 +619,9 @@
       "city": "Punta Arenas",
       "source": "https://www.itvpatagonia.com/",
       "stream": "https://redirector.dps.live/hls/itv/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-MA"
     },
     {
       "id": "la-melinkana-tv",
@@ -542,16 +630,23 @@
       "city": "Melinka",
       "source": "https://www.lamelinkanafm.cl/",
       "stream": "https://v1.tustreaming.cl/melinkana/index.m3u8",
-      "genre": "Entretenimiento"
+      "genre": "Entretenimiento",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "la-metro-tv",
       "name": "La Metro TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Santiago",
       "source": "https://lametrofm.cl/",
       "stream": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/metropolitanatv/metropolitanatv.smil/playlist.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-RM",
+      "coverage": [
+        "CL-AR"
+      ]
     },
     {
       "id": "maray-tv",
@@ -560,7 +655,9 @@
       "city": "Copiapó",
       "source": "https://www.maray.cl/maraytv/",
       "stream": "https://5eaccbab48461.streamlock.net:1936/8242/ngrp:8242_all/playlist.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-AT"
     },
     {
       "id": "marga-marga-tv",
@@ -569,7 +666,9 @@
       "city": "Marga Marga",
       "source": "https://margamargatv.cl/",
       "stream": "https://v1.tustreaming.cl/margamargatv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "mi-radio-tv",
@@ -578,7 +677,9 @@
       "city": "Coquimbo",
       "source": "https://miradiotv.cl/",
       "stream": "https://scl.edge.grupoz.cl/miradio2/live/playlist.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-CO"
     },
     {
       "id": "nctv",
@@ -587,16 +688,19 @@
       "city": "Chile",
       "source": "https://nctv.cl/",
       "stream": "https://pantera1-100gb-cl-movistar.dps.live/nctv/nctv.smil/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "CL"
     },
     {
       "id": "odisea-tv",
       "name": "Odisea TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Huépil",
       "source": "https://radioodisea.cl/",
       "stream": "https://v2.tustreaming.cl/odiseatv/index.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-BI"
     },
     {
       "id": "osorno-tv",
@@ -605,7 +709,9 @@
       "city": "Osorno",
       "source": "https://www.osornotv.cl/",
       "stream": "https://envivo.osornotv.cl/memfs/cb5800be-330b-40c9-8519-af788c7e29eb.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LL"
     },
     {
       "id": "pichilemu-tv",
@@ -614,7 +720,9 @@
       "city": "Pichilemu",
       "source": "https://pichilemutv.org/",
       "stream": "https://5ff3d9babae13.streamlock.net/8028/8028/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LI"
     },
     {
       "id": "pucon-tv",
@@ -623,7 +731,9 @@
       "city": "Pucón",
       "source": "https://www.pucontv.com/",
       "stream": "https://redirector.dps.live/hls/pucontv/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AR"
     },
     {
       "id": "radio-ancoa-tv",
@@ -632,7 +742,9 @@
       "city": "Linares",
       "source": "https://www.radioancoa.cl/",
       "stream": "https://v2.tustreaming.cl/radioancoatv/index.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "radio-la-serena-tv",
@@ -641,7 +753,9 @@
       "city": "La Serena",
       "source": "https://radioserena.cl/",
       "stream": "https://5ff3d9babae13.streamlock.net/chrgkqgkyb/chrgkqgkyb/playlist.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL",
+      "region": "CL-CO"
     },
     {
       "id": "ritoque-tv",
@@ -650,7 +764,9 @@
       "city": "Valparaíso",
       "source": "https://ritoquefm.cl/ritoquetv/",
       "stream": "https://streaming.purum.cl/ritoquetv/index.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "rocco-tv",
@@ -659,7 +775,9 @@
       "city": "Coyhaique",
       "source": "https://roccotv.cl/",
       "stream": "https://5ff3d9babae13.streamlock.net/wympnqeqts/wympnqeqts/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "rtc-television",
@@ -668,7 +786,9 @@
       "city": "Iquique",
       "source": "https://www.rtctelevision.cl/",
       "stream": "https://scl.edge.grupoz.cl/rtcstreaming/live/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-TA"
     },
     {
       "id": "rtv-nuble",
@@ -677,7 +797,9 @@
       "city": "Ñuble",
       "source": "https://canalrtv.cl/",
       "stream": "https://tv.arkeo.cl:1936/canalrtv/canalrtv/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-NB"
     },
     {
       "id": "san-nicolas-tv",
@@ -686,7 +808,9 @@
       "city": "San Nicolás",
       "source": "https://sannicolastv.cl/",
       "stream": "https://v4.tustreaming.cl/sannicolastv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-NB"
     },
     {
       "id": "santa-maria-television",
@@ -695,16 +819,23 @@
       "city": "Coyhaique",
       "source": "https://santamariatv.cl/",
       "stream": "https://pantera1-100gb-cl-movistar.dps.live/smtv/smtv.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AI"
     },
     {
       "id": "t-vinet",
       "name": "T-Vinet",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Osorno",
       "source": "https://www.tvinet.cl/",
       "stream": "https://unlimited1-us.dps.live/inet2/inet2.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LL",
+      "coverage": [
+        "CL-LR"
+      ]
     },
     {
       "id": "teleangol",
@@ -713,7 +844,9 @@
       "city": "Angol",
       "source": "https://www.teleangol.cl/",
       "stream": "https://pantera1-100gb-cl-movistar.dps.live/teleangol/teleangol.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-AR"
     },
     {
       "id": "thema-television",
@@ -722,7 +855,9 @@
       "city": "Coquimbo",
       "source": "https://www.thematelevision.cl/",
       "stream": "https://unlimited1-us.dps.live/thema/thema.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-CO"
     },
     {
       "id": "tv5-linares",
@@ -731,25 +866,31 @@
       "city": "Linares",
       "source": "https://www.tv5.cl/",
       "stream": "https://v1.tustreaming.cl/tv5linares/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "uniregion-tv",
       "name": "Uniregión TV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "Santa Cruz",
       "source": "https://uniregion.cl/",
       "stream": "https://5ff3d9babae13.streamlock.net/ubyecbxnfd/ubyecbxnfd/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-LI"
     },
     {
       "id": "utv",
       "name": "UTV",
       "category": "Regional",
-      "city": "Chile",
+      "city": "San Clemente",
       "source": "https://www.utv.cl/",
       "stream": "https://v2.tustreaming.cl/utv/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-ML"
     },
     {
       "id": "vtv-valle-de-aconcagua",
@@ -758,7 +899,9 @@
       "city": "Valle de Aconcagua",
       "source": "https://www.canalvtv.cl/",
       "stream": "https://unlimited1-us.dps.live/vtv/vtv.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "CL",
+      "region": "CL-VS"
     },
     {
       "id": "3-24",
@@ -767,7 +910,8 @@
       "city": "España",
       "source": "https://www.3cat.cat/",
       "stream": "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "ES"
     },
     {
       "id": "abc-news",
@@ -776,7 +920,8 @@
       "city": "Australia",
       "source": "https://www.abc.net.au/news/newschannel/",
       "stream": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "AU"
     },
     {
       "id": "al-jazeera-english",
@@ -785,7 +930,8 @@
       "city": "Catar",
       "source": "https://www.aljazeera.net/",
       "stream": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "QA"
     },
     {
       "id": "bbc-news",
@@ -794,7 +940,8 @@
       "city": "Reino Unido",
       "source": "https://www.bbc.co.uk/tv/bbcnews",
       "stream": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "UK"
     },
     {
       "id": "bon-dia",
@@ -803,7 +950,8 @@
       "city": "España",
       "source": "https://www.bondiatv.org/",
       "stream": "https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "canal-24-horas-rtve",
@@ -812,7 +960,8 @@
       "city": "España",
       "source": "https://www.rtve.es/noticias/24-horas/",
       "stream": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "ES"
     },
     {
       "id": "canal-26",
@@ -821,7 +970,8 @@
       "city": "Argentina",
       "source": "https://www.diario26.com/",
       "stream": "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "AR"
     },
     {
       "id": "canal-4-rd",
@@ -830,7 +980,8 @@
       "city": "Rep. Dominicana",
       "source": "https://rtvd.gob.do/",
       "stream": "https://cdn.protvradiostream.com/canal4rd-1/ngrp:canal4rd-1_all/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "DO"
     },
     {
       "id": "canal-del-congreso-45-1",
@@ -839,7 +990,8 @@
       "city": "México",
       "source": "https://www.canaldelcongreso.gob.mx/",
       "stream": "https://ccstreaming.packet.mx/WebRTCAppEE/streams/45.1_kd5oiNTTWO0gEOFc431277834.m3u8",
-      "genre": "Parlamentaria"
+      "genre": "Parlamentaria",
+      "country": "MX"
     },
     {
       "id": "canal-extremadura",
@@ -848,7 +1000,8 @@
       "city": "España",
       "source": "https://www.canalextremadura.es/",
       "stream": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "canal-once",
@@ -857,7 +1010,8 @@
       "city": "México",
       "source": "https://canalonce.mx/",
       "stream": "https://vivo.canaloncelive.tv/secureoncedos/oncedigital/playlist.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "MX"
     },
     {
       "id": "canal-parlamento",
@@ -866,7 +1020,8 @@
       "city": "España",
       "source": "https://www.congreso.es/web/guest/actualidad/canal-parlamento",
       "stream": "https://congresodirecto.akamaized.net/hls/live/2037973/canalparlamento/master.m3u8",
-      "genre": "Parlamentaria"
+      "genre": "Parlamentaria",
+      "country": "ES"
     },
     {
       "id": "canal-sur-2",
@@ -875,7 +1030,8 @@
       "city": "España",
       "source": "https://canalsur.es/television",
       "stream": "https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "canal-universidad",
@@ -884,7 +1040,8 @@
       "city": "Argentina",
       "source": "https://canal.mdp.edu.ar/index.php",
       "stream": "https://videostream.shockmedia.com.ar/hls/canaluniversidadmdp/canaluniversidadmdp.m3u8",
-      "genre": "Universitaria"
+      "genre": "Universitaria",
+      "country": "AR"
     },
     {
       "id": "deluxe-music",
@@ -893,7 +1050,8 @@
       "city": "Alemania",
       "source": "https://deluxemusic.de/kontakt/",
       "stream": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "DE"
     },
     {
       "id": "dw-arabic",
@@ -902,7 +1060,8 @@
       "city": "Alemania",
       "source": "https://www.dw.com/",
       "stream": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "DE"
     },
     {
       "id": "dw-english",
@@ -911,7 +1070,8 @@
       "city": "Alemania",
       "source": "https://www.dw.com/",
       "stream": "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "DE"
     },
     {
       "id": "dw-espanol",
@@ -920,7 +1080,8 @@
       "city": "Alemania",
       "source": "https://www.dw.com/",
       "stream": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "DE"
     },
     {
       "id": "ecuador-tv",
@@ -929,7 +1090,8 @@
       "city": "Ecuador",
       "source": "https://ecuadortv.ec/",
       "stream": "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "EC"
     },
     {
       "id": "ecuavisa-guayaquil",
@@ -938,7 +1100,8 @@
       "city": "Ecuador",
       "source": "https://www.ecuavisa.com/",
       "stream": "https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "EC"
     },
     {
       "id": "etb1",
@@ -947,7 +1110,8 @@
       "city": "España",
       "source": "https://www.eitb.eus/es/television/",
       "stream": "https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "etb2",
@@ -956,7 +1120,8 @@
       "city": "España",
       "source": "https://www.eitb.eus/es/television/",
       "stream": "https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "euronews-hungaro",
@@ -965,7 +1130,8 @@
       "city": "Francia",
       "source": "https://hu.euronews.com/",
       "stream": "https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "FR"
     },
     {
       "id": "euronews-polaco",
@@ -974,7 +1140,8 @@
       "city": "Polonia",
       "source": "https://pl.euronews.com/",
       "stream": "https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "PL"
     },
     {
       "id": "france-24-arabe",
@@ -983,7 +1150,8 @@
       "city": "Francia",
       "source": "https://www.france24.com/",
       "stream": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "FR"
     },
     {
       "id": "france-24-espanol",
@@ -992,7 +1160,8 @@
       "city": "Francia",
       "source": "https://www.france24.com/",
       "stream": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "FR"
     },
     {
       "id": "la-1",
@@ -1001,7 +1170,8 @@
       "city": "España",
       "source": "https://www.rtve.es/television/",
       "stream": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "latina-noticias-24-7",
@@ -1010,7 +1180,8 @@
       "city": "Perú",
       "source": "https://www.latina.pe/",
       "stream": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "PE"
     },
     {
       "id": "negocios",
@@ -1019,7 +1190,8 @@
       "city": "España",
       "source": "https://www.negocios.com/",
       "stream": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
-      "genre": "Economía"
+      "genre": "Economía",
+      "country": "ES"
     },
     {
       "id": "nhk-world-japan",
@@ -1028,7 +1200,8 @@
       "city": "Japón",
       "source": "https://www3.nhk.or.jp/nhkworld/",
       "stream": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "JP"
     },
     {
       "id": "red-bull-tv-es",
@@ -1037,7 +1210,8 @@
       "city": "Austria",
       "source": "https://www.redbull.tv/",
       "stream": "https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8",
-      "genre": "Deportes"
+      "genre": "Deportes",
+      "country": "AT"
     },
     {
       "id": "rne-para-todos",
@@ -1046,7 +1220,8 @@
       "city": "España",
       "source": "https://www.rtve.es/play/radio/",
       "stream": "https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8",
-      "genre": "Radio en vivo"
+      "genre": "Radio en vivo",
+      "country": "ES"
     },
     {
       "id": "sol-musica",
@@ -1055,7 +1230,8 @@
       "city": "España",
       "source": "https://tuamc.tv/sol-musica",
       "stream": "https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8",
-      "genre": "Música"
+      "genre": "Música",
+      "country": "ES"
     },
     {
       "id": "tele-10-nayarit",
@@ -1064,7 +1240,8 @@
       "city": "México",
       "source": "https://www.nayarit.gob.mx/",
       "stream": "https://live.iplanay.gob.mx/hls/nayarittv.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "MX"
     },
     {
       "id": "telemax",
@@ -1073,7 +1250,8 @@
       "city": "Argentina",
       "source": "https://www.diario26.com/",
       "stream": "https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8",
-      "genre": "Entretenimiento"
+      "genre": "Entretenimiento",
+      "country": "AR"
     },
     {
       "id": "telesur-english",
@@ -1082,7 +1260,8 @@
       "city": "Venezuela",
       "source": "https://www.telesurtv.net/",
       "stream": "https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "VE"
     },
     {
       "id": "telesur-hd",
@@ -1091,7 +1270,8 @@
       "city": "Venezuela",
       "source": "https://www.telesurtv.net/",
       "stream": "https://mblesmain01.telesur.ultrabase.net/mbliveMain/hd/playlist.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "VE"
     },
     {
       "id": "television-canaria",
@@ -1100,7 +1280,8 @@
       "city": "España",
       "source": "https://rtvc.es/",
       "stream": "https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "ES"
     },
     {
       "id": "trt-haber",
@@ -1109,7 +1290,8 @@
       "city": "Turquía",
       "source": "https://www.trthaber.com/",
       "stream": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "TR"
     },
     {
       "id": "trt-world",
@@ -1118,7 +1300,8 @@
       "city": "Turquía",
       "source": "https://www.trtworld.com/",
       "stream": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
-      "genre": "Noticias"
+      "genre": "Noticias",
+      "country": "TR"
     },
     {
       "id": "tv-cultura",
@@ -1127,7 +1310,8 @@
       "city": "Brasil",
       "source": "https://cultura.uol.com.br/",
       "stream": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8",
-      "genre": "Cultura"
+      "genre": "Cultura",
+      "country": "BR"
     },
     {
       "id": "tv-publica-fueguina",
@@ -1136,7 +1320,8 @@
       "city": "Argentina",
       "source": "https://tvpublicafueguina.com.ar/",
       "stream": "https://nd106.republicaservers.com/hls/c8094/index.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "AR"
     },
     {
       "id": "tv-publica-marcos-paz",
@@ -1145,7 +1330,918 @@
       "city": "Argentina",
       "source": "https://www.mediospublicos.marcospaz.net/",
       "stream": "https://ca.centaurychile.com:2443/hls/mediospublicos.m3u8",
-      "genre": "Generalista"
+      "genre": "Generalista",
+      "country": "AR"
+    },
+    {
+      "id": "cl-canal-chilote",
+      "name": "Canal Chilote",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Castro",
+      "genre": "Entretenimiento",
+      "source": "https://www.canalchilote.cl/",
+      "stream": "https://videostream.chileservidores.com:8081/chiloe2/index.m3u8",
+      "region": "CL-LL"
+    },
+    {
+      "id": "cl-canal-survision-alerce",
+      "name": "Canal Survisión Alerce",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Alerce",
+      "genre": "Generalista",
+      "source": "https://tvsurvision.cl/",
+      "stream": "https://s1.tvdatta.com:3384/live/canal20tvlive.m3u8",
+      "region": "CL-LL"
+    },
+    {
+      "id": "cl-caracola-tv",
+      "name": "Caracola TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Peñalolén",
+      "genre": "Generalista",
+      "source": "https://www.caracolatv.cl/",
+      "stream": "https://wifispeed.trapemn.tv:1936/comunales/caracola-tv/chunks.m3u8",
+      "region": "CL-RM"
+    },
+    {
+      "id": "cl-islita-tv",
+      "name": "Islita TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Isla de Maipo",
+      "genre": "Generalista",
+      "source": "https://islitatv.cl/",
+      "stream": "https://tv.arkeo.cl:1936/unetev/unetev/playlist.m3u8",
+      "region": "CL-RM"
+    },
+    {
+      "id": "cl-la-chilena-tv",
+      "name": "La Chilena TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Chile",
+      "genre": "Generalista",
+      "source": "https://lachilena.tutv.cl/",
+      "stream": "https://vdochile.com:3134/stream/play.m3u8"
+    },
+    {
+      "id": "cl-lila-tv-pencahue",
+      "name": "Lila TV Pencahue",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Pencahue",
+      "genre": "Generalista",
+      "source": "https://radiolila.cl/",
+      "stream": "https://tv.arkeo.cl:1936/radiolila/radiolila/playlist.m3u8",
+      "region": "CL-ML"
+    },
+    {
+      "id": "cl-patagonia-radio-tv",
+      "name": "Patagonia Radio TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Puerto Montt",
+      "genre": "Música",
+      "source": "https://patagoniaradio.cl/",
+      "stream": "https://video01.logicahost.com.br/grupomedia/grupomedia/playlist.m3u8",
+      "region": "CL-LL"
+    },
+    {
+      "id": "cl-polar-tv",
+      "name": "Polar TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Punta Arenas",
+      "genre": "Generalista",
+      "source": "https://www.radiopolar.com/",
+      "stream": "https://polartv.webredirect.org/memfs/319ac83c-e602-4e91-8104-2b5501380b5e.m3u8",
+      "region": "CL-MA"
+    },
+    {
+      "id": "cl-puranoticia-tv",
+      "name": "Puranoticia TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Concón",
+      "genre": "Noticias",
+      "source": "https://puranoticia.pnt.cl/",
+      "stream": "https://pnt.janusmedia.tv/hls/pnt.m3u8",
+      "region": "CL-VS"
+    },
+    {
+      "id": "cl-radio-rancagua-fm",
+      "name": "Radio Rancagua FM",
+      "category": "Regional",
+      "country": "CL",
+      "city": "Rancagua",
+      "genre": "Generalista",
+      "source": "https://radiorancagua.cl/",
+      "stream": "https://tv.arkeo.cl:1936/radiorancagua/radiorancagua/playlist.m3u8",
+      "region": "CL-LI"
+    },
+    {
+      "id": "cl-surena-tv",
+      "name": "Sureña TV",
+      "category": "Regional",
+      "country": "CL",
+      "city": "La Araucanía",
+      "genre": "Generalista",
+      "source": "https://www.radiodelsur.cl/",
+      "stream": "https://vs20.live.opencaster.com/surenatv_187f915a/index.m3u8",
+      "region": "CL-AR"
+    },
+    {
+      "id": "ag-pointe-tv",
+      "name": "Pointe TV",
+      "category": "Internacional",
+      "country": "AG",
+      "city": "Antigua y Barbuda",
+      "genre": "Generalista",
+      "source": "https://pointville.ag/",
+      "stream": "https://tv.pointville.ag/hls/mystream.m3u8"
+    },
+    {
+      "id": "ar-abtv-bariloche",
+      "name": "ABTV Bariloche",
+      "category": "Internacional",
+      "country": "AR",
+      "city": "Argentina",
+      "genre": "Generalista",
+      "source": "https://abtvbariloche.com.ar/",
+      "stream": "https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8"
+    },
+    {
+      "id": "ar-aire-de-santa-fe",
+      "name": "Aire de Santa Fe",
+      "category": "Internacional",
+      "country": "AR",
+      "city": "Argentina",
+      "genre": "Generalista",
+      "source": "https://www.airedesantafe.com.ar/",
+      "stream": "https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8"
+    },
+    {
+      "id": "ar-canal-3-la-pampa",
+      "name": "Canal 3 La Pampa",
+      "category": "Internacional",
+      "country": "AR",
+      "city": "Argentina",
+      "genre": "Generalista",
+      "source": "https://tvpp.lapampa.gob.ar/",
+      "stream": "https://stream.arcast.com.ar/c3lapampa/ngrp:c3lapampa_all/playlist.m3u8"
+    },
+    {
+      "id": "ar-canal-7-neuquen",
+      "name": "Canal 7 Neuquén",
+      "category": "Internacional",
+      "country": "AR",
+      "city": "Argentina",
+      "genre": "Generalista",
+      "source": "https://www.c7neuquen.com.ar/",
+      "stream": "https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8"
+    },
+    {
+      "id": "ar-canal-7-salta",
+      "name": "Canal 7 Salta",
+      "category": "Internacional",
+      "country": "AR",
+      "city": "Argentina",
+      "genre": "Generalista",
+      "source": "https://canal7salta.com/",
+      "stream": "https://vivo.solumedia.com:19360/cooperativa/cooperativa.m3u8"
+    },
+    {
+      "id": "aw-aruba-tv",
+      "name": "Aruba.TV",
+      "category": "Internacional",
+      "country": "AW",
+      "city": "Aruba",
+      "genre": "Generalista",
+      "source": "https://aruba.tv/",
+      "stream": "https://cdn01.setar.aw/Canal49/canal49/playlist.m3u8"
+    },
+    {
+      "id": "aw-cool-fm-98-9",
+      "name": "Cool FM 98.9",
+      "category": "Internacional",
+      "country": "AW",
+      "city": "Aruba",
+      "genre": "Música",
+      "source": "https://coolaruba.com/",
+      "stream": "https://live2.tensila.com/cool-v-1.arubara/hls/master.m3u8"
+    },
+    {
+      "id": "bo-el-deber",
+      "name": "El Deber",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Generalista",
+      "source": "https://eldeber.com.bo/",
+      "stream": "https://master.tucableip.com/eldebertv/index.m3u8"
+    },
+    {
+      "id": "bo-radio-universitaria-san-andres",
+      "name": "Radio Universitaria San Andrés",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Cultura",
+      "source": "https://tvu.umsa.bo/es/rusa-97.6-fm",
+      "stream": "https://edge.enhdtv.com/8054/index.m3u8"
+    },
+    {
+      "id": "bo-umsa-tvu-internacional",
+      "name": "UMSA TVU Internacional",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Universitaria",
+      "source": "https://tvu.umsa.bo/tvu-internacional",
+      "stream": "https://edge.enhdtv.com/8026/index.m3u8"
+    },
+    {
+      "id": "bo-umsa-tvu-lp",
+      "name": "UMSA TVU LP",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Noticias",
+      "source": "https://tvu.umsa.bo/tvu-en-vivo-2-",
+      "stream": "https://edge.enhdtv.com/8190/index.m3u8"
+    },
+    {
+      "id": "bo-unifranz",
+      "name": "Unifranz",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Universitaria",
+      "source": "https://unifranz.edu.bo/unifranz-streaming/",
+      "stream": "https://edge.enhdtv.com/8192/index.m3u8"
+    },
+    {
+      "id": "bo-univalle-television",
+      "name": "Univalle Televisión",
+      "category": "Internacional",
+      "country": "BO",
+      "city": "Bolivia",
+      "genre": "Generalista",
+      "source": "https://univalletelevision.com/",
+      "stream": "https://master.tucableip.com/univalletv/playlist.m3u8"
+    },
+    {
+      "id": "br-canal-fdr",
+      "name": "Canal FDR",
+      "category": "Internacional",
+      "country": "BR",
+      "city": "Brasil",
+      "genre": "Universitaria",
+      "source": "https://fdr.org.br/canalfdr/",
+      "stream": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8"
+    },
+    {
+      "id": "co-blu-radio",
+      "name": "Blu Radio",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Generalista",
+      "source": "https://www.bluradio.com/",
+      "stream": "https://mdstrm.com/live-stream-playlist/58d1921a72e2b22e2905e493.m3u8"
+    },
+    {
+      "id": "co-cnc-bugavision",
+      "name": "CNC Bugavisión",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Generalista",
+      "source": "https://bugavision.com/",
+      "stream": "https://movil.ejeserver.com/live/cncbuga.m3u8"
+    },
+    {
+      "id": "co-cnc-pereira",
+      "name": "CNC Pereira",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Generalista",
+      "source": "https://www.canalcncpereira.com/",
+      "stream": "https://cloudvideo.servers10.com:8081/latinchaneltv/index.m3u8"
+    },
+    {
+      "id": "co-momento24",
+      "name": "Momento24",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Noticias",
+      "source": "https://www.hvmultiplay.co/phone/momento24.html",
+      "stream": "https://backupmaxmedia.hvmultiplay.com/hls/stream2/momento24.m3u8"
+    },
+    {
+      "id": "co-noticiero-90-minutos",
+      "name": "Noticiero 90 Minutos",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Noticias",
+      "source": "https://90minutos.co/",
+      "stream": "https://play.cdn.enetres.net/621B146D29C541AFB1507809F038F471021/021/playlist.m3u8"
+    },
+    {
+      "id": "co-radionica",
+      "name": "Radiónica",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Música",
+      "source": "https://www.radionica.rocks/en-vivo/video",
+      "stream": "https://streaming.rtvc.gov.co/TV_Radionica_live/live-750/playlist.m3u8"
+    },
+    {
+      "id": "co-tv-ipiales",
+      "name": "TV Ipiales",
+      "category": "Internacional",
+      "country": "CO",
+      "city": "Colombia",
+      "genre": "Religión",
+      "source": "https://diocesisdeipiales.org/",
+      "stream": "https://server.asilivehd.com/live/tvipiale.m3u8"
+    },
+    {
+      "id": "cr-canal-1",
+      "name": "Canal 1",
+      "category": "Internacional",
+      "country": "CR",
+      "city": "Costa Rica",
+      "genre": "Generalista",
+      "source": "https://canal1cr.com/",
+      "stream": "https://vid.canal1cr.com:3424/multi_live/play_720.m3u8"
+    },
+    {
+      "id": "cr-costa-rica-channel",
+      "name": "Costa Rica Channel",
+      "category": "Internacional",
+      "country": "CR",
+      "city": "Costa Rica",
+      "genre": "Cultura",
+      "source": "https://costaricachannel.org/",
+      "stream": "https://video0.rogohosting.com:19360/8006/8006.m3u8"
+    },
+    {
+      "id": "cr-norte-informativo-tv",
+      "name": "Norte Informativo TV",
+      "category": "Internacional",
+      "country": "CR",
+      "city": "Costa Rica",
+      "genre": "Noticias",
+      "source": "https://norteinformativo.com/",
+      "stream": "https://videohd.live:19360/8076/8076.m3u8"
+    },
+    {
+      "id": "cr-ticavision",
+      "name": "TicaVision",
+      "category": "Internacional",
+      "country": "CR",
+      "city": "Costa Rica",
+      "genre": "Generalista",
+      "source": "https://ticavisiontv.com/",
+      "stream": "https://5eac7b031d945.streamlock.net/TICAVISION/TICAVISION/playlist.m3u8"
+    },
+    {
+      "id": "cr-opa",
+      "name": "¡OPA!",
+      "category": "Internacional",
+      "country": "CR",
+      "city": "Costa Rica",
+      "genre": "Entretenimiento",
+      "source": "https://www.genteopa.com/",
+      "stream": "https://5f1af61612fb5.streamlock.net/genteopa/videogenteopa_720p/playlist.m3u8"
+    },
+    {
+      "id": "cu-prensa-latina-tv",
+      "name": "Prensa Latina TV",
+      "category": "Internacional",
+      "country": "CU",
+      "city": "Cuba",
+      "genre": "Noticias",
+      "source": "https://www.prensa-latina.cu/",
+      "stream": "https://eu1.servers10.com:8081/8192/index.m3u8"
+    },
+    {
+      "id": "cw-tv-direct-13",
+      "name": "TV Direct 13",
+      "category": "Internacional",
+      "country": "CW",
+      "city": "Curazao",
+      "genre": "Generalista",
+      "source": "https://directmediacuracao.com/",
+      "stream": "https://oqgdrog4d4rm-hls-live.5centscdn.com/tvdirect/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8"
+    },
+    {
+      "id": "sv-canal-11-tutv",
+      "name": "Canal 11 TuTV",
+      "category": "Internacional",
+      "country": "SV",
+      "city": "El Salvador",
+      "genre": "Generalista",
+      "source": "https://www.canal11.com.sv/",
+      "stream": "https://stream.giostreaming.app/canal11/canal11.m3u8"
+    },
+    {
+      "id": "sv-megavision-canal-21",
+      "name": "Megavisión Canal 21",
+      "category": "Internacional",
+      "country": "SV",
+      "city": "El Salvador",
+      "genre": "Generalista",
+      "source": "https://megavision.com.sv/",
+      "stream": "https://mgvchannel21-ioriver-cdn.encoders.immergo.tv/master.m3u8"
+    },
+    {
+      "id": "gp-etv",
+      "name": "ETV",
+      "category": "Internacional",
+      "country": "GP",
+      "city": "Guadalupe",
+      "genre": "Generalista",
+      "source": "https://www.etv.gp/",
+      "stream": "https://edge12.vedge.infomaniak.com/livecast/ik:etvgp/manifest.m3u8"
+    },
+    {
+      "id": "gp-madras-fm-tv",
+      "name": "Madras FM TV",
+      "category": "Internacional",
+      "country": "GP",
+      "city": "Guadalupe",
+      "genre": "Música",
+      "source": "https://www.madrasfm.tv/",
+      "stream": "https://edge12.vedge.infomaniak.com/livecast/ik:madrasfmtv/manifest.m3u8"
+    },
+    {
+      "id": "gp-rht-guadeloupe",
+      "name": "RHT Guadeloupe",
+      "category": "Internacional",
+      "country": "GP",
+      "city": "Guadalupe",
+      "genre": "Música",
+      "source": "https://www.rhtguadeloupe.fr/",
+      "stream": "https://edge12.vedge.infomaniak.com/livecast/ik:livehautetension/manifest.m3u8"
+    },
+    {
+      "id": "gp-radio-tv-basse-terre",
+      "name": "Radio TV Basse-Terre",
+      "category": "Internacional",
+      "country": "GP",
+      "city": "Guadalupe",
+      "genre": "Generalista",
+      "source": "https://www.rtvbt.fr/",
+      "stream": "https://vdo.ssl-stream.com:3412/stream/play.m3u8"
+    },
+    {
+      "id": "gt-canal-13-chiquimula",
+      "name": "Canal 13 Chiquimula",
+      "category": "Internacional",
+      "country": "GT",
+      "city": "Guatemala",
+      "genre": "Generalista",
+      "source": "https://www.tl.com.gt/",
+      "stream": "https://vs20.live.opencaster.com/canal13tlcom_bef56183/index.m3u8"
+    },
+    {
+      "id": "gt-canal-tv-radio-maya-tgba",
+      "name": "Canal TV Radio Maya TGBA",
+      "category": "Internacional",
+      "country": "GT",
+      "city": "Guatemala",
+      "genre": "Religión",
+      "source": "https://www.radiomayatgba.tv/",
+      "stream": "https://s.emisoras.tv:8081/radiomaya/index.m3u8"
+    },
+    {
+      "id": "gt-tv-maya",
+      "name": "TV Maya",
+      "category": "Internacional",
+      "country": "GT",
+      "city": "Guatemala",
+      "genre": "Universitaria",
+      "source": "https://www.almg.org.gt/",
+      "stream": "https://5ca9af4645e15.streamlock.net/mayas/videomayas/playlist.m3u8"
+    },
+    {
+      "id": "gt-telecosta",
+      "name": "Telecosta",
+      "category": "Internacional",
+      "country": "GT",
+      "city": "Guatemala",
+      "genre": "Generalista",
+      "source": "https://www.telecostaescuintla.com/",
+      "stream": "https://tv91.hostingnuclear.com:19360/telecosta/telecosta.m3u8"
+    },
+    {
+      "id": "gf-tele-peyi",
+      "name": "Télé Péyi",
+      "category": "Internacional",
+      "country": "GF",
+      "city": "Guayana Francesa",
+      "genre": "Generalista",
+      "source": "https://www.peyiguyane.com/",
+      "stream": "https://edge20.vedge.infomaniak.com/livecast/ik:33dm06/manifest.m3u8"
+    },
+    {
+      "id": "ht-radio-tele-hit",
+      "name": "Radio Tele Hit",
+      "category": "Internacional",
+      "country": "HT",
+      "city": "Haití",
+      "genre": "Música",
+      "source": "https://www.hitfmhaiti.com/tele-hit/",
+      "stream": "https://59d39900ebfb8.streamlock.net/RadioTelehit/RadioTelehit/playlist.m3u8"
+    },
+    {
+      "id": "ht-tele-louange",
+      "name": "Tele Louange",
+      "category": "Internacional",
+      "country": "HT",
+      "city": "Haití",
+      "genre": "Religión",
+      "source": "https://telelouange.com/",
+      "stream": "https://5790d294af2dc.streamlock.net/8124/8124/playlist.m3u8"
+    },
+    {
+      "id": "hn-azteca-honduras",
+      "name": "Azteca Honduras",
+      "category": "Internacional",
+      "country": "HN",
+      "city": "Honduras",
+      "genre": "Generalista",
+      "source": "https://azteca.com.hn/",
+      "stream": "https://mdstrm.com/live-stream-playlist/65a1d2fd7e7f14355550d570.m3u8"
+    },
+    {
+      "id": "hn-campus-tv",
+      "name": "Campus TV",
+      "category": "Internacional",
+      "country": "HN",
+      "city": "Honduras",
+      "genre": "Universitaria",
+      "source": "https://usap.edu/",
+      "stream": "https://5e85d90130e77.streamlock.net/6052/6052/playlist.m3u8"
+    },
+    {
+      "id": "hn-canal-11",
+      "name": "Canal 11",
+      "category": "Internacional",
+      "country": "HN",
+      "city": "Honduras",
+      "genre": "Generalista",
+      "source": "https://canal11.hn/",
+      "stream": "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/canal11hn/canal11hn.smil/playlist.m3u8"
+    },
+    {
+      "id": "hn-icn-digital",
+      "name": "ICN Digital",
+      "category": "Internacional",
+      "country": "HN",
+      "city": "Honduras",
+      "genre": "Noticias",
+      "source": "https://icndigital.com/",
+      "stream": "https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8"
+    },
+    {
+      "id": "hn-stve-telebasica",
+      "name": "STVE Telebásica",
+      "category": "Internacional",
+      "country": "HN",
+      "city": "Honduras",
+      "genre": "Universitaria",
+      "source": "https://www.stvetelebasica.com/",
+      "stream": "https://streamingcws30.com/suyapa/videosuyapa/playlist.m3u8"
+    },
+    {
+      "id": "vg-cbn-tv",
+      "name": "CBN TV",
+      "category": "Internacional",
+      "country": "VG",
+      "city": "Islas Vírgenes Británicas",
+      "genre": "Generalista",
+      "source": "https://www.cbnvirginislands.com/",
+      "stream": "https://5790d294af2dc.streamlock.net/CBNVI/CBNVI/playlist.m3u8"
+    },
+    {
+      "id": "jm-tvj",
+      "name": "TVJ",
+      "category": "Internacional",
+      "country": "JM",
+      "city": "Jamaica",
+      "genre": "Generalista",
+      "source": "https://www.televisionjamaica.com/",
+      "stream": "https://vod2live.univtec.com/manifest/a99a1804-dc83-411f-8c1c-b62f08cdfa59.m3u8"
+    },
+    {
+      "id": "mq-identite-tele-caraibes",
+      "name": "Identité Télé Caraïbes",
+      "category": "Internacional",
+      "country": "MQ",
+      "city": "Martinica",
+      "genre": "Música",
+      "source": "https://identiteradio.com/tv/",
+      "stream": "https://vdo2.pro-fhi.net:3769/stream/play.m3u8"
+    },
+    {
+      "id": "mq-zitata-tv",
+      "name": "Zitata TV",
+      "category": "Internacional",
+      "country": "MQ",
+      "city": "Martinica",
+      "genre": "Generalista",
+      "source": "https://zitata.tv/",
+      "stream": "https://live.zitata.tv/direct-hls/playlist.m3u8"
+    },
+    {
+      "id": "mx-amx-noticias",
+      "name": "AMX Noticias",
+      "category": "Internacional",
+      "country": "MX",
+      "city": "México",
+      "genre": "Noticias",
+      "source": "https://radioytvmexiquense.mx/index.php/noticias/",
+      "stream": "https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8"
+    },
+    {
+      "id": "mx-canal-10-durango",
+      "name": "Canal 10 Durango",
+      "category": "Internacional",
+      "country": "MX",
+      "city": "México",
+      "genre": "Generalista",
+      "source": "https://canal10.com.mx/sitio/",
+      "stream": "https://5e50264bd6766.streamlock.net/canal10durango/videocanal10durango/playlist.m3u8"
+    },
+    {
+      "id": "mx-canal-44",
+      "name": "Canal 44",
+      "category": "Internacional",
+      "country": "MX",
+      "city": "México",
+      "genre": "Generalista",
+      "source": "https://canal44.com/",
+      "stream": "https://5e50264bd6766.streamlock.net/canal442/videocanal442/playlist.m3u8"
+    },
+    {
+      "id": "ni-canal-10",
+      "name": "Canal 10",
+      "category": "Internacional",
+      "country": "NI",
+      "city": "Nicaragua",
+      "genre": "Generalista",
+      "source": "https://www.canal10.com.ni/",
+      "stream": "https://ddycmnicl95kp.cloudfront.net/live/ja5k3h31wv9r/master.m3u8"
+    },
+    {
+      "id": "ni-tn8",
+      "name": "TN8",
+      "category": "Internacional",
+      "country": "NI",
+      "city": "Nicaragua",
+      "genre": "Generalista",
+      "source": "https://www.tn8.ni/",
+      "stream": "https://streamingcws30.com/tn8/videotn8/playlist.m3u8"
+    },
+    {
+      "id": "pa-mas23-tv",
+      "name": "Mas23 TV",
+      "category": "Internacional",
+      "country": "PA",
+      "city": "Panamá",
+      "genre": "Música",
+      "source": "https://mas23tv.com/",
+      "stream": "https://movil.ejeserver.com/live/mas23tv.m3u8"
+    },
+    {
+      "id": "pa-nex-tv-canal-21",
+      "name": "Nex TV Canal 21",
+      "category": "Internacional",
+      "country": "PA",
+      "city": "Panamá",
+      "genre": "Generalista",
+      "source": "https://nexpanama.com/",
+      "stream": "https://movil.ejeserver.com/live/nextv.m3u8"
+    },
+    {
+      "id": "pa-radio-ancon",
+      "name": "Radio Ancón",
+      "category": "Internacional",
+      "country": "PA",
+      "city": "Panamá",
+      "genre": "Noticias",
+      "source": "https://radioancon.com/",
+      "stream": "https://www.streaming507.net:19360/anconvideo/anconvideo.m3u8"
+    },
+    {
+      "id": "py-a24-paraguay",
+      "name": "A24 Paraguay",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Noticias",
+      "source": "https://www.a24.com.py/",
+      "stream": "https://a24-live.argosworkspace.com/a24/index.m3u8"
+    },
+    {
+      "id": "py-america-paraguay",
+      "name": "América Paraguay",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Generalista",
+      "source": "https://americatv.com.py/",
+      "stream": "https://america-live.argosworkspace.com/america/index.m3u8"
+    },
+    {
+      "id": "py-paraguay-tv",
+      "name": "Paraguay TV",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Generalista",
+      "source": "https://www.paraguaytv.gov.py/",
+      "stream": "https://stream.paraguaytv.gov.py/memfs/bbe36fed-9b49-4d1d-adaa-4bd6d1b2e386.m3u8"
+    },
+    {
+      "id": "py-republica-tv",
+      "name": "República TV",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Generalista",
+      "source": "https://www.republicafmtv.com.py/",
+      "stream": "https://rds3.desdeparaguay.net/republicatv/republicatv/playlist.m3u8"
+    },
+    {
+      "id": "py-uniradio-tv",
+      "name": "UniRadio TV",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Generalista",
+      "source": "https://www.uniradiopy.com/",
+      "stream": "https://video.hostingcaaguazu.com:19360/uniradiotv/uniradiotv.m3u8"
+    },
+    {
+      "id": "py-union-tv",
+      "name": "Unión TV",
+      "category": "Internacional",
+      "country": "PY",
+      "city": "Paraguay",
+      "genre": "Generalista",
+      "source": "https://uniontv.com.py/",
+      "stream": "https://tigocloud.desdeparaguay.net/800tv/800tv/playlist.m3u8"
+    },
+    {
+      "id": "pr-la-x",
+      "name": "La-X",
+      "category": "Internacional",
+      "country": "PR",
+      "city": "Puerto Rico",
+      "genre": "Música",
+      "source": "https://lax.fm/portal/la-x-radio-visual/",
+      "stream": "https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8"
+    },
+    {
+      "id": "pr-radio-isla-tv",
+      "name": "Radio Isla TV",
+      "category": "Internacional",
+      "country": "PR",
+      "city": "Puerto Rico",
+      "genre": "Noticias",
+      "source": "https://radioisla.tv/",
+      "stream": "https://panel2.videocontentstreaming.com/live/4fd37e086394ac7e11a87acbc55e8f91.m3u8"
+    },
+    {
+      "id": "pr-teleonce",
+      "name": "TeleOnce",
+      "category": "Internacional",
+      "country": "PR",
+      "city": "Puerto Rico",
+      "genre": "Generalista",
+      "source": "https://teleonce.com/en-vivo/",
+      "stream": "https://live.11-cdn.com/TeleOnce/3fc63fe00050c646635f16b071cd33e2.sdp/playlist.m3u8"
+    },
+    {
+      "id": "kn-nevis-television",
+      "name": "Nevis Television",
+      "category": "Internacional",
+      "country": "KN",
+      "city": "San Cristóbal y Nieves",
+      "genre": "Generalista",
+      "source": "https://www.nevistvonline.com/",
+      "stream": "https://media.slactech.com:1936/NTvDirect/ngrp:NTvDirect_all/playlist.m3u8"
+    },
+    {
+      "id": "kn-ziz-tv",
+      "name": "ZIZ TV",
+      "category": "Internacional",
+      "country": "KN",
+      "city": "San Cristóbal y Nieves",
+      "genre": "Generalista",
+      "source": "https://zizonline.com/",
+      "stream": "https://media.slactech.com:1936/ZIZDirect/ZIZDirect/playlist.m3u8"
+    },
+    {
+      "id": "lc-dbs-tv",
+      "name": "DBS TV",
+      "category": "Internacional",
+      "country": "LC",
+      "city": "Santa Lucía",
+      "genre": "Generalista",
+      "source": "https://dbstvstlucia.com/",
+      "stream": "https://stream.dbstvstlucia.com/hls/dbstv_main.m3u8"
+    },
+    {
+      "id": "sr-shalom-tv",
+      "name": "Shalom TV",
+      "category": "Internacional",
+      "country": "SR",
+      "city": "Surinam",
+      "genre": "Religión",
+      "source": "https://shalomsuriname.com/",
+      "stream": "https://media.streambrothers.com:1936/8400/8400/playlist.m3u8"
+    },
+    {
+      "id": "sr-trishul-broadcasting-network",
+      "name": "Trishul Broadcasting Network",
+      "category": "Internacional",
+      "country": "SR",
+      "city": "Surinam",
+      "genre": "Cultura",
+      "source": "https://radiotrishul.com/",
+      "stream": "https://live.suricloud.com/hls/tbntv/index.m3u8"
+    },
+    {
+      "id": "uy-desde-el-sur-tv",
+      "name": "Desde El Sur TV",
+      "category": "Internacional",
+      "country": "UY",
+      "city": "Uruguay",
+      "genre": "Entretenimiento",
+      "source": "https://surmultimedios.com/",
+      "stream": "https://stmv.gmpro.top/surtv/surtv/playlist.m3u8"
+    },
+    {
+      "id": "uy-la-elegida-television",
+      "name": "La Elegida Televisión",
+      "category": "Internacional",
+      "country": "UY",
+      "city": "Uruguay",
+      "genre": "Música",
+      "source": "https://laelegidafm.com/",
+      "stream": "https://stmv.gmpro.top/laelegidatv/laelegidatv/playlist.m3u8"
+    },
+    {
+      "id": "uy-mision-vida-tv",
+      "name": "Misión Vida TV",
+      "category": "Internacional",
+      "country": "UY",
+      "city": "Uruguay",
+      "genre": "Religión",
+      "source": "https://www.misionvida.org/mvtv/",
+      "stream": "https://5bf8041cb3fed.streamlock.net/zoefm/zoefm/playlist.m3u8"
+    },
+    {
+      "id": "uy-tv-universal-uruguay",
+      "name": "TV Universal Uruguay",
+      "category": "Internacional",
+      "country": "UY",
+      "city": "Uruguay",
+      "genre": "Religión",
+      "source": "https://universal.org.uy/tvuniversal/",
+      "stream": "https://stream.universal.org.uy/hls/0/stream.m3u8"
+    },
+    {
+      "id": "ve-anzoategui-tv",
+      "name": "Anzoátegui TV",
+      "category": "Internacional",
+      "country": "VE",
+      "city": "Venezuela",
+      "genre": "Generalista",
+      "source": "https://anzoategui.tv/",
+      "stream": "https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8"
+    },
+    {
+      "id": "ve-globovision",
+      "name": "Globovisión",
+      "category": "Internacional",
+      "country": "VE",
+      "city": "Venezuela",
+      "genre": "Generalista",
+      "source": "https://globovision.com/",
+      "stream": "https://59d39900ebfb8.streamlock.net/globo-720p/globo-720p/playlist.m3u8"
     }
   ]
 }

@@ -40,25 +40,114 @@ export function validateCatalog(data, trusted) {
   return data.channels
 }
 
-export async function loadCatalog(bundled) {
-  if (/^https?:$/.test(location.protocol)) {
-    let timer
+// Validar antes de incrustar la dirección en los paquetes públicos.
+// Se admite una sola rama, sin credenciales, parámetros ni redirecciones.
+export function validateCatalogURL(url) {
+  if (url === '') return ''
+  if (
+    typeof url !== 'string' ||
+    !/^https:\/\/raw\.githubusercontent\.com\/[a-zA-Z0-9-]{1,39}\/[a-zA-Z0-9_.-]{1,100}\/[a-zA-Z0-9_.-]{1,100}\/nexora\.json$/.test(
+      url,
+    ) ||
+    url.includes('..') ||
+    new URL(url).href !== url
+  )
+    throw Error('NEXORA_CATALOG_URL debe apuntar al archivo público nexora.json en GitHub Raw.')
+  return url
+}
+
+export const catalogURL = typeof __CATALOG_URL__ === 'undefined' ? '' : __CATALOG_URL__
+export const maxSelectionBytes = 64 * 1024
+
+// El documento remoto solo puede filtrar y ordenar objetos del catálogo revisado.
+// Rechazar todo el documento evita presentar como válido un cambio parcial.
+export function applySelection(data, channels) {
+  if (
+    !data ||
+    data.version !== 1 ||
+    Object.keys(data).length !== 2 ||
+    !Array.isArray(data.ids) ||
+    !data.ids.length ||
+    data.ids.length > channels.length ||
+    new Set(data.ids).size !== data.ids.length
+  )
+    throw Error(
+      'Revisa la versión y el listado de identificadores. Deben ser únicos y no estar vacíos.',
+    )
+  const byID = new Map(channels.map((channel) => [channel.id, channel]))
+  return data.ids.map((id) => {
+    if (!byID.has(id)) throw Error('Hay canales que no pertenecen a esta versión de Nexora TV.')
+    return byID.get(id)
+  })
+}
+
+async function fetchSelection(url, signal) {
+  const res = await fetch(validateCatalogURL(url), {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    cache: 'no-store',
+    signal,
+  })
+  if (!res.ok || Number(res.headers.get('Content-Length')) > maxSelectionBytes)
+    throw Error('No se pudo leer la selección.')
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder('utf-8', { fatal: true })
+  let bytes = 0
+  let text = ''
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) break
+    bytes += value.byteLength
+    if (bytes > maxSelectionBytes) {
+      reader.cancel().catch(() => {})
+      throw Error('La selección supera los 64 KB.')
+    }
+    text += decoder.decode(value, { stream: true })
+  }
+  return JSON.parse(text + decoder.decode())
+}
+
+// El mismo plazo rige para la conexión y la recepción del cuerpo completo.
+async function limited(request, fallback) {
+  const controller = typeof AbortController !== 'undefined' && new AbortController()
+  let timer
+  try {
+    const deadline = new Promise((resolve) => {
+      timer = setTimeout(() => resolve(fallback), 2500)
+    })
+    return await Promise.race([request(controller ? controller.signal : undefined), deadline])
+  } catch {
+    return fallback
+  } finally {
+    clearTimeout(timer)
+    if (controller) controller.abort()
+  }
+}
+
+export async function loadCatalogState(bundled, url = catalogURL) {
+  const fallback = validateCatalog(bundled)
+  const web = /^https?:$/.test(location.protocol)
+  const useRemote = web && url && !(typeof window !== 'undefined' && window.NexoraAndroid)
+  const [inventory, rule] = await Promise.all([
+    web
+      ? limited(async (signal) => {
+          const res = await fetch('./channels.json', { cache: 'no-cache', signal })
+          return res.ok ? validateCatalog(await res.json(), bundled) : fallback
+        }, fallback)
+      : fallback,
+    useRemote ? limited((signal) => fetchSelection(url, signal), null) : null,
+  ])
+  if (rule) {
     try {
-      const remote = (async () => {
-        const res = await fetch('./channels.json', { cache: 'no-cache' })
-        if (res.ok) return validateCatalog(await res.json(), bundled)
-        return validateCatalog(bundled)
-      })()
-      // El servidor puede aceptar la conexión y nunca enviar el cuerpo.
-      const deadline = new Promise((resolve) => {
-        timer = setTimeout(() => resolve(validateCatalog(bundled)), 2500)
-      })
-      return await Promise.race([remote, deadline])
-    } catch (_) {
-      /* Se puede iniciar con el catálogo integrado. */
-    } finally {
-      clearTimeout(timer)
+      return { inventory, channels: applySelection(rule, inventory), applied: true }
+    } catch {
+      /* Una selección inválida deja el inventario local intacto. */
     }
   }
-  return validateCatalog(bundled)
+  return { inventory, channels: inventory, applied: false }
+}
+
+export async function loadCatalog(bundled) {
+  return (await loadCatalogState(bundled)).channels
 }

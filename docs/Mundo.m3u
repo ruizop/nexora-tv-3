@@ -1,87 +1,245 @@
 #EXTM3U
-#EXTINF:-1 group-title="Internacional",3/24
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",3/24
 https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8
-#EXTINF:-1 group-title="Internacional",ABC News
+#EXTINF:-1 tvg-country="AU" group-title="Internacional",ABC News
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
-#EXTINF:-1 group-title="Internacional",Al Jazeera English
+#EXTINF:-1 tvg-country="QA" group-title="Internacional",Al Jazeera English
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
-#EXTINF:-1 group-title="Internacional",BBC News
+#EXTINF:-1 tvg-country="UK" group-title="Internacional",BBC News
 https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
-#EXTINF:-1 group-title="Internacional",Bon Dia
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Bon Dia
 https://directes-tv-int.3catdirectes.cat/live-content/bondia-hls/master.m3u8
-#EXTINF:-1 group-title="Internacional",Canal 24 Horas RTVE
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Canal 24 Horas RTVE
 https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
-#EXTINF:-1 group-title="Internacional",Canal 26
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Canal 26
 https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8
-#EXTINF:-1 group-title="Internacional",Canal 4 RD
+#EXTINF:-1 tvg-country="DO" group-title="Internacional",Canal 4 RD
 https://cdn.protvradiostream.com/canal4rd-1/ngrp:canal4rd-1_all/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",Canal del Congreso 45.1
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",Canal del Congreso 45.1
 https://ccstreaming.packet.mx/WebRTCAppEE/streams/45.1_kd5oiNTTWO0gEOFc431277834.m3u8
-#EXTINF:-1 group-title="Internacional",Canal Extremadura
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Canal Extremadura
 https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8
-#EXTINF:-1 group-title="Internacional",Canal Once
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",Canal Once
 https://vivo.canaloncelive.tv/secureoncedos/oncedigital/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",Canal Parlamento
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Canal Parlamento
 https://congresodirecto.akamaized.net/hls/live/2037973/canalparlamento/master.m3u8
-#EXTINF:-1 group-title="Internacional",Canal Sur 2
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Canal Sur 2
 https://cdnlive.codev8.net/rtvalive/smil:channel22.smil/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",Canal Universidad
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Canal Universidad
 https://videostream.shockmedia.com.ar/hls/canaluniversidadmdp/canaluniversidadmdp.m3u8
-#EXTINF:-1 group-title="Internacional",DELUXE MUSIC
+#EXTINF:-1 tvg-country="DE" group-title="Internacional",DELUXE MUSIC
 https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8
-#EXTINF:-1 group-title="Internacional",DW Arabic
+#EXTINF:-1 tvg-country="DE" group-title="Internacional",DW Arabic
 https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
-#EXTINF:-1 group-title="Internacional",DW English
+#EXTINF:-1 tvg-country="DE" group-title="Internacional",DW English
 https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",DW Español
+#EXTINF:-1 tvg-country="DE" group-title="Internacional",DW Español
 https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8
-#EXTINF:-1 group-title="Internacional",Ecuador TV
+#EXTINF:-1 tvg-country="EC" group-title="Internacional",Ecuador TV
 https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8
-#EXTINF:-1 group-title="Internacional",Ecuavisa Guayaquil
+#EXTINF:-1 tvg-country="EC" group-title="Internacional",Ecuavisa Guayaquil
 https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8
-#EXTINF:-1 group-title="Internacional",ETB1
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",ETB1
 https://multimedia.eitb.eus/live-content/etb1hd-hls/master.m3u8
-#EXTINF:-1 group-title="Internacional",ETB2
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",ETB2
 https://multimedia.eitb.eus/live-content/etb2hd-hls/master.m3u8
-#EXTINF:-1 group-title="Internacional",Euronews Húngaro
+#EXTINF:-1 tvg-country="FR" group-title="Internacional",Euronews Húngaro
 https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8
-#EXTINF:-1 group-title="Internacional",Euronews Polaco
+#EXTINF:-1 tvg-country="PL" group-title="Internacional",Euronews Polaco
 https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
-#EXTINF:-1 group-title="Internacional",France 24 Árabe
+#EXTINF:-1 tvg-country="FR" group-title="Internacional",France 24 Árabe
 https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
-#EXTINF:-1 group-title="Internacional",France 24 Español
+#EXTINF:-1 tvg-country="FR" group-title="Internacional",France 24 Español
 https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8
-#EXTINF:-1 group-title="Internacional",La 1
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",La 1
 https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
-#EXTINF:-1 group-title="Internacional",Latina Noticias 24/7
+#EXTINF:-1 tvg-country="PE" group-title="Internacional",Latina Noticias 24/7
 https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8
-#EXTINF:-1 group-title="Internacional",Negocios
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Negocios
 https://streaming013.gestec-video.com/hls/negociostv.m3u8
-#EXTINF:-1 group-title="Internacional",NHK WORLD JAPAN
+#EXTINF:-1 tvg-country="JP" group-title="Internacional",NHK WORLD JAPAN
 https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8
-#EXTINF:-1 group-title="Internacional",Red Bull TV ES
+#EXTINF:-1 tvg-country="AT" group-title="Internacional",Red Bull TV ES
 https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",RNE para todos
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",RNE para todos
 https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8
-#EXTINF:-1 group-title="Internacional",Sol Música
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Sol Música
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
-#EXTINF:-1 group-title="Internacional",TELE 10 Nayarit
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",TELE 10 Nayarit
 https://live.iplanay.gob.mx/hls/nayarittv.m3u8
-#EXTINF:-1 group-title="Internacional",Telemax
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Telemax
 https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8
-#EXTINF:-1 group-title="Internacional",Telesur English
+#EXTINF:-1 tvg-country="VE" group-title="Internacional",Telesur English
 https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",Telesur HD
+#EXTINF:-1 tvg-country="VE" group-title="Internacional",Telesur HD
 https://mblesmain01.telesur.ultrabase.net/mbliveMain/hd/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",Televisión Canaria
+#EXTINF:-1 tvg-country="ES" group-title="Internacional",Televisión Canaria
 https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8
-#EXTINF:-1 group-title="Internacional",TRT Haber
+#EXTINF:-1 tvg-country="TR" group-title="Internacional",TRT Haber
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 group-title="Internacional",TRT World
+#EXTINF:-1 tvg-country="TR" group-title="Internacional",TRT World
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 group-title="Internacional",TV Cultura
+#EXTINF:-1 tvg-country="BR" group-title="Internacional",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
-#EXTINF:-1 group-title="Internacional",TV Pública Fueguina
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",TV Pública Fueguina
 https://nd106.republicaservers.com/hls/c8094/index.m3u8
-#EXTINF:-1 group-title="Internacional",TV Pública Marcos Paz
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",TV Pública Marcos Paz
 https://ca.centaurychile.com:2443/hls/mediospublicos.m3u8
+#EXTINF:-1 tvg-country="AG" group-title="Internacional",Pointe TV
+https://tv.pointville.ag/hls/mystream.m3u8
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",ABTV Bariloche
+https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Aire de Santa Fe
+https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Canal 3 La Pampa
+https://stream.arcast.com.ar/c3lapampa/ngrp:c3lapampa_all/playlist.m3u8
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Canal 7 Neuquén
+https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8
+#EXTINF:-1 tvg-country="AR" group-title="Internacional",Canal 7 Salta
+https://vivo.solumedia.com:19360/cooperativa/cooperativa.m3u8
+#EXTINF:-1 tvg-country="AW" group-title="Internacional",Aruba.TV
+https://cdn01.setar.aw/Canal49/canal49/playlist.m3u8
+#EXTINF:-1 tvg-country="AW" group-title="Internacional",Cool FM 98.9
+https://live2.tensila.com/cool-v-1.arubara/hls/master.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",El Deber
+https://master.tucableip.com/eldebertv/index.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",Radio Universitaria San Andrés
+https://edge.enhdtv.com/8054/index.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",UMSA TVU Internacional
+https://edge.enhdtv.com/8026/index.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",UMSA TVU LP
+https://edge.enhdtv.com/8190/index.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",Unifranz
+https://edge.enhdtv.com/8192/index.m3u8
+#EXTINF:-1 tvg-country="BO" group-title="Internacional",Univalle Televisión
+https://master.tucableip.com/univalletv/playlist.m3u8
+#EXTINF:-1 tvg-country="BR" group-title="Internacional",Canal FDR
+https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",Blu Radio
+https://mdstrm.com/live-stream-playlist/58d1921a72e2b22e2905e493.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",CNC Bugavisión
+https://movil.ejeserver.com/live/cncbuga.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",CNC Pereira
+https://cloudvideo.servers10.com:8081/latinchaneltv/index.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",Momento24
+https://backupmaxmedia.hvmultiplay.com/hls/stream2/momento24.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",Noticiero 90 Minutos
+https://play.cdn.enetres.net/621B146D29C541AFB1507809F038F471021/021/playlist.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",Radiónica
+https://streaming.rtvc.gov.co/TV_Radionica_live/live-750/playlist.m3u8
+#EXTINF:-1 tvg-country="CO" group-title="Internacional",TV Ipiales
+https://server.asilivehd.com/live/tvipiale.m3u8
+#EXTINF:-1 tvg-country="CR" group-title="Internacional",Canal 1
+https://vid.canal1cr.com:3424/multi_live/play_720.m3u8
+#EXTINF:-1 tvg-country="CR" group-title="Internacional",Costa Rica Channel
+https://video0.rogohosting.com:19360/8006/8006.m3u8
+#EXTINF:-1 tvg-country="CR" group-title="Internacional",Norte Informativo TV
+https://videohd.live:19360/8076/8076.m3u8
+#EXTINF:-1 tvg-country="CR" group-title="Internacional",TicaVision
+https://5eac7b031d945.streamlock.net/TICAVISION/TICAVISION/playlist.m3u8
+#EXTINF:-1 tvg-country="CR" group-title="Internacional",¡OPA!
+https://5f1af61612fb5.streamlock.net/genteopa/videogenteopa_720p/playlist.m3u8
+#EXTINF:-1 tvg-country="CU" group-title="Internacional",Prensa Latina TV
+https://eu1.servers10.com:8081/8192/index.m3u8
+#EXTINF:-1 tvg-country="CW" group-title="Internacional",TV Direct 13
+https://oqgdrog4d4rm-hls-live.5centscdn.com/tvdirect/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-country="SV" group-title="Internacional",Canal 11 TuTV
+https://stream.giostreaming.app/canal11/canal11.m3u8
+#EXTINF:-1 tvg-country="SV" group-title="Internacional",Megavisión Canal 21
+https://mgvchannel21-ioriver-cdn.encoders.immergo.tv/master.m3u8
+#EXTINF:-1 tvg-country="GP" group-title="Internacional",ETV
+https://edge12.vedge.infomaniak.com/livecast/ik:etvgp/manifest.m3u8
+#EXTINF:-1 tvg-country="GP" group-title="Internacional",Madras FM TV
+https://edge12.vedge.infomaniak.com/livecast/ik:madrasfmtv/manifest.m3u8
+#EXTINF:-1 tvg-country="GP" group-title="Internacional",RHT Guadeloupe
+https://edge12.vedge.infomaniak.com/livecast/ik:livehautetension/manifest.m3u8
+#EXTINF:-1 tvg-country="GP" group-title="Internacional",Radio TV Basse-Terre
+https://vdo.ssl-stream.com:3412/stream/play.m3u8
+#EXTINF:-1 tvg-country="GT" group-title="Internacional",Canal 13 Chiquimula
+https://vs20.live.opencaster.com/canal13tlcom_bef56183/index.m3u8
+#EXTINF:-1 tvg-country="GT" group-title="Internacional",Canal TV Radio Maya TGBA
+https://s.emisoras.tv:8081/radiomaya/index.m3u8
+#EXTINF:-1 tvg-country="GT" group-title="Internacional",TV Maya
+https://5ca9af4645e15.streamlock.net/mayas/videomayas/playlist.m3u8
+#EXTINF:-1 tvg-country="GT" group-title="Internacional",Telecosta
+https://tv91.hostingnuclear.com:19360/telecosta/telecosta.m3u8
+#EXTINF:-1 tvg-country="GF" group-title="Internacional",Télé Péyi
+https://edge20.vedge.infomaniak.com/livecast/ik:33dm06/manifest.m3u8
+#EXTINF:-1 tvg-country="HT" group-title="Internacional",Radio Tele Hit
+https://59d39900ebfb8.streamlock.net/RadioTelehit/RadioTelehit/playlist.m3u8
+#EXTINF:-1 tvg-country="HT" group-title="Internacional",Tele Louange
+https://5790d294af2dc.streamlock.net/8124/8124/playlist.m3u8
+#EXTINF:-1 tvg-country="HN" group-title="Internacional",Azteca Honduras
+https://mdstrm.com/live-stream-playlist/65a1d2fd7e7f14355550d570.m3u8
+#EXTINF:-1 tvg-country="HN" group-title="Internacional",Campus TV
+https://5e85d90130e77.streamlock.net/6052/6052/playlist.m3u8
+#EXTINF:-1 tvg-country="HN" group-title="Internacional",Canal 11
+https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/canal11hn/canal11hn.smil/playlist.m3u8
+#EXTINF:-1 tvg-country="HN" group-title="Internacional",ICN Digital
+https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8
+#EXTINF:-1 tvg-country="HN" group-title="Internacional",STVE Telebásica
+https://streamingcws30.com/suyapa/videosuyapa/playlist.m3u8
+#EXTINF:-1 tvg-country="VG" group-title="Internacional",CBN TV
+https://5790d294af2dc.streamlock.net/CBNVI/CBNVI/playlist.m3u8
+#EXTINF:-1 tvg-country="JM" group-title="Internacional",TVJ
+https://vod2live.univtec.com/manifest/a99a1804-dc83-411f-8c1c-b62f08cdfa59.m3u8
+#EXTINF:-1 tvg-country="MQ" group-title="Internacional",Identité Télé Caraïbes
+https://vdo2.pro-fhi.net:3769/stream/play.m3u8
+#EXTINF:-1 tvg-country="MQ" group-title="Internacional",Zitata TV
+https://live.zitata.tv/direct-hls/playlist.m3u8
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",AMX Noticias
+https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",Canal 10 Durango
+https://5e50264bd6766.streamlock.net/canal10durango/videocanal10durango/playlist.m3u8
+#EXTINF:-1 tvg-country="MX" group-title="Internacional",Canal 44
+https://5e50264bd6766.streamlock.net/canal442/videocanal442/playlist.m3u8
+#EXTINF:-1 tvg-country="NI" group-title="Internacional",Canal 10
+https://ddycmnicl95kp.cloudfront.net/live/ja5k3h31wv9r/master.m3u8
+#EXTINF:-1 tvg-country="NI" group-title="Internacional",TN8
+https://streamingcws30.com/tn8/videotn8/playlist.m3u8
+#EXTINF:-1 tvg-country="PA" group-title="Internacional",Mas23 TV
+https://movil.ejeserver.com/live/mas23tv.m3u8
+#EXTINF:-1 tvg-country="PA" group-title="Internacional",Nex TV Canal 21
+https://movil.ejeserver.com/live/nextv.m3u8
+#EXTINF:-1 tvg-country="PA" group-title="Internacional",Radio Ancón
+https://www.streaming507.net:19360/anconvideo/anconvideo.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",A24 Paraguay
+https://a24-live.argosworkspace.com/a24/index.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",América Paraguay
+https://america-live.argosworkspace.com/america/index.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",Paraguay TV
+https://stream.paraguaytv.gov.py/memfs/bbe36fed-9b49-4d1d-adaa-4bd6d1b2e386.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",República TV
+https://rds3.desdeparaguay.net/republicatv/republicatv/playlist.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",UniRadio TV
+https://video.hostingcaaguazu.com:19360/uniradiotv/uniradiotv.m3u8
+#EXTINF:-1 tvg-country="PY" group-title="Internacional",Unión TV
+https://tigocloud.desdeparaguay.net/800tv/800tv/playlist.m3u8
+#EXTINF:-1 tvg-country="PR" group-title="Internacional",La-X
+https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8
+#EXTINF:-1 tvg-country="PR" group-title="Internacional",Radio Isla TV
+https://panel2.videocontentstreaming.com/live/4fd37e086394ac7e11a87acbc55e8f91.m3u8
+#EXTINF:-1 tvg-country="PR" group-title="Internacional",TeleOnce
+https://live.11-cdn.com/TeleOnce/3fc63fe00050c646635f16b071cd33e2.sdp/playlist.m3u8
+#EXTINF:-1 tvg-country="KN" group-title="Internacional",Nevis Television
+https://media.slactech.com:1936/NTvDirect/ngrp:NTvDirect_all/playlist.m3u8
+#EXTINF:-1 tvg-country="KN" group-title="Internacional",ZIZ TV
+https://media.slactech.com:1936/ZIZDirect/ZIZDirect/playlist.m3u8
+#EXTINF:-1 tvg-country="LC" group-title="Internacional",DBS TV
+https://stream.dbstvstlucia.com/hls/dbstv_main.m3u8
+#EXTINF:-1 tvg-country="SR" group-title="Internacional",Shalom TV
+https://media.streambrothers.com:1936/8400/8400/playlist.m3u8
+#EXTINF:-1 tvg-country="SR" group-title="Internacional",Trishul Broadcasting Network
+https://live.suricloud.com/hls/tbntv/index.m3u8
+#EXTINF:-1 tvg-country="UY" group-title="Internacional",Desde El Sur TV
+https://stmv.gmpro.top/surtv/surtv/playlist.m3u8
+#EXTINF:-1 tvg-country="UY" group-title="Internacional",La Elegida Televisión
+https://stmv.gmpro.top/laelegidatv/laelegidatv/playlist.m3u8
+#EXTINF:-1 tvg-country="UY" group-title="Internacional",Misión Vida TV
+https://5bf8041cb3fed.streamlock.net/zoefm/zoefm/playlist.m3u8
+#EXTINF:-1 tvg-country="UY" group-title="Internacional",TV Universal Uruguay
+https://stream.universal.org.uy/hls/0/stream.m3u8
+#EXTINF:-1 tvg-country="VE" group-title="Internacional",Anzoátegui TV
+https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8
+#EXTINF:-1 tvg-country="VE" group-title="Internacional",Globovisión
+https://59d39900ebfb8.streamlock.net/globo-720p/globo-720p/playlist.m3u8

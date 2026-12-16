@@ -1,7 +1,7 @@
 #gate {
   align-items: center;
   margin: 7vh auto;
-  max-width: 960px;
+  max-width: 1000px;
   gap: 7%;
 }
 .badge,
@@ -35,12 +35,13 @@ h1 {
   margin-bottom: 0;
 }
 #vault .columns {
-  grid-template-columns: minmax(320px, 2fr) 3fr;
+  grid-template-columns: minmax(335px, 2fr) minmax(0, 3fr);
   margin-top: 12px;
 }
 #upload {
   border-top: 1px solid #344259;
   margin-top: 18px;
+  padding-top: 18px;
 }
 .list-title h3 {
   flex: 1;
@@ -98,4 +99,192 @@ h1 {
   .viewer {
     position: static;
   }
+}
+.curation {
+  margin: 10px 0 24px;
+}
+.curation .hint {
+  margin-bottom: 0;
+}
+
+#gate section,
+.curation {
+  background: linear-gradient(120deg, #172738, #141c2d 75%);
+}
+#gate section {
+  border-color: #35525f;
+}
+#privateTitle {
+  scroll-margin-top: 20px;
+}
+.glyph {
+  display: inline-block;
+  vertical-align: -0.22em;
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: 0.35em;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  fill: none;
+}
+h2 .glyph {
+  color: #66efd1;
+}
+.collection-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+.collection-title h2 {
+  margin-bottom: 0;
+}
+#total {
+  color: #69ecd2;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+#collections details {
+  --ink: #ffb9cc;
+  --shade: #442639;
+  border: 1px solid #344259;
+  margin: 0.55rem 0;
+  background: #0e1726;
+  border-radius: 0.9rem;
+}
+#collections details:nth-child(2) {
+  --ink: #d6bdff;
+  --shade: #342c54;
+}
+#collections details:nth-child(3) {
+  --ink: #96e1ff;
+  --shade: #173650;
+}
+#collections summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 0.86rem;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+#collections summary::-webkit-details-marker {
+  display: none;
+}
+#collections summary span {
+  flex: 1;
+}
+#collections summary .glyph {
+  width: 2.1em;
+  height: 2.1em;
+  flex: none;
+  padding: 0.4em;
+  border-radius: 0.65em;
+  color: var(--ink);
+  background: var(--shade);
+  margin: 0;
+}
+#collections summary::after {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+  margin: -0.25em 0.2em 0 0.4em;
+  color: #b9c9db;
+}
+#collections summary:hover,
+#collections details[open] summary {
+  background: #1c2a41;
+}
+#collections details[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.25em;
+}
+#collections details p {
+  margin: 1rem;
+}
+#collections button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+  gap: 0.35rem;
+  width: calc(100% - 2rem);
+  padding: 1rem;
+  margin: 0 1rem 0.8rem;
+  overflow-wrap: anywhere;
+}
+#collections strong {
+  font-size: 1.13rem;
+}
+#collections button span {
+  color: #d1dced;
+}
+#collections small {
+  color: #69ecd2;
+  font-size: 0.95rem;
+}
+#collections summary small {
+  color: #bcd0df;
+  font-weight: 600;
+}
+main :focus,
+header :focus {
+  outline: 3px solid #61e6d1;
+  outline-offset: 2px;
+}
+#confirmation {
+  margin-top: 18px;
+}
+#review {
+  border-radius: 0.4rem;
+  background: #0e1726;
+  padding: 0 0.9rem;
+}
+#review li + li {
+  border-top: 1px solid #344259;
+}
+#review li {
+  padding: 0.5rem 0;
+}
+@media (max-width: 540px) {
+  #collections summary {
+    font-size: 1rem;
+    gap: 0.6rem;
+    padding: 0.75rem;
+  }
+  #collections summary small {
+    font-size: 0.85rem;
+  }
+  #collections summary .glyph {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  #collections button {
+    width: calc(100% - 1.2rem);
+    margin: 0 0.6rem 0.6rem;
+  }
+  #gate,
+  #vault .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heading {
+    margin-bottom: 1rem;
+  }
+  .heading h1 {
+    margin-bottom: 0;
+  }
+}
+#collections details:nth-child(4) {
+  --ink: #9df4d1;
+  --shade: #1e433d;
 }

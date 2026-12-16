@@ -1,0 +1,36 @@
+Nexora TV 1.2.1  ·  Serie NXTV-0007
+Guía de prueba para Chile y otros países
+
+Para ver televisión en un Mac, abre NXTV-0007-Mac.zip y después Nexora TV.app.
+En Windows 10 u 11 de 64 bits, abre NXTV-0007-Windows.exe.
+Estos programas de prueba se descargan por separado. Si el sistema los bloquea,
+mantén las protecciones del equipo y usa la versión web.
+
+Este ZIP es el proyecto completo. Abre NXTV-0007-Manual.pdf para aprender
+a usar el mando, buscar canales y compartir el enlace de la aplicación.
+
+Para probar la web en un computador con Node.js 22 o 24, abre una terminal
+en esta carpeta, donde está package.json. Ejecuta estos dos comandos en orden.
+
+  npm ci
+  npm run dev
+
+Entra en http://localhost:3000/ desde tu navegador. Para cerrarlo, pulsa Ctrl+C
+en la terminal. El paquete incluye dist/ listo para un servidor web y dist-tizen/
+para firmar en Tizen Studio.
+
+Guías incluidas
+  README.md                 Instalación y preparación de GitHub y Vercel
+  docs/administracion.md    Permisos y catálogo remoto opcional
+  docs/plataformas.md       Samsung Tizen 5.5, Android TV y Google TV
+  docs/canales.md           Procedencia, límites y pruebas de las señales
+  docs/pruebas.md           Pruebas y comprobaciones por dispositivo
+  desktop/README.md         Crear los programas de escritorio
+
+El botón Compartir y el QR llevan a la edición ya publicada en Vercel.
+La serie NXTV-0007 se entrega para pruebas. Para publicar, revisa primero
+los permisos de las emisoras y configura el destino y los accesos correspondientes.
+
+Si solo necesitas subir la web, usa NXTV-0007-GitHub.zip, disponible en la
+página de descargas. Sigue los pasos de la página 6 del manual. Usa la rama
+prueba-0007 para mantener separada la versión de prueba de la pública.

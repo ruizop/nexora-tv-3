@@ -14,12 +14,28 @@
       ><a href="manual.html">Manual de uso</a>
     </header>
     <main>
-      <a href="./">← Volver a televisión</a>
+      <div class="list-tools">
+        <a href="./">← Volver a televisión</a>
+        <a href="administrar.html">Administrar catálogo</a>
+      </div>
       <h1>Mis listas</h1>
-      <a href="privado.html" class="private-link">Área privada +18 · Acceder con PIN →</a>
+      <a href="privado.html" class="private-link"
+        ><svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+        >
+          <rect x="4" y="10" width="16" height="12" rx="3" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3" /></svg
+        >Área privada +18 · Acceder con PIN →</a
+      >
       <p>
-        Agrega canales a este navegador. Las listas quedan en el perfil local y no se sincronizan con el
-        televisor.
+        Agrega canales a este navegador. Las listas quedan en el perfil local y no se sincronizan
+        con el televisor.
       </p>
       <div class="columns">
         <section>
@@ -30,6 +46,19 @@
             <button type="button" data-mode="signal" aria-pressed="false">Canal</button>
           </div>
           <form id="import">
+            <div id="directoryBox">
+              <label for="directory">IPTV-org por país</label>
+              <select id="directory">
+                <option value="">Elige un país o pega tu enlace abajo</option>
+              </select>
+              <p class="hint" id="directoryHint" role="status">
+                Elige un país para completar los datos de una lista comunitaria. Solo se consulta al
+                pulsar Revisar canales.
+              </p>
+              <button class="primary wide" type="button" id="quickReview" hidden>
+                Revisar canales
+              </button>
+            </div>
             <label for="title" id="labelName">Nombre de la lista</label>
             <input
               type="text"
@@ -49,7 +78,8 @@
                 placeholder="https://…/canales.m3u"
               />
               <p class="hint">
-                M3U o JSON por HTTPS. En GitHub puedes copiar el enlace del archivo o su versión Raw.
+                M3U o JSON por HTTPS. En GitHub puedes copiar el enlace del archivo o su versión
+                Raw.
               </p>
             </div>
             <div id="fromFile" hidden>
@@ -68,20 +98,49 @@
                 placeholder="https://…/en-vivo.m3u8"
               />
               <p class="hint">
-                Usa el enlace directo de una emisora autorizada. Las páginas de video no funcionan como
-                señal HLS.
+                Usa el enlace directo de una emisora autorizada. Las páginas de video no funcionan
+                como señal HLS.
               </p>
             </div>
+            <label for="defaultPlace">País o región para canales sin ubicación</label>
+            <select id="defaultPlace">
+              <option value="">Detectar desde la lista</option>
+            </select>
+            <p class="hint">
+              Si la lista ya indica un país, se respeta. También puedes elegir una región de Chile.
+            </p>
             <button class="primary wide" type="submit">Revisar canales</button>
           </form>
           <button id="sample" class="text" type="button">Probar con dos canales regionales</button>
           <div id="preview" hidden>
             <h3 id="summary"></h3>
             <p id="omitted" class="hint"></p>
+            <div id="pickTools">
+              <label for="pickCountry">Filtrar por país de origen</label>
+              <select id="pickCountry"></select>
+              <label for="pickName">Buscar en la lista</label>
+              <input
+                type="search"
+                id="pickName"
+                autocomplete="off"
+                maxlength="60"
+                placeholder="Nombre del canal"
+              />
+              <div class="actions">
+                <button type="button" id="pickPage">Marcar esta página</button>
+                <button type="button" id="pickNone">Desmarcar todo</button>
+              </div>
+            </div>
+            <p id="pickCount" role="status"></p>
             <ul id="review"></ul>
+            <div class="actions" id="pager" hidden>
+              <button type="button" id="previousPage">Anterior</button>
+              <span id="reviewPage"></span>
+              <button type="button" id="nextPage">Siguiente</button>
+            </div>
             <label class="consent"
-              ><input type="checkbox" id="authorized" />Confirmo que todas las señales son oficiales o
-              tengo autorización para usarlas.</label
+              ><input type="checkbox" id="authorized" />Confirmo que las señales marcadas son
+              oficiales o tengo autorización para usarlas.</label
             >
             <button type="button" id="saveList" class="primary wide" disabled>Guardar lista</button>
           </div>
